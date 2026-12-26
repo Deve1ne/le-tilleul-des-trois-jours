@@ -81,7 +81,7 @@ const Gestes = (() => {
       const age = count.n - 1 - i + Math.min(1, count.t * 3), w = WORDS[i], big = i === count.n - 1, k = big ? 2 : 1; g.save(); g.globalAlpha = Math.max(0, 1 - age * 0.2);
       g.translate(Math.round(VW / 2 + (big ? 0 : (World.hash(i, 3) - 0.5) * 230)), Math.round(big ? 58 : 26 + World.hash(i, 4) * 50)); g.scale(k, k); Art.text(g, w, -Art.textWidth(w) / 2 | 0, 0, big ? '#ffe068' : '#c08878', null); g.restore();
     }
-    centered(g, 'E : compter', VH - 24, '#c89888', null);
+    centered(g, Manette.keyed('E : compter'), VH - 24, '#c89888', null);
   }
   // Trouvée ? Pas encore : elle garde le puits entre elle et toi, tant que le rire ne lui coupe pas les jambes.
   const WELL = [402, 508], hiding = () => !!state.cur.cache && !state.cur.trouvee && actors.lison.place === 'cachette';
@@ -101,7 +101,7 @@ const Gestes = (() => {
     const f = fish.fight; if (clock - f.last < TURN) return; f.last = clock; if (!f.calm) { if (f.t > 0.18) { f.gain = Math.max(0, f.gain - 1); f.oops = clock; Sound.play('move'); } return; } // un appui de trop, juste au changement, ne compte pas
     f.gain++; Sound.play('toc', 0.8); if (f.gain >= GOAL) { Sound.play('plouf'); Sound.play('item'); say(fish.steps); }
   }
-  const line = () => { const f = fish.fight; return clock - f.oops < 0.9 ? 'Doucement, la ligne !' : f.calm ? 'E : MOULINE !' : 'Il tire ! Laisse filer...'; };
+  const line = () => { const f = fish.fight; return clock - f.oops < 0.9 ? 'Doucement, la ligne !' : f.calm ? Manette.keyed('E : MOULINE !') : 'Il tire ! Laisse filer...'; };
   function drawFight(g) {
     const f = fish.fight, wild = !f.calm, k = f.seen * 0.3, wx = FLOAT[0] + (hero.x - FLOAT[0]) * k + Math.sin(clock * (wild ? 7 : 1.6)) * (wild ? 13 : 5), wy = FLOAT[1] + (hero.y + 6 - FLOAT[1]) * k + Math.cos(clock * (wild ? 5 : 1.2)) * 4, x = Math.round(wx - cam.x), y = Math.round(wy - cam.y), back = Math.cos(clock * (wild ? 7 : 1.6)) > 0 ? -1 : 1;
     Art.ell(g, x, y + 4, 17, 6, 'rgba(12,20,52,.5)'); Art.ell(g, x + back * 17, y + 4 + Math.sin(clock * 9) * 2, 6, 3, 'rgba(12,20,52,.5)'); g.fillStyle = 'rgba(12,20,52,.6)'; for (const s of [-1, 1]) g.fillRect(x - back * 16 - (back > 0 ? 7 : 0), y + 4 + s * 4, 7, 1); // les moustaches
@@ -237,7 +237,7 @@ const Gestes = (() => {
     },
     panel(g) {
       const s = skip, t = s.phase === 'main' ? s.miss ? 'E : relancer' : 'E : lancer, puis E à chaque rebond' : s.phase === 'gagne' ? 'Cinq !' : s.phase === 'coule' ? s.early ? 'Trop tôt...' : 'Plouf.' : s.early ? 'Trop tôt...' : 'E quand elle touche l\'eau', w = 204, x = (VW - w) / 2 | 0, y = VH - 31;
-      Art.panel(g, x, y, w, 27); centered(g, t, y + 5, s.phase === 'gagne' ? GOLD : '#ffffff'); for (let i = 0; i < NEED; i++) { const px = x + w / 2 - 25 + i * 11; Art.ell(g, px + 3, y + 19.5, 4, 2.6, '#181030'); Art.ell(g, px + 3, y + 19.5, 3, 1.7, i < s.n ? '#f8d870' : '#505080'); }
+      Art.panel(g, x, y, w, 27); centered(g, Manette.keyed(t), y + 5, s.phase === 'gagne' ? GOLD : '#ffffff'); for (let i = 0; i < NEED; i++) { const px = x + w / 2 - 25 + i * 11; Art.ell(g, px + 3, y + 19.5, 4, 2.6, '#181030'); Art.ell(g, px + 3, y + 19.5, 3, 1.7, i < s.n ? '#f8d870' : '#505080'); }
     },
   };
   function drawSkip(g) {

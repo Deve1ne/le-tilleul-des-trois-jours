@@ -17,7 +17,7 @@
 
   const TABS = [['Pistes', '#a83c34'], ['Rendez-vous', '#7c4c90'], ['Habitants', '#3c6c90'], ['Carte', '#4c7c3c'], ['Souvenirs', '#a87024']], books = {};
   function book(page) {
-    if (books[page]) return books[page];
+    const turn = root.Manette.keyed('E : page'), id = page + turn; if (books[id]) return books[id];
     const [c, g] = mk(W, H), R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
     // la couverture : cuir, couture, coins de laiton
     R(1, 13, W - 2, H - 13, '#20100c'); R(2, 14, W - 4, H - 15, '#6c3420');
@@ -33,8 +33,8 @@
       const on = i === page, w = root.Art.textWidth(t) + 10, y = on ? 2 : 4; R(x - 1, y, w + 2, TOP - y, '#20100c'); R(x, y + 1, w, TOP - y + (on ? 3 : -1), on ? '#f4e6be' : col); R(x, y + 1, w, 1, on ? '#fff8e0' : shade(col, 0.4)); R(x, y + 1, 1, TOP - y - 1, on ? '#fff8e0' : shade(col, 0.25)); if (!on) R(x, TOP - 2, w, 2, shade(col, -0.35));
       root.Art.text(g, t, x + 5, y + (on ? 4 : 3), on ? '#8c2820' : '#fcecc8', on ? null : shade(col, -0.6)); x += w + 4;
     });
-    root.Art.text(g, 'E : page', W - 12 - root.Art.textWidth('E : page'), 5, '#e8c890', '#20100c');
-    return (books[page] = c);
+    root.Art.text(g, turn, W - 12 - root.Art.textWidth(turn), 5, '#e8c890', '#20100c');
+    return (books[id] = c);
   }
   // Le creux de la reliure, posé par-dessus l'encre : ce qui traverse les deux pages s'y enfonce.
   function fold(g) { for (let i = -15; i < 15; i++) { const k = 1 - Math.abs(i + 0.5) / 15; g.fillStyle = `rgba(72,36,20,${(k * k * 0.42).toFixed(3)})`; g.fillRect(FOLD + i, TOP, 1, BOTTOM - TOP); } g.fillStyle = 'rgba(255,248,220,.35)'; g.fillRect(FOLD + 5, TOP, 1, BOTTOM - TOP); }

@@ -7,7 +7,7 @@ const Mains = (() => {
   const glow = (g, x, y, r, a, col = '255,210,110') => { g.globalCompositeOperation = 'lighter'; g.globalAlpha = unit(a); g.drawImage(halo(col), x - r, y - r, r * 2, r * 2); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; };
   function key(g, x, y, sign, on) { // une touche de clavier, enfoncée quand c'est le moment
     const d = on ? 2 : 0; R(g, x - 10, y - 8, 20, 18, '#181028'); R(g, x - 9, y + 5, 18, 4, '#7c6c98'); R(g, x - 9, y - 7 + d, 18, 13, on ? '#ffe890' : '#c8bce0'); R(g, x - 9, y - 7 + d, 18, 1, '#ffffff');
-    if (sign === 'E') Art.text(g, 'E', x - 2, y - 4 + d, '#281838', null); else for (let i = 0; i < 5; i++) R(g, x + (sign === '<' ? -4 + i : 3 - i), y - 1 - i + d, 2, 1 + i * 2, '#281838');
+    if (sign === 'E') Art.text(g, Manette.keyed('E'), x - 2, y - 4 + d, '#281838', null); else for (let i = 0; i < 5; i++) R(g, x + (sign === '<' ? -4 + i : 3 - i), y - 1 - i + d, 2, 1 + i * 2, '#281838');
   }
   function fist(g, x, y, skin, sleeve, side = 1) { // une main fermée, vue de près ; la manche part vers le bord
     const dark = Art.shade(skin, -0.45), low = Art.shade(skin, -0.18), hi = Art.shade(skin, 0.28); R(g, side > 0 ? x + 12 : x - 412, y - 11, 400, 24, '#1c1018'); R(g, side > 0 ? x + 13 : x - 412, y - 10, 399, 22, sleeve); R(g, side > 0 ? x + 13 : x - 412, y - 10, 399, 5, Art.shade(sleeve, 0.25)); R(g, side > 0 ? x + 13 : x - 412, y + 7, 399, 5, Art.shade(sleeve, -0.3));

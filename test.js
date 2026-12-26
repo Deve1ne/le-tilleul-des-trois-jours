@@ -313,3 +313,9 @@ for (const c of [{}, ...['adieu', 'lu', 'soupe', 'chante', 'verite', 'cloche', '
 { const s = S.newGame(); assert.strictEqual(S.fx.give('pain')(s).item, 'pain'); assert.strictEqual(S.fx.joy('poules')(s).bonheur, 'poules'); }
 // Chaque scène appelée au milieu d'un dialogue existe dans cine.js, et aucune n'est peinte pour rien.
 { const read = f => require('fs').readFileSync(__dirname + '/js/' + f + '.js', 'utf8'), asked = [...read('tales').matchAll(/plan\('(\w+)'\)/g)].map(m => m[1]).sort(), body = read('cine').split('const PLANS = {')[1].split('\n  };')[0], drawn = ['cloche', ...[...body.matchAll(/^    (\w+)\(then\)/gm)].map(m => m[1])].sort(); assert.deepStrictEqual(asked, drawn); }
+// La manette : huit directions au stick, un seul sens pour les menus, A au bon endroit selon la marque, et un axe bloqué ne fait pas marcher tout seul.
+{ const M = require('./js/manette.js'), pad = (id, on, axes = [0, 0], index = 0) => ({ id, index, axes, buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: on.includes(i) })) }), acts = (id, i) => [...M.read([null, pad(id, [i])], null).acts][0];
+  assert.deepStrictEqual(M.read([pad('x', [], [-1, 0], 5)], null).codes, []); M.read([pad('x', [])], null);
+  assert.deepStrictEqual(M.read([pad('x', [], [0.7, 0.7])], null).codes, ['PadRight', 'PadDown']); assert.deepStrictEqual(M.read([pad('x', [], [0.9, 0.2])], null).codes, ['PadRight']); assert.strictEqual(M.read([pad('x', [], [0.2, 0.2])], null).aim, null);
+  assert.strictEqual(M.read([pad('x', [], [0.65, 0.7])], 'PadRight').aim, 'PadRight'); assert.strictEqual(M.read([pad('x', [12])], null).aim, 'PadUp');
+  assert.strictEqual(acts('Xbox 360 Controller', 0), 'ok'); assert.strictEqual(acts('Pro Controller (Vendor: 057e Product: 2009)', 1), 'ok'); assert.strictEqual(acts('Pro Controller (Vendor: 057e Product: 2009)', 0), 'cancel'); assert.strictEqual(acts('Vendor: 054c', 3), 'book'); }

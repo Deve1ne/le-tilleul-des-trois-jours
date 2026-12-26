@@ -44,9 +44,10 @@ function load() {
 }
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state, x: inside ? inside.x : hero.x, y: inside ? inside.y + 12 : hero.y })); } catch { /* stockage indisponible : on joue sans sauvegarde */ } }
 
-// ---------- Clavier ----------
+// ---------- Clavier et manette ----------
 const held = new Set();
-const MOVES = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1] };
+const MOVES = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ...Manette.CODES };
+const mute = () => toast(Sound.toggle() ? 'Son coupé' : 'Son activé');
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   const k = e.key.toLowerCase();
@@ -55,9 +56,9 @@ addEventListener('keydown', e => {
     : ['c', 'tab'].includes(k) ? 'book' : ['g', 't'].includes(k) ? 'clock' : k === 'm' ? 'mute' : null;
   if (!act) return;
   e.preventDefault();
-  Sound.unlock();
+  Sound.unlock(); Manette.keyboard();
   if (act === 'move') held.add(e.code);
-  if (act === 'mute') { if (!e.repeat) toast(Sound.toggle() ? 'Son coupé' : 'Son activé'); return; }
+  if (act === 'mute') { if (!e.repeat) mute(); return; }
   if (act === 'ok' && e.repeat) return;
   if (e.repeat && mode === 'choeur') return; // une touche, une note
   press(act, MOVES[e.code]);
@@ -198,7 +199,7 @@ function advance() {
       continue;
     }
     if (step.ask) { d.ask = { options: step.ask, index: 0 }; announce(step.ask.map(o => o[0]).join(' / ')); return; }
-    const [who, words] = Array.isArray(step) ? step : [Story.NAMES[d.npc] || '', step];
+    const [who, line] = Array.isArray(step) ? step : [Story.NAMES[d.npc] || '', step], words = Manette.keyed(line);
     if (who) Cine.release(); // quelqu'un parle : on revient à lui
     const lines = Art.wrap(words, VW - 44);
     d.pages = []; for (let i = 0; i < lines.length; i += 3) d.pages.push(lines.slice(i, i + 3));
@@ -1097,13 +1098,13 @@ function drawStrip(g) {
 }
 function promptBox() {
   const t = mode === 'play' && target(); if (!t) return null;
-  const label = t.vie ? t.label : t.npc ? 'Parler' : t.spot ? t.spot.label : t.house ? (Rooms.closed(state, t.house) ? 'Frapper' : 'Entrer') : t.guest ? (guests[t.guest].bed ? 'Regarder' : 'Parler') : t.thing ? 'Regarder' : t.tree ? 'Écouter' : 'Lire', w = Art.textWidth('E ' + label) + 12;
+  const label = t.vie ? t.label : t.npc ? 'Parler' : t.spot ? t.spot.label : t.house ? (Rooms.closed(state, t.house) ? 'Frapper' : 'Entrer') : t.guest ? (guests[t.guest].bed ? 'Regarder' : 'Parler') : t.thing ? 'Regarder' : t.tree ? 'Écouter' : 'Lire', w = Art.textWidth(Manette.keyed('E') + ' ' + label) + 12;
   return { label, w, x: Math.round(Math.max(2, Math.min(VW - w - 2, t.x - cam.x - w / 2))), y: Math.max(inside ? 6 : 40, t.y - cam.y - 14) };
 }
 function drawPrompt(g) {
   const box = promptBox(); if (!box) return;
   const { label, w, x } = box, y = Math.round(box.y + Math.sin(clock * 4));
-  Art.panel(g, x, y, w, 16, 0.9); Art.text(g, label, Art.text(g, 'E ', x + 6, y + 5, GOLD), y + 5);
+  Art.panel(g, x, y, w, 16, 0.9); Art.text(g, label, Art.text(g, Manette.keyed('E') + ' ', x + 6, y + 5, GOLD), y + 5);
 }
 // Une lettre arrive comme on la dit : elle saute quand on rit, tombe quand on pleure, tremble quand on a peur. Puis elle se pose.
 function letter(mood, age, n) {
@@ -1291,7 +1292,7 @@ function drawCard(g) {
   if (c.vision) {
     Art.drawVision(g, c.vision, card.t); const show = k => { g.globalAlpha = Math.max(0, Math.min(1, (card.t - k) * 2)); };
     show(0.7); centered(g, c.title, 173, GOLD, sh); c.lines.forEach((l, i) => { show(1.4 + i * 0.9); centered(g, l, 186 + i * 12, ink, sh); });
-    if (card.t > 1.6) { g.globalAlpha = 0.6; Art.text(g, 'E', VW - 14, VH - 12, ink, sh); } g.globalAlpha = 1; return;
+    if (card.t > 1.6) { g.globalAlpha = 0.6; Art.text(g, Manette.keyed('E'), VW - 14, VH - 12, ink, sh); } g.globalAlpha = 1; return;
   }
   g.fillStyle = c.bg; g.fillRect(0, 0, VW, VH);
   for (const [v, a] of [[9, 0.5], [-6, 0.3]]) { g.globalAlpha = a * (c.ink ? 1 : 0.22); const o = ((clock * v) % 256 + 256) % 256; for (let x = o - 256; x < VW; x += 256) g.drawImage(Art.fog, Math.round(x), v > 0 ? 0 : -40); } g.globalAlpha = 1;
@@ -1299,11 +1300,11 @@ function drawCard(g) {
   g.globalAlpha = Math.min(1, card.t * 2.5); centered(g, c.title, top, c.ink || GOLD, sh);
   g.fillStyle = c.ink || '#c08840'; g.fillRect(VW / 2 - 40, top + 14, 80, 1);
   c.lines.forEach((l, i) => { g.globalAlpha = Math.max(0, Math.min(1, (card.t - 0.5 - i * 0.55) * 2)); centered(g, l, top + 26 + i * 14, ink, sh); });
-  g.globalAlpha = card.t > 0.8 && !c.auto ? 0.6 : 0; centered(g, 'E : continuer', VH - 18, ink, sh); g.globalAlpha = 1;
+  g.globalAlpha = card.t > 0.8 && !c.auto ? 0.6 : 0; centered(g, Manette.keyed('E : continuer'), VH - 18, ink, sh); g.globalAlpha = 1;
 }
 function drawTitle(g) {
   const s = saved && saved.state; Art.drawTitle(g, clock, s ? { buds: Object.keys(Story.MEMORIES).map(k => !!s.keep.mem[k]), bloom: s.end, boat: s.keep.boat, chat: s.keep.joy.chat } : {}, Cine.title());
-  if (Cine.title().t < 0) { if (clock > 1.2) { g.globalAlpha = 0.72 + Math.sin(clock * 2.6) * 0.28; centered(g, 'Appuie sur E', 104, '#f4ecff', '#140c3c'); g.globalAlpha = 1; } return; } if (!Cine.titleReady()) return;
+  if (Cine.title().t < 0) { if (clock > 1.2) { g.globalAlpha = 0.72 + Math.sin(clock * 2.6) * 0.28; centered(g, Manette.keyed('Appuie sur E'), 104, '#f4ecff', '#140c3c'); g.globalAlpha = 1; } return; } if (!Cine.titleReady()) return;
   const options = saved ? [[confirmErase ? 'Effacer l\'ancienne ?' : 'Nouvelle partie'], ['Continuer']] : [['Commencer']];
   options.forEach(([label], i) => { // posé sur le lac : le village reste visible
     const on = i === Math.min(titleChoice, options.length - 1), x = 28, y = 197 - (options.length - i) * 13 + 3, ink = '#1c0c44';
@@ -1311,7 +1312,7 @@ function drawTitle(g) {
     Art.text(g, label, x, y, on ? '#fff4b0' : '#c8b0e0', null);
     if (on) { const X = x - 9 + Math.round(Math.sin(clock * 5) * 0.8); Art.ell(g, X, y + 4, 3.5, 4.5, ink); Art.ell(g, X, y + 4, 2.5, 3.5, '#ffe068'); }
   });
-  centered(g, 'Flèches ou ZQSD : bouger      E, Entrée ou Espace : valider', VH - 12, '#c8b8f0', null);
+  centered(g, Manette.keyed('Flèches ou ZQSD : bouger      E, Entrée ou Espace : valider'), VH - 12, '#c8b8f0', null);
 }
 
 function render() { Cine.during(paint); }
@@ -1328,7 +1329,7 @@ function paint() {
   Gestes.drawLids(g);
   if (mode === 'dialog') drawDialog(g);
   if (Gestes.GAMES[mode]) Gestes.GAMES[mode].panel(g);
-  if (mode === 'fish' && fish.fight) Gestes.drawBar(g); else if (mode === 'fish') { const now = biting(), t = now ? 'E : TIRE !' : fish.msg, w = Art.textWidth(t) + 24; Art.panel(g, (VW - w) / 2 | 0, VH - 34, w, 20); centered(g, t, VH - 27, now ? GOLD : '#ffffff'); }
+  if (mode === 'fish' && fish.fight) Gestes.drawBar(g); else if (mode === 'fish') { const now = biting(), t = now ? Manette.keyed('E : TIRE !') : fish.msg, w = Art.textWidth(t) + 24; Art.panel(g, (VW - w) / 2 | 0, VH - 34, w, 20); centered(g, t, VH - 27, now ? GOLD : '#ffffff'); }
   if (mode === 'clock') { g.fillStyle = 'rgba(8,8,28,.5)'; g.fillRect(0, 0, VW, VH); const h = menu.options.length * 14 + 14; drawMenu(g, menu.options, menu.index, VW / 2 - 104, (VH - h) / 2, 208, h); }
   if (mode === 'notebook') drawNotebook(g);
   if (toasts.length && mode !== 'notebook') { const t = toasts[0], w = Art.textWidth(t.t) + 20, y = Math.round(42 - Math.max(0, 0.2 - t.age) * 60); Art.panel(g, (VW - w) / 2 | 0, y, w, 18, 1); centered(g, t.t, y + 6, GOLD); }
@@ -1347,7 +1348,7 @@ let last = 0;
 function frame(now) {
   requestAnimationFrame(frame); // demandée d'abord : une erreur de dessin gâche une image, pas la partie
   const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
-  update(dt); render(); if (toPaint.length && dt < 0.03) { const [id, d, i] = toPaint.shift(); if (i.pose) Art.playing(id, d, i); else sprites[id][d][i]; }
+  Manette.tick(dt); update(dt); render(); if (toPaint.length && dt < 0.03) { const [id, d, i] = toPaint.shift(); if (i.pose) Art.playing(id, d, i); else sprites[id][d][i]; }
 }
 placeActors();
 document.getElementById('attente').remove();
