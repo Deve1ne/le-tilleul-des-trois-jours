@@ -120,5 +120,3 @@ Pêche, ricochets, grenouilles, cache-cache : ils se recommencent autant qu'on v
 Du JavaScript et un canvas, sans aucune dépendance. Les décors, les personnages et la musique sont écrits en code ; les airs existent aussi en MIDI dans `midi/`.
 
 `node test.js` joue des dizaines de parties et vérifie que chaque histoire peut se terminer.
-
-Pour publier une version : `git tag v1.1`, puis `git push origin v1.1`. GitHub teste le jeu, fabrique l'installeur, l'essaie et le met dans les Releases.
