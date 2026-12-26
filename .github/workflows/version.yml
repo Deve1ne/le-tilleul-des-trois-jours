@@ -1,0 +1,41 @@
+# Une étiquette v1.0, v1.1... : on teste le jeu, on fabrique l'installeur, on l'essaie, on le publie.
+name: Version
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  installeur:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tester le jeu
+        run: node test.js 60
+      - name: Fabriquer l'installeur
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --version 6.4.3 -y --no-progress }
+          & $iscc "/DVersion=$($env:GITHUB_REF_NAME.TrimStart('v'))" installeur\tilleul.iss
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Installer, vérifier, désinstaller
+        run: |
+          $nom = 'Le Tilleul des trois jours'; $app = "$env:LOCALAPPDATA\Programs\Le Tilleul"
+          Start-Process sortie\Installer-Le-Tilleul.exe '/VERYSILENT /SUPPRESSMSGBOXES' -Wait
+          foreach ($f in @('index.html') + (Get-ChildItem js -Name | ForEach-Object { "js\$_" })) {
+            if ((Get-FileHash $f).Hash -ne (Get-FileHash "$app\$f").Hash) { throw "$f absent ou différent" }
+          }
+          $lien = "$([Environment]::GetFolderPath('Desktop'))\$nom.lnk"
+          if (-not (Test-Path $lien)) { throw 'pas de raccourci sur le bureau' }
+          $r = (New-Object -ComObject WScript.Shell).CreateShortcut($lien)
+          "Raccourci : $($r.TargetPath)"
+          if (-not (Test-Path $r.TargetPath)) { throw 'le raccourci ne mène nulle part' }
+          Start-Process "$app\unins000.exe" '/VERYSILENT' -Wait; Start-Sleep 3
+          if ((Test-Path $lien) -or (Test-Path "$app\index.html")) { throw 'désinstallation incomplète' }
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME sortie/Installer-Le-Tilleul.exe --title "Le Tilleul des trois jours $env:GITHUB_REF_NAME" --notes-file installeur/notes.md
