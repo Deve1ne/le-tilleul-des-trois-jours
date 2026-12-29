@@ -34,7 +34,7 @@ const Cine = (() => {
   function draw(g) {
     if (eve && !(mode === 'cine' && scene && scene.away)) carry(g);
     if (mode === 'cine' && scene) {
-      scene.draw(g, scene.t); const b = Math.round(26 * ease(Math.min(scene.t / 0.5, (scene.len - scene.t) / 0.4))); g.fillStyle = '#080610'; g.fillRect(0, 0, VW, b); g.fillRect(0, VH - b, VW, b);
+      scene.draw(g, scene.t); Peintures.show(g, scene.art, scene.t, scene.len); const b = Math.round(26 * ease(Math.min(scene.t / 0.5, (scene.len - scene.t) / 0.4))); g.fillStyle = '#080610'; g.fillRect(0, 0, VW, b); g.fillRect(0, VH - b, VW, b);
       if (scene.words) scene.words(g, scene.t); black(g, scene.dark ? scene.dark(scene.t) : 0); if (scene.light) black(g, scene.light(scene.t), '#fff8e0');
     }
     black(g, veil);
@@ -111,7 +111,7 @@ const Cine = (() => {
     const gate = World.PLACES.porte, stop = World.PLACES.porte_b, put = ([x, y]) => { hero.x = x; hero.y = y; hero.dir = 'down'; };
     if (OFF) return then();
     play({
-      len: SKY + WALK, song: 'titre', start: () => put(gate), skip: () => put(stop), end() { hero.walk = 0; put(stop); then(); }, dark: t => Math.max(1 - t / 1.4, cut(t, SKY, 0.6)),
+      len: SKY + WALK, song: 'titre', art: [...LINES.map((_, i) => [`prologue${i + 1}`, i ? 0.6 + i * EACH : -1, 1.2 + (i + 1) * EACH]), ['arrivee', SKY - 0.6, SKY + 2.9]], start: () => put(gate), skip: () => put(stop), end() { hero.walk = 0; put(stop); then(); }, dark: t => Math.max(1 - t / 1.4, cut(t, SKY, 0.6)),
       view: t => t < SKY ? flight(ease(t / SKY) * 0.5 + t / SKY * 0.5) : [stop[0], stop[1] + 20],
       tick(dt) { const t = scene.t - SKY - 0.7, k = unit(t / 2.4); if (t < 0) return; put([mix(gate[0], stop[0], k), mix(gate[1], stop[1], k)]); hero.walk = k < 1 ? hero.walk + dt * 7 : 0; if (t > 0 && k < 1 && Math.floor(t * 3.2) !== Math.floor((t - dt) * 3.2)) Sound.play('toc', 0.25); },
       mist: t => 0.12 + 0.88 * ease(t / SKY) ** 1.5, // la brume monte pendant qu'on regarde
@@ -132,7 +132,7 @@ const Cine = (() => {
   function aube({ title: name, lines }, then) {
     const { day } = state, len = 3 + lines.length * 1.5, to = [[[T.x, T.y - 178], [T.x, T.y - 70]], [[250, 590], [300, 540]], [[488, 170], [488, 120]]][day - 1];
     play({
-      len, still: true, end: then, at: t => [day, mix(4.3, 6, ease(t / (len - 0.6))) * 60], view: t => slide(...to, t / len), dark: t => 1 - t / 0.9, front: t => day === 3 ? mix(-0.3, 0.12, ease(t / len)) : null, mist: () => 1.7,
+      len, still: true, end: then, art: [[`aube${day}`, -1]], at: t => [day, mix(4.3, 6, ease(t / (len - 0.6))) * 60], view: t => slide(...to, t / len), dark: t => 1 - t / 0.9, front: t => day === 3 ? mix(-0.3, 0.12, ease(t / len)) : null, mist: () => 1.7,
       cues: [[0.5, () => Sound.play('cot')], ...[60, 64, 67, 72, 76].map((n, i) => [0.7 + i * 0.32, () => Sound.note('harp', n - (day - 1) * 3, 0, 1.4, 0.7)])],
       draw(g, t) { if (day === 1) Art.birds(g, 1 + t * 1.7); }, words(g, t) { caption(g, t, 0.7, len, name, 8, GOLD); lines.forEach((l, i) => caption(g, t, 1.2 + i * 1.6, i === lines.length - 1 ? len : 2.7 + i * 1.6, l, low, CREAM)); },
     });
@@ -150,14 +150,14 @@ const Cine = (() => {
     const day = state.day, span = (a, b, len) => t => [day, mix(a, b, ease(t / len)) * 60];
     if (state.loop && day === 1 && h === 19 && first('soir')) {
       const wake = p => p ? 1 + Math.hypot(p.x - T.x, p.y - T.y) / 150 : 2.9;
-      return play({ len: 4.4, still: true, at: span(18.2, 19.1, 1.6), view: t => slide([T.x - 60, T.y + 30], [T.x + 40, T.y + 60], t / 4.4), dark: t => 1 - t / 0.4, doused: (t, p) => t < wake(p), cues: [1.4, 1.75, 2.1, 2.5, 2.9].map((at, i) => [at, () => { Sound.play('allume', 0.6); Sound.note('musicbox', [67, 71, 74, 79, 83][i], 0, 1, 0.6); }]), draw() {} });
+      return play({ len: 4.4, still: true, art: [['soir', 2.5]], at: span(18.2, 19.1, 1.6), view: t => slide([T.x - 60, T.y + 30], [T.x + 40, T.y + 60], t / 4.4), dark: t => 1 - t / 0.4, doused: (t, p) => t < wake(p), cues: [1.4, 1.75, 2.1, 2.5, 2.9].map((at, i) => [at, () => { Sound.play('allume', 0.6); Sound.note('musicbox', [67, 71, 74, 79, 83][i], 0, 1, 0.6); }]), draw() {} });
     }
     if (day === 2 && h === 13 && Story.rain(state) && first('averse')) {
-      return play({ len: 4.2, still: true, at: span(12.2, 13.3, 2.6), view: t => slide([T.x + 30, T.y + 20], [T.x + 90, T.y + 70], t / 4.2), dark: t => 1 - t / 0.4, light: t => t > 1.7 && t < 2.3 ? (Math.floor(t * 14) % 3 ? 0.5 : 0) * (2.3 - t) / 0.6 : 0, cues: [[1.7, () => Sound.play('tonnerre')]], draw() {} });
+      return play({ len: 4.2, still: true, art: [['averse', 1.6]], at: span(12.2, 13.3, 2.6), view: t => slide([T.x + 30, T.y + 20], [T.x + 90, T.y + 70], t / 4.2), dark: t => 1 - t / 0.4, light: t => t > 1.7 && t < 2.3 ? (Math.floor(t * 14) % 3 ? 0.5 : 0) * (2.3 - t) / 0.6 : 0, cues: [[1.7, () => Sound.play('tonnerre')]], draw() {} });
     }
     if (day === 3 && (h === 13 && first('porte') || h === 20)) {
       const gate = h === 13, text = gate ? 'La brume a passé la porte nord.' : 'La brume est au bord de la place.';
-      return play({ len: 4.6, still: true, at: gate ? span(8.5, 13, 3.8) : span(15, 20, 3.8), view: t => gate ? slide([488, 100], [470, 190], t / 4.6) : slide([T.x, T.y - 170], [T.x, T.y - 40], t / 4.6), dark: t => 1 - t / 0.4, mist: () => 1.8, cues: [[0.3, () => Sound.play('fog')]], draw() {}, words(g, t) { caption(g, t, 1.2, 4.6, text, low, CREAM); } });
+      return play({ len: 4.6, still: true, art: [[gate ? 'porte' : 'place', 1.6]], at: gate ? span(8.5, 13, 3.8) : span(15, 20, 3.8), view: t => gate ? slide([488, 100], [470, 190], t / 4.6) : slide([T.x, T.y - 170], [T.x, T.y - 40], t / 4.6), dark: t => 1 - t / 0.4, mist: () => 1.8, cues: [[0.3, () => Sound.play('fog')]], draw() {}, words(g, t) { caption(g, t, 1.2, 4.6, text, low, CREAM); } });
     }
   }
 
@@ -165,7 +165,7 @@ const Cine = (() => {
   function minuit(lines, places, then) {
     const LONG = 3.3, n = lines.length, at = t => Math.min(n - 1, Math.floor(t / LONG)), part = t => t / LONG - at(t), stops = places.map(([p]) => place(p));
     play({
-      len: n * LONG, still: true, song: 'brume', end: then, view: t => { const [x, y] = stops[at(t)], s = at(t) % 2 ? 1 : -1; return [x + (part(t) - 0.5) * 30 * s, y - 28]; }, dark: t => Math.max(1 - part(t) * LONG / 0.4, (part(t) * LONG - LONG + 0.3) / 0.3),
+      len: n * LONG, still: true, song: 'brume', art: [['minuit', -1, LONG]], end: then, view: t => { const [x, y] = stops[at(t)], s = at(t) % 2 ? 1 : -1; return [x + (part(t) - 0.5) * 30 * s, y - 28]; }, dark: t => Math.max(1 - part(t) * LONG / 0.4, (part(t) * LONG - LONG + 0.3) / 0.3),
       front: t => at(t) ? 1 : mix(-0.25, 0.7, ease(part(t))), mist: t => places[at(t)][1] ? 1.05 + 0.25 * part(t) : 0.9 + 0.85 * ease((part(t) - 0.35) * 1.5), doused: t => !places[at(t)][1] && part(t) > 0.45,
       next() { const i = at(scene.t); if (i < n - 1) { scene.t = (i + 1) * LONG; return true; } },
       cues: [[0.1, () => Sound.play('fog')], ...places.map(([, warm], i) => [i * LONG + LONG * 0.45, () => i && Sound.note('harp', warm ? 74 : 50, 0, 1.6, 0.6)])],
@@ -178,7 +178,7 @@ const Cine = (() => {
   function retour([day, min], lines, then) {
     const from = (day - 1) * 1080 + Math.max(0, min - 360), S = 1.7, run = Math.max(lines.length * 1.5, 1.4 + from / 1000), len = S + run + 0.7;
     play({
-      len, still: true, hud: true, end: then, start: () => ['old', 'tired'].forEach(k => Art.greatTree(k)), view: t => [T.x, T.y - 76 + 20 * ease(t / len)], dark: t => 1 - t / 0.3, light: t => Math.max(0, (t - len + 0.7) / 0.7),
+      len, still: true, hud: true, end: then, art: [['retour', -1, S + 0.6]], start: () => ['old', 'tired'].forEach(k => Art.greatTree(k)), view: t => [T.x, T.y - 76 + 20 * ease(t / len)], dark: t => 1 - t / 0.3, light: t => Math.max(0, (t - len + 0.7) / 0.7),
       at: t => { const m = from * (1 - ease((t - S) / run)), d = Math.min(2, Math.floor(m / 1080)); return [d + 1, 360 + m - d * 1080]; }, back: t => t > S, mist: t => t < S ? 2 : 1.4,
       cues: [[0.2, () => Sound.play('grelot')], [0.7, () => Sound.play('grelot')], [1.2, () => Sound.play('grelot')], [S, () => Sound.play('rewind')]],
       draw(g, t) { [0.2, 0.7, 1.2].forEach(o => burst(g, T.x, T.y - 30, t - o, 12, 40)); if (t < S + 0.6) spark(g, T.x, T.y - 30, 1.2 + Math.sin(t * 13) * 0.2); }, words(g, t) { lines.forEach((l, i) => caption(g, t, S - 0.5 + i * 1.5, S + 1.1 + i * 1.5, l, low, CREAM)); },
@@ -201,7 +201,7 @@ const Cine = (() => {
   // La brume cherche dans tout le village, ne trouve rien, et se referme sur la seule personne qui reste.
   function cherche(lines, then) {
     const TURN = 7.2, len = 11; play({
-      len, still: true, smooth: true, song: 'brume', festive: t => 1 - ease((t - TURN + 2) / 2.4), end: then, start() { eve.r = 170; hero.mood = 'peur'; }, dark: t => 1 - t / 0.6, view: t => t < TURN - 1 ? slide([T.x, T.y - 210], [T.x, T.y - 74], t / 5.4) : slide([T.x, T.y - 74], EYE, (t - TURN + 1) / 2.2),
+      len, still: true, smooth: true, song: 'brume', art: [['cherche', 6.4, len]], festive: t => 1 - ease((t - TURN + 2) / 2.4), end: then, start() { eve.r = 170; hero.mood = 'peur'; }, dark: t => 1 - t / 0.6, view: t => t < TURN - 1 ? slide([T.x, T.y - 210], [T.x, T.y - 74], t / 5.4) : slide([T.x, T.y - 74], EYE, (t - TURN + 1) / 2.2),
       front: t => mix(0.7, 1.3, ease(t / 6)), mist: t => 1 + 1.1 * ease(t / 7), tick() { const t = scene.t; eve.r = mix(170, 40, ease((t - TURN) / 3)); if (t > TURN + 1) hero.dir = t < TURN + 1.7 ? 'left' : t < TURN + 2.4 ? 'right' : 'down'; },
       cues: [[0.2, () => Sound.play('fog')], [TURN, () => Sound.play('fog')], [TURN + 1.4, () => Sound.play('vent', 0.8)], [TURN + 2.6, () => Sound.play('grelot')]], draw() {}, words(g, t) { lines.forEach((l, i) => caption(g, t, 0.7 + i * 2.4 + (i > 2 ? 0.2 : 0), i > 2 ? len : 2.9 + i * 2.4, l, low, i > 2 ? GOLD : CREAM)); },
     });
@@ -209,7 +209,7 @@ const Cine = (() => {
   // Le quatrième matin.
   function matin(morning, wake, then) {
     eve = null; hero.mood = ''; wake();
-    play({ len: 6, still: true, end: then, dark: () => 0, light: t => 1 - t / 1.6, at: t => [3, mix(5.6, 9, ease(t / 5.4)) * 60], view: t => slide([T.x, T.y - 190], [hero.x, hero.y - 34], t / 5.8), cues: [[0.6, () => chime([60, 64, 67, 72, 76, 79])], [2.4, () => Sound.play('bell')]], draw(g, t) { Art.birds(g, 0.6 + t * 1.3); }, words(g, t) { caption(g, t, 0.9, 5.8, morning[0], 8, GOLD); caption(g, t, 2, 5.8, morning[1], low, CREAM); } });
+    play({ len: 6, still: true, end: then, art: [['matin', 1.4]], dark: () => 0, light: t => 1 - t / 1.6, at: t => [3, mix(5.6, 9, ease(t / 5.4)) * 60], view: t => slide([T.x, T.y - 190], [hero.x, hero.y - 34], t / 5.8), cues: [[0.6, () => chime([60, 64, 67, 72, 76, 79])], [2.4, () => Sound.play('bell')]], draw(g, t) { Art.birds(g, 0.6 + t * 1.3); }, words(g, t) { caption(g, t, 0.9, 5.8, morning[0], 8, GOLD); caption(g, t, 2, 5.8, morning[1], low, CREAM); } });
   }
   // Les lanternes de ceux qui sont venus. Qui n'a pas pu dire ce qu'il avait à dire vient sans lumière.
   const lanterns = () => !eve ? [] : scene && scene.hands ? [[HERE[0], HERE[1] - 6, 120], [HERE[0], HERE[1] - 6, 74], ...crowd().filter(a => a.visible).map(a => [a.x, a.y - 12, 22])] : [[HERE[0], HERE[1] - 12, 44], ...crowd().filter(a => a.visible && warm(a.id)).map(a => [a.x, a.y - 12, a.id === 'mathis' ? 40 : 25])];
@@ -260,7 +260,7 @@ const Cine = (() => {
   function reste(then) {
     if (OFF) return then(); const bench = [384, 433], home = [hero.x, hero.y, hero.dir], CALL = 4, who = actors.odile;
     play({
-      len: 8.4, still: true, at: t => [3, mix(18.6, 19.7, ease(t / 4)) * 60], start() { [hero.x, hero.y, hero.dir, hero.sit] = [...bench, 'down', 1]; for (const a of crowd()) a.visible = a === who; [who.x, who.y, who.dir] = [330, 452, 'right']; who.dance = false; }, end() { [hero.x, hero.y, hero.dir] = home; hero.sit = 0; hero.walk = 0; placeActors(); then(); },
+      len: 8.4, still: true, art: [['reste', 5.4]], at: t => [3, mix(18.6, 19.7, ease(t / 4)) * 60], start() { [hero.x, hero.y, hero.dir, hero.sit] = [...bench, 'down', 1]; for (const a of crowd()) a.visible = a === who; [who.x, who.y, who.dir] = [330, 452, 'right']; who.dance = false; }, end() { [hero.x, hero.y, hero.dir] = home; hero.sit = 0; hero.walk = 0; placeActors(); then(); },
       view: t => slide([T.x, T.y - 120], [bench[0] - 6, bench[1] - 4], t / 3.2), dark: t => Math.max(1 - t / 0.6, (t - 7.4) / 0.9), cues: [[1.2, () => Sound.play('allume', 0.6)], [CALL, () => { who.act = { what: 'note', t: clock }; Sound.play('voix', 0.8); chime([67, 71, 74]); }], [CALL + 0.5, () => { hero.act = { what: '!', t: clock }; hero.sit = 0; hero.dir = 'left'; }], [6.8, () => Sound.play('bell')]],
       tick(dt) { const k = unit((scene.t - CALL - 1.2) / 2); if (!k) return; hero.x = mix(bench[0], who.x + 18, k); hero.y = mix(bench[1], who.y + 1, k); hero.walk = k < 1 ? hero.walk + dt * 8 : 0; }, draw() {},
     });
@@ -270,7 +270,7 @@ const Cine = (() => {
   function depart(then) {
     if (OFF) return then(); const gate = place('porte'), from = [484, 146], home = [hero.x, hero.y, hero.dir], TURN = 4.6, small = ['lison', 'nestor', 'mathis'];
     play({
-      len: 9.4, still: true, start() { [hero.x, hero.y] = from; hero.dir = 'up'; [...crowd()].sort((a, b) => small.includes(b.id) - small.includes(a.id)).forEach((a, i) => { const row = i < 9 ? 0 : 1; [a.x, a.y] = [484 + ((i % 9) - 4) * 17 + row * 8, 166 + row * 16 + (i % 3) * 2]; Object.assign(a, { dir: 'up', dance: false, roam: false, visible: true, path: null, walk: 0 }); }); },
+      len: 9.4, still: true, art: [['depart', 5.4]], start() { [hero.x, hero.y] = from; hero.dir = 'up'; [...crowd()].sort((a, b) => small.includes(b.id) - small.includes(a.id)).forEach((a, i) => { const row = i < 9 ? 0 : 1; [a.x, a.y] = [484 + ((i % 9) - 4) * 17 + row * 8, 166 + row * 16 + (i % 3) * 2]; Object.assign(a, { dir: 'up', dance: false, roam: false, visible: true, path: null, walk: 0 }); }); },
       end() { [hero.x, hero.y, hero.dir] = home; hero.walk = 0; placeActors(); then(); }, view: t => slide([T.x, T.y - 90], [gate[0], gate[1] + 56], (t - 0.4) / 2.6), dark: t => Math.max(1 - t / 0.5, (t - 8.2) / 1),
       tick(dt) { const t = scene.t, k = t < TURN ? 0.55 * unit((t - 2.4) / 2) : 0.55 + 0.45 * unit((t - TURN - 1.9) / 1.8), go = k > 0 && k < 1 && (t < TURN - 0.2 || t > TURN + 1.9); hero.dir = t > TURN && t < TURN + 1.7 ? 'down' : 'up'; hero.x = mix(from[0], gate[0], k); hero.y = mix(from[1], gate[1] - 14, k); hero.walk = go ? hero.walk + dt * 7 : 0; },
       cues: [[1.5, () => Sound.play('bell')], [TURN - 0.3, () => { crowd().forEach((a, i) => { a.act = { what: i % 4 ? 'note' : 'coeur', t: clock + (i % 5) * 0.07 }; }); chime([67, 71, 74, 79]); }], [TURN + 0.7, () => { hero.act = { what: 'coeur', t: clock }; }], [TURN + 2.2, () => { ['lison', 'nestor'].forEach(id => { actors[id].act = { what: 'saut', t: clock }; }); Sound.play('bell'); }]], draw() {},
@@ -698,7 +698,7 @@ const Cine = (() => {
   return {
     during, aube, lapse, hour, minuit, retour, gather, cherche, matin, open, item, depart, reste, lanterns, festive: () => mode === 'cine' && scene && scene.festive ? scene.festive(scene.t) : eve && !state.end ? 0 : 1,
     clearing(x, y) { const c = mode === 'cine' && scene && scene.clear ? scene.clear(scene.t) : eve && [HERE[0], HERE[1] - 10, eve.r]; return c ? 1 - unit((1 - Math.hypot(x - c[0], (y - c[1]) * 1.35) / c[2]) * 1.9) : null; },
-     plan: (name, then) => PLANS[name](then), PLANS, house: id => (id === 'ruine' && mode === 'cine' && scene && scene.whole && scene.whole(scene.t) ? 'avant' : id), empty: () => mode === 'cine' && !!scene && !!scene.empty, sail: () => mode === 'cine' && scene && scene.sail ? scene.sail(scene.t) : 0,
+     plan(name, then) { PLANS[name](then); if (scene) scene.art = Peintures.PLANS[name]; }, PLANS, house: id => (id === 'ruine' && mode === 'cine' && scene && scene.whole && scene.whole(scene.t) ? 'avant' : id), empty: () => mode === 'cine' && !!scene && !!scene.empty, sail: () => mode === 'cine' && scene && scene.sail ? scene.sail(scene.t) : 0,
     front: () => mode === 'cine' && scene && scene.front ? scene.front(scene.t) : eve ? 1.3 : null, doused: p => mode === 'cine' && !!scene && !!scene.doused && scene.doused(scene.t, p), back: () => mode === 'cine' && !!scene && !!scene.back && scene.back(scene.t), hud: () => !!scene && !!scene.hud, indoors: () => mode === 'cine' && !!scene && !scene.view,
     title, titleReady, pressTitleCard, replay, press, tick, view, draw, release, flowers, bud, arrival,
     joy(id) { if (!OFF && !state.end) queue.push({ id, wait: id === 'lampe' ? 9 : 0.35 }); }, // les réverbères finissent d'abord leur chanson

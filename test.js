@@ -319,3 +319,16 @@ for (const c of [{}, ...['adieu', 'lu', 'soupe', 'chante', 'verite', 'cloche', '
   assert.deepStrictEqual(M.read([pad('x', [], [0.7, 0.7])], null).codes, ['PadRight', 'PadDown']); assert.deepStrictEqual(M.read([pad('x', [], [0.9, 0.2])], null).codes, ['PadRight']); assert.strictEqual(M.read([pad('x', [], [0.2, 0.2])], null).aim, null);
   assert.strictEqual(M.read([pad('x', [], [0.65, 0.7])], 'PadRight').aim, 'PadRight'); assert.strictEqual(M.read([pad('x', [12])], null).aim, 'PadUp');
   assert.strictEqual(acts('Xbox 360 Controller', 0), 'ok'); assert.strictEqual(acts('Pro Controller (Vendor: 057e Product: 2009)', 1), 'ok'); assert.strictEqual(acts('Pro Controller (Vendor: 057e Product: 2009)', 0), 'cancel'); assert.strictEqual(acts('Vendor: 054c', 3), 'book'); }
+// Les gestes : sans appuyer, comme en appuyant sur tout, chacun se termine, et chacun retrouve sa place quand la scène se joue ailleurs.
+{ const code = require('fs').readFileSync(__dirname + '/js/mains.js', 'utf8') + ';Mains', who = (x, y) => ({ x, y, dir: 'down', visible: true });
+  for (const mash of [false, true]) for (const name of ['sonner', 'accorder', 'clouer', 'cueillir', 'attendre', 'mousse', 'raconter', 'tendre', 'barrer', 'souffler', 'caresser']) {
+    const actors = Object.fromEntries(Object.keys(S.NAMES).map((id, i) => [id, who(300 + i * 9, 500)])), w = { World, Story: S, actors, guests: {}, hero: who(320, 505), cat: who(330, 500), cam: { x: 0, y: 0 }, held: new Set(), MOVES: {}, state: S.newGame(), mode: 'dialog', inside: null, clock: 0, VW: 384, VH: 216, Sound: new Proxy({}, { get: () => () => {} }), wall: () => false, facing: () => 'down', snapCamera() {}, Art: { textWidth: t => t.length * 6 } };
+    const M = require('vm').runInNewContext(code, w), before = JSON.stringify([actors.anselme, actors.rosalie, actors.lison].map(p => [p.x, p.y, p.visible])); let ends = 0; M.start(name, () => { ends++; w.mode = 'dialog'; });
+    for (let i = 0; i < 3600 && !ends; i++) { if (mash && i % 7 === 0) i % 5 ? M.press('ok') : M.press('down', [0, 1]); M.tick(1 / 60); w.clock += 1 / 60; }
+    assert.strictEqual(ends, 1, 'geste sans fin : ' + name); assert.strictEqual(JSON.stringify([actors.anselme, actors.rosalie, actors.lison].map(p => [p.x, p.y, p.visible])), before, 'habitants déplacés : ' + name);
+  } }
+// Les images peintes : chacune est sur le disque, chaque scène illustrée existe, et chaque visage demandé a sa case (sinon le jeu montrerait les pixels, sans prévenir).
+{ const fs = require('fs'), P = require('./js/peintures.js'), cine = fs.readFileSync(__dirname + '/js/cine.js', 'utf8'), drawn = fs.readFileSync(__dirname + '/js/portraits.js', 'utf8');
+  for (const f of P.files()) assert(fs.existsSync(__dirname + '/' + f), 'image absente : ' + f); for (const p in P.PLANS) assert(cine.includes(`    ${p}(then) {`), 'scène inconnue : ' + p);
+  for (const id in S.NAMES) assert(P.files().includes(`images/tetes/${id}.webp`), 'tête absente : ' + id); assert(new Set(P.MOODS).size === 11);
+}

@@ -25,7 +25,7 @@ jobs:
         run: |
           $nom = 'Le Tilleul des trois jours'; $app = "$env:LOCALAPPDATA\Programs\Le Tilleul"
           Start-Process sortie\Installer-Le-Tilleul.exe '/VERYSILENT /SUPPRESSMSGBOXES' -Wait
-          foreach ($f in @('index.html') + (Get-ChildItem js -Name | ForEach-Object { "js\$_" })) {
+          foreach ($f in @('index.html') + (Get-ChildItem js, images -Recurse -File | Resolve-Path -Relative)) {
             if ((Get-FileHash $f).Hash -ne (Get-FileHash "$app\$f").Hash) { throw "$f absent ou différent" }
           }
           $lien = "$([Environment]::GetFolderPath('Desktop'))\$nom.lnk"

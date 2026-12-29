@@ -120,6 +120,7 @@
     if (!scene || kind !== (past.bloom ? 'gold' : 'old')) scene = paint(kind = past.bloom ? 'gold' : 'old');
     if (!logos) { logos = [nameplate(), logo('des trois jours', 2)]; hero = [8, 9].map(i => root.Art.character('hero').up[i]).map(f => backlit(f, f.width, f.height, 70, -30)); cat = root.Art.cat.assis.right.map(f => backlit(f, f.width, f.height, 60, -30)); }
     const R = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+    if (!root.Peintures.title(g, film.pan, past.bloom)) {
     g.save(); g.translate(0, Math.round(film.pan * TOP)); g.drawImage(scene.back, 0, -TOP);
     for (let i = 0; i < 90; i++) { const x = hash(i, 71) * VW, y = -hash(i, 72) * TOP; if (Math.sin(clock * (0.8 + hash(i, 73) * 2) + i) > -0.5) R(x, y, 1, 1, i % 4 ? '#b0a8f0' : '#ffffff'); if (i < 7) { R(x - 1, y, 3, 1, '#d8d0ff'); R(x, y - 1, 1, 3, '#d8d0ff'); } }
     for (let i = 0; i < 46; i++) { const x = hash(i, 1) * 186, y = hash(i, 2) * 66; if (Math.sin(clock * (1 + hash(i, 3) * 2) + i) > -0.4) R(x, y, 1, 1, i % 5 ? '#c8b8f8' : '#ffffff'); }
@@ -144,7 +145,8 @@
     // la brume rampe le long de la rive : nappes fondues en haut et en bas
     if (!veils) veils = [40, 96].map(y => { const [c, v] = mk(256, 46), m = v.createLinearGradient(0, 0, 0, 46); v.drawImage(fog, 0, y, 256, 46, 0, 0, 256, 46); for (const [p, a] of [[0, 0], [0.35, 0.5], [0.6, 1], [0.85, 0.5], [1, 0]]) m.addColorStop(p, `rgba(0,0,0,${a})`); v.globalCompositeOperation = 'destination-in'; v.fillStyle = m; v.fillRect(0, 0, 256, 46); return c; });
     veils.forEach((veil, i) => { g.globalAlpha = 0.62; const o = ((clock * (i ? -4 : 6)) % 256 + 256) % 256; for (let x = o - 256; x < VW; x += 256) g.drawImage(veil, Math.round(x), 148 + i * 8); });
-    g.globalAlpha = 1; g.restore(); birds(g, film.t > 20 ? clock % 34 : film.t); if (film.t < 0 || film.t < 1.5 && film.t > 0) { const a = film.t < 0 ? 1 - clock / 1.5 : 0; if (a > 0) { g.globalAlpha = a; R(0, 0, VW, VH, '#080610'); g.globalAlpha = 1; } }
+    g.globalAlpha = 1; g.restore(); }
+    birds(g, film.t > 20 ? clock % 34 : film.t); if (film.t < 0 || film.t < 1.5 && film.t > 0) { const a = film.t < 0 ? 1 - clock / 1.5 : 0; if (a > 0) { g.globalAlpha = a; R(0, 0, VW, VH, '#080610'); g.globalAlpha = 1; } }
     if (film.logo <= 0) return; // le nom s'écrit d'un trait de lumière
     const W = 238, edge = Math.round(film.logo * (W + 24)); g.save(); g.beginPath(); g.rect(0, 0, edge, 96); g.clip(); g.drawImage(logos[0], 0, 0); g.drawImage(logos[1], 4, 58); g.restore();
     if (film.logo < 1) for (let y = 6; y < 88; y += 2) { const k = hash(y, Math.floor(clock * 30)); g.globalAlpha = 0.9 * (1 - k * 0.6); R(edge - 3 - k * 14, y, 2 + k * 5, 1, k > 0.5 ? '#ffffff' : '#ffe890'); } g.globalAlpha = 1;

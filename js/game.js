@@ -47,18 +47,20 @@ function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state, x
 // ---------- Clavier et manette ----------
 const held = new Set();
 const MOVES = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ...Manette.CODES };
+const swap = () => toast(Peintures.toggle() ? 'Images peintes' : 'Images en pixels'); // d'un style à l'autre, même au milieu d'une scène
 const mute = () => toast(Sound.toggle() ? 'Son coupé' : 'Son activé');
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   const k = e.key.toLowerCase();
   // Les touches de déplacement sont lues par position : ZQSD sur AZERTY, WASD sur QWERTY.
   const act = MOVES[e.code] ? 'move' : [' ', 'enter', 'e'].includes(k) ? 'ok' : ['escape', 'backspace'].includes(k) ? 'cancel'
-    : ['c', 'tab'].includes(k) ? 'book' : ['g', 't'].includes(k) ? 'clock' : k === 'm' ? 'mute' : null;
+    : ['c', 'tab'].includes(k) ? 'book' : ['g', 't'].includes(k) ? 'clock' : k === 'm' ? 'mute' : k === 'i' ? 'images' : null;
   if (!act) return;
   e.preventDefault();
   Sound.unlock(); Manette.keyboard();
   if (act === 'move') held.add(e.code);
   if (act === 'mute') { if (!e.repeat) mute(); return; }
+  if (act === 'images') { if (!e.repeat) swap(); return; }
   if (act === 'ok' && e.repeat) return;
   if (e.repeat && mode === 'choeur') return; // une touche, une note
   press(act, MOVES[e.code]);
@@ -97,9 +99,10 @@ function press(act, move) {
 
 // ---------- Début, cartons, fin ----------
 function pressTitle(act, move) {
-  if (saved && move && move[1]) { titleChoice = 1 - titleChoice; confirmErase = false; Sound.play('move'); }
+  const n = saved ? 3 : 2; if (move && move[1]) { titleChoice = (titleChoice + move[1] + n) % n; confirmErase = false; Sound.play('move'); }
   if (act !== 'ok') return;
   Sound.play('ok');
+  if (titleChoice === n - 1) return void Peintures.toggle();
   if (saved && titleChoice === 1) {
     state = saved.state; hero.x = saved.x; hero.y = saved.y; lastHour = Math.floor(state.min / 60);
     placeActors(); snapCamera(); mode = 'play';
@@ -113,7 +116,7 @@ function pressTitle(act, move) {
 }
 const dawnCard = () => ({ title: `Aube du ${DAY_NAMES[state.day]} jour`, lines: [`Il reste ${(4 - state.day) * 24} heures avant la brume.`, ...(state.day === 1 && Story.memCount(state) ? ['Personne ne se souvient de rien.', 'Enfin. Presque.'] : [])], bg: '#0c0a18' });
 function startLoop(place = World.PLACES.depart) {
-  inside = null; Gestes.reset(); Cine.reset(); Vie.reset(); Mains.reset(); [hero.x, hero.y] = place; hero.dir = 'down'; lastHour = Math.floor(state.min / 60);
+  Mains.reset(); inside = null; Gestes.reset(); Cine.reset(); Vie.reset(); [hero.x, hero.y] = place; hero.dir = 'down'; lastHour = Math.floor(state.min / 60);
   chat = null; placeActors(); snapCamera(); save();
 }
 function showCards(list, then) { card = { list, then, t: 0 }; mode = 'card'; held.clear(); }
@@ -552,7 +555,7 @@ function unstick() { if (!inside && wall(hero.x, hero.y)) [hero.x, hero.y] = (Wo
 function snapCamera() { [cam.x, cam.y] = view(); }
 // Dehors, la caméra suit et s'arrête aux bords de la carte. Dedans, elle tient la pièce entière, et ne descend que si la boîte de dialogue cache quelqu'un.
 function view() {
-  const shot = Cine.view(); if (shot) return shot;
+  const shot = Cine.view(); if (shot) return shot; const at = Mains.view(); if (at) return [clampCam(at[0] - VW / 2, World.W - VW), clampCam(at[1] - VH / 2, World.H - VH)];
   if (!inside) return [clampCam(hero.x - VW / 2 - (mode === 'ricochet' ? 104 : 0), World.W - VW), clampCam(gaze ? World.TREE.y - 200 : hero.y - VH / 2 - 10 + (mode === 'choeur' ? 24 : 0), World.H - VH)];
   const r = Rooms.ROOMS[inside.id]; return [DEEP + r.w / 2 - VW / 2, DEEP - 13 + (mode === 'dialog' ? Math.max(0, hero.y - DEEP - 116) : 0)];
 }
@@ -594,13 +597,13 @@ function drawPerson(g, id, p, moving) {
   if (id === 'hero' && Vie.ghost) return Vie.drawGhost(g, x, y, p.dir, moving ? pose : 8);
   if (id === 'hero' && Vie.bowl() && mode !== 'cine') { const Y = y - (moving && pose % 4 > 0 && pose % 4 < 3 ? 1 : 0); if (p.dir === 'up') Vie.drawBowl(g, x, Y, 'up'); g.drawImage(Art.haul(p.dir, moving ? pose % 8 : 'rest', 'bol'), x - Art.CW / 2, y - Art.CH + 2); if (p.dir !== 'up') Vie.drawBowl(g, x, Y, p.dir); return; }
   if (id === 'hero' && Vie.load) { g.drawImage(Art.haul(p.dir, moving ? pose : 'rest'), x - Art.CW / 2, y - Art.CH + 2); return Vie.drawLoad(g, x, y - (moving && pose % 4 > 0 && pose % 4 < 3 ? 1 : 0)); }
-  const look = id === 'ursule' && state.keep.joy.lunettes ? 'ursule_nez' : id, sit = !moving && p.sit, own = !moving && id !== 'hero' && (p.home ? p.tool : toolOf(id)), frames = own && Art.gesture(look, own)[p.dir], tool = frames && own;
+  const look = id === 'ursule' && state.keep.joy.lunettes ? 'ursule_nez' : id, cue = Mains.cast(id), sit = !moving && p.sit, own = !cue && !moving && id !== 'hero' && (p.home ? p.tool : toolOf(id)), frames = own && Art.gesture(look, own)[p.dir], tool = frames && own;
   const talk = mode === 'dialog' && dialog, act = talk ? moodOf(talk, id) : {}, says = talk && talk.page && SPEAKER[talk.who] === id && talk.shown < talk.page.join('').length;
   const spell = 5 + (id.length * 37 + id.charCodeAt(0)) % 5, idle = !moving && !talk && !tool && !shelter && (id !== 'hero' || clock - hero.still > 6) && (clock + id.charCodeAt(1)) % spell; // un tic toutes les cinq à dix secondes
   const beat = tool === 'marteau' ? strikes(id) : tool === 'luth' && !tuned() ? 0 : (clock * 1.3 + p.x * 0.07) % 1 > 0.5;
-  const word = says ? Math.floor(talk.shown) : 0; let doing = !moving && (says || act.mood || act.pose) ? { pose: act.pose || (word % 40 > 12 ? Art.TALKS[look] : ''), mood: act.mood, open: says && word % 6 < 3, up: says && word % 24 > 12 } : idle !== false && idle < 1.5 ? { pose: 'tic', up: idle > 0.4 && idle < 0.7 || idle > 1 && idle < 1.25 } : null;
+  const word = says ? Math.floor(talk.shown) : 0; let doing = cue || (!moving && (says || act.mood || act.pose) ? { pose: act.pose || (word % 40 > 12 ? Art.TALKS[look] : ''), mood: act.mood, open: says && word % 6 < 3, up: says && word % 24 > 12 } : idle !== false && idle < 1.5 ? { pose: 'tic', up: idle > 0.4 && idle < 0.7 || idle > 1 && idle < 1.25 } : null);
   if (!moving && !doing && (sit || p.pose || p.mood)) doing = { pose: p.pose || '', mood: p.mood, up: p.pose && (clock * 0.8 + p.x) % 1 > 0.6 };
-  if (doing && sit) { doing.sit = 1; if (!doing.mood && !says && pose === 10) doing.mood = 'clos'; if (!says && pose === 9) doing.breath = 1; }
+  if (doing && !cue && sit) { doing.sit = 1; if (!doing.mood && !says && pose === 10) doing.mood = 'clos'; if (!says && pose === 9) doing.breath = 1; }
   if (doing && frames) { doing.tool = tool; doing.hit = +beat; doing.up = 0; }
   g.drawImage(doing ? Art.playing(look, p.dir, doing) : frames ? frames[+beat] : sprites[look][p.dir][pose], x - Art.CW / 2, y - Art.CH + 2);
   if (shelter) g.drawImage(shelter, x - 15 + (id === 'firmin' ? 9 : 0), over - 9 + (id === 'firmin' ? 14 : 0));
@@ -647,11 +650,11 @@ function drawWorld(g) {
   for (const h of World.HOUSES) if (near(h.x, h.y)) list.push([h.y, () => cover(g, h.x, h.y - 30, h.w, Art.houses[h.id].ay - 40, () => drawHouse(g, h, night))]);
   const T = World.TREE, tree = treeNow();
   list.push([T.y, () => { shadow(g, T.x, T.y - 2, 62); cover(g, T.x, T.y - 22, 180, 160, () => { Vie.lean(g, tree, T.x, T.y, 106, 186, Vie.bend('T', T.x, 3)); drawBuds(g); }); }]);
-  const alone = Cine.empty(); if (mode !== 'title' && !alone) list.push([hero.y, () => drawPerson(g, 'hero', hero, hero.moving && mode === 'play' || marching('hero') || Cine.walking())]);
+  const alone = Cine.empty(); if (mode !== 'title' && !alone) list.push([hero.y, () => drawPerson(g, 'hero', hero, hero.moving && mode === 'play' || marching('hero') || Cine.walking() || Mains.walking())]);
   if (!alone) for (const id of IDS) { const a = actors[id]; if (a && a.visible && near(a.x, a.y)) list.push([a.y, () => drawPerson(g, id, a, marching(id) || a.path || a.roam || clock - a.sneaks < 0.1 || (a.dance && mode !== 'dialog') || (state.cur.suit && id === 'lison' && a.walk))]); }
   if (cat.spot && mode !== 'title' && near(cat.x, cat.y, 16)) list.push([cat.y, () => drawCat(g)]);
   for (const p of Story.SPOTS) { const [x, y] = Gestes.at(p); if (p.kind !== 'chat' && near(x, y, 16) && p.cond(state)) list.push([y, () => drawSpot(g, p, x, y)]); }
-  Vie.things(list, near); Cine.flowers(g, list); Gestes.drawFrogs(g, list, near); Gestes.drawMail(list, near); if (mode === 'ricochet') list.push([hero.y + 1, () => Gestes.drawSkip(g)]);
+  Vie.things(list, near); Cine.flowers(g, list); Mains.things(g, list); Gestes.drawFrogs(g, list, near); Gestes.drawMail(list, near); if (mode === 'ricochet') list.push([hero.y + 1, () => Gestes.drawSkip(g)]);
   const c = cart(); if (c && near(...c)) list.push([c[1], () => { shadow(g, c[0], c[1] - 1, 26); const s = Art.props.carriole; drawSprite(g, s.frames[0], c[0], c[1], s.ax, s.ay); }]);
   if (mode === 'fish') list.push([FLOAT[1], () => fish.fight ? Gestes.drawFight(g) : drawFloat(g)]);
   for (const b of beasts) if (near(b.x, b.y, 16)) list.push([b.y, () => {
@@ -722,7 +725,7 @@ function drawChatter(g) {
 function drawSpot(g, p, x, y) {
   if (p.kind === 'poule') return Gestes.drawHen(g, p);
   if (p.kind === 'ricochet') return Gestes.drawStones(g, x, y);
-  if (p.kind !== 'herbe') return; // réverbères et grenouilles se voient tout seuls
+  if (p.kind !== 'herbe' || Mains.hides(p.id)) return; // réverbères et grenouilles se voient tout seuls
   const s = Math.sin(clock * 3 + x), px = Math.round(x - cam.x), py = Math.round(y - cam.y);
   Art.ell(g, px, py - 4, 9 + s, 7 + s, 'rgba(220,255,200,.22)'); drawSprite(g, Art.icons.herbe, x, y, 6, 8);
   if (s > 0.2) { g.fillStyle = '#ffffff'; g.fillRect(px + 4, py - 12, 1, 3); g.fillRect(px + 3, py - 11, 3, 1); }
@@ -870,12 +873,12 @@ const lit = id => Cine.doused() ? false : id === 'ruine' ? !!(state.cur.pardonne
 function drawHouse(g, h, night) {
   const a = Art.houses[Cine.house(h.id)]; drawSprite(g, a.img, h.x, h.y, a.ax, a.ay); Vie.door(g, h, a);
   if (night && lit(h.id)) for (const [lx, ly] of a.lights) { g.fillStyle = '#ffd870'; const x = Math.round(h.x + lx - cam.x), y = Math.round(h.y + ly - cam.y); g.fillRect(x - 5, y - 6, 4, 5); g.fillRect(x, y - 6, 5, 5); g.fillRect(x - 5, y, 4, 5); g.fillRect(x, y, 5, 5); }
-  if (h.id === 'auberge') g.drawImage(Art.balcony[(state.end ? state.keep.joy.clous : state.cur.balcon) ? 1 : 0], Math.round(h.x - 7 - cam.x), Math.round(h.y - 60 - cam.y));
+  if (h.id === 'auberge') Mains.balcony(g, (dy, fixed) => g.drawImage(Art.balcony[fixed || (state.end ? state.keep.joy.clous : state.cur.balcon) ? 1 : 0], Math.round(h.x - 7 - cam.x), Math.round(h.y - 60 - cam.y) + dy));
   if (a.clock) { // l'horloge de la mairie donne la vraie heure
     const x = Math.round(h.x - cam.x) + a.clock[0], y = Math.round(h.y - cam.y) + a.clock[1]; if (night) { g.fillStyle = '#ffe9a0'; g.fillRect(x - 4, y - 4, 9, 9); }
     for (const [turn, len, col] of [[state.min / 60, 5, '#584868'], [state.min / 720, 3, '#a03460']]) for (let i = 0; i <= len; i++) { g.fillStyle = col; g.fillRect(x + Math.round(Math.sin(turn * 6.2832) * i), y - Math.round(Math.cos(turn * 6.2832) * i), 1, 1); }
   }
-  if (h.id === 'tour') { g.save(); g.translate(Math.round(h.x - cam.x), Math.round(h.y - 94 - cam.y)); g.rotate(Math.sin(clock * 6) * 0.35 * Math.min(1, bellRing)); g.drawImage(Art.bell, -10, 1); g.restore(); }
+  if (h.id === 'tour') { g.save(); g.translate(Math.round(h.x - cam.x), Math.round(h.y - 94 - cam.y)); g.rotate(Mains.swing() ?? Math.sin(clock * 6) * 0.35 * Math.min(1, bellRing)); g.drawImage(Art.bell, -10, 1); g.restore(); }
   if (h.id === 'moulin') { const turn = state.end ? clock * 0.8 : 0.5; for (let i = 0; i < 4; i++) { g.save(); g.translate(Math.round(h.x - cam.x), Math.round(h.y - 84 - cam.y)); g.rotate(turn + i * Math.PI / 2); g.drawImage(Art.blade, -7, -47); g.restore(); } g.fillStyle = '#20142c'; g.fillRect(Math.round(h.x - cam.x) - 3, Math.round(h.y - 84 - cam.y) - 3, 6, 6); g.fillStyle = '#f0c850'; g.fillRect(Math.round(h.x - cam.x) - 2, Math.round(h.y - 84 - cam.y) - 2, 4, 4); }
 }
 function budSpots() { const keys = Object.keys(Story.MEMORIES); return Art.BUDS.map(([x, y], i) => ({ x: World.TREE.x - 106 + x, y: World.TREE.y - 186 + y, lit: !!state.keep.mem[keys[i]] && !Cine.hides(keys[i]) })); }
@@ -1005,7 +1008,8 @@ function drawRoom(g) {
   }
   const floor = Rooms.lying(id, 'gaspard'); if (id === 'ruine' && guests.gaspard && guests.gaspard.bed) list.push([floor.y, () => { const c = Art.furniture(id, floor, 'manteau'), look = sprites.gaspard.down[10]; g.drawImage(look, 0, 6, Art.CW, 17, X + floor.x - 34, Y + floor.y - 20, Art.CW, 17); g.drawImage(c.img, X + floor.x - 22, Y + floor.y - 17); snore(g, X + floor.x - 14, Y + floor.y - 24); }]);
   for (const who in guests) { const a = guests[who]; if (!a.bed) list.push([a.y, () => drawPerson(g, who, a, !!a.path)]); }
-  list.push([hero.y, () => drawPerson(g, 'hero', hero, hero.moving && mode === 'play' || marching('hero'))]);
+  list.push([hero.y, () => drawPerson(g, 'hero', hero, hero.moving && mode === 'play' || marching('hero') || Mains.walking())]);
+  Mains.things(g, list);
   list.sort((a, b) => a[0] - b[0]).forEach(e => e[1]()); Vie.drawBits(g);
   // La lumière : celle du dehors, réchauffée, puis chaque flamme.
   const L = light2d, warm = [255, 238, 214], a = ambient().map((v, i) => { const d = v * 0.5 + warm[i] * 0.46; return Math.round(d + ([112, 86, 124][i] - d) * dark * 0.86); }), lamp = halo('255,176,88');
@@ -1081,7 +1085,7 @@ const centered = (g, t, y, color, sh) => Art.text(g, t, (VW - Art.textWidth(t)) 
 const bag = () => Object.keys(Story.ITEMS).filter(i => i !== 'grelot' && Story.has(state, i)).map(i => [i, state.cur.items[i] || 1]);
 function drawHud(g) {
   if (state.end) return;
-  if (inside) return mode === 'dialog' ? null : drawStrip(g);
+  if (inside) return mode === 'dialog' || mode === 'geste' ? null : drawStrip(g);
   Art.panel(g, 6, 6, 104, 30, 0.85);
   Art.text(g, `Jour ${state.day}`, 14, 12, GOLD); const c = clockText(); Art.text(g, c, 102 - Art.textWidth(c), 12);
   for (let d = 0; d < 3; d++) { // trois jours, puis la brume
@@ -1130,8 +1134,8 @@ function drawDialog(g) {
   }
   if (d.page) {
     if (d.face) { g.save(); if (right) { g.translate(VW, 0); g.scale(-1, 1); } const t = clock - d.faceAt, mood = d.face.who[1], jolt = mood === 'surprise' && t < 0.24 ? -Math.sin(t / 0.24 * Math.PI) * 3 : mood === 'rire' && t < 0.7 ? -Math.abs(Math.sin(t * 13)) * 2 : 0, shake = (mood === 'peur' && t < 0.9) || (mood === 'colere' && t < 0.35) ? Math.sin(clock * 46) : 0;
-      const px = 8 + Math.round(shake - (d.enters && t < 0.14 ? (1 - t / 0.14) * 16 : 0)), py = y + 2 - d.face.height + Math.round(jolt), put = img => img && g.drawImage(img, px, py), words = d.page.join(''), at = Math.floor(d.shown);
-      put(d.face); if (mood !== 'rire' && mood !== 'clos' && (clock + d.face.who[0].length * 0.7) % 3.3 < 0.13) put(Art.facePart(d.face, 'yeux')); if (at < words.length && Math.floor(d.shown / 5) % 2 && /[^\s.,;:!?…«»]/.test(words[at])) put(Art.facePart(d.face, 'bouche')); g.restore(); }
+      const px = 8 + Math.round(shake - (d.enters && t < 0.14 ? (1 - t / 0.14) * 16 : 0)), py = y + 2 - d.face.height + Math.round(jolt), put = img => img && g.drawImage(img, px, py), words = d.page.join(''), at = Math.floor(d.shown), blink = (clock + d.face.who[0].length * 0.7) % 3.3 < 0.13, talk = at < words.length && Math.floor(d.shown / 5) % 2 && /[^\s.,;:!?…«»]/.test(words[at]);
+      if (!Peintures.face(g, d.face.who, 8, y + 2 - d.face.height, d.face.width, d.face.height)) { put(d.face); if (mood !== 'rire' && mood !== 'clos' && blink) put(Art.facePart(d.face, 'yeux')); if (talk) put(Art.facePart(d.face, 'bouche')); } g.restore(); }
     Art.panel(g, 8, y, VW - 16, h, 0.84);
     if (d.who) { const w = Art.textWidth(d.who) + 16, x = right ? VW - 72 - w : d.face ? 72 : 14; Art.panel(g, x, y - 12, w, 17, 1); Art.text(g, d.who, x + 8, y - 7, GOLD); }
     drawWords(g, d, y + 12);
@@ -1227,7 +1231,7 @@ function drawPeople(g) {
   const id = IDS[bookIndex], known = Story.met(state, id), seen = Object.values(state.keep.seen).filter(b => b.id === id).sort((a, b) => a.from - b.from), h = state.min / 60;
   // le portrait collé, et où trouver la personne en ce moment
   const shot = Art.portrait(id === 'ursule' && state.keep.joy.lunettes ? 'ursule_nez' : id, healed(id) ? 'sourire' : 'neutre');
-  if (known) g.drawImage(shot, 0, 6, 64, 66, 10, 97, 64, 66); else blank(g, 17, 104, 50, 56);
+  if (known) { if (!Peintures.face(g, shot.who, 14, 98, 56, 65)) g.drawImage(shot, 0, 6, 64, 66, 10, 97, 64, 66); } else blank(g, 17, 104, 50, 56);
   if (known) {
     ink(g, Story.NAMES[id], 80, 105, RED); Art.wrap(Story.ROLES[id], 104).forEach((l, i) => ink(g, l, 80, 116 + i * 10, FADED));
     if (!state.end) { const here = seen.find(b => b.day === state.day && b.from <= h && b.to > h); ink(g, 'En ce moment :', 80, 140, FADED); ink(g, here ? Story.PLACE_NAMES[here.place] : 'qui sait ?', 80, 151, here ? GREEN : INK); }
@@ -1254,7 +1258,7 @@ const prints = {};
 function drawMemories(g) {
   Object.entries(Story.MEMORIES).forEach(([k, label], i) => {
     const x = i < 3 ? 18 : 204, y = 27 + (i % 3) * 49, lit = state.keep.mem[k], stick = Art.photo(g, x, y, 84, 38, !!lit);
-    if (lit) { if (!prints[k]) { const [big, b] = Art.mk(VW, VH), [c, s] = Art.mk(84, 38); Art.drawVision(b, k, 30); s.imageSmoothingEnabled = true; s.imageSmoothingQuality = 'high'; s.drawImage(big, 20, 10, 344, 156, 0, 0, 84, 38); prints[k] = c; } g.drawImage(prints[k], x, y); }
+    if (lit) { if (!prints[k]) { const [big, b] = Art.mk(VW, VH), [c, s] = Art.mk(84, 38); Art.drawVision(b, k, 30); s.imageSmoothingEnabled = true; s.imageSmoothingQuality = 'high'; s.drawImage(big, 20, 10, 344, 156, 0, 0, 84, 38); prints[k] = c; } if (!Peintures.photo(g, k, x, y, 84, 38)) g.drawImage(prints[k], x, y); }
     else blank(g, x, y, 84, 38);
     stick(); Art.wrap(lit ? label : 'Souvenir à trouver', 72).forEach((l, j) => ink(g, l, x + 92, y + 5 + j * 11, lit ? RED : FADED));
   });
@@ -1290,7 +1294,7 @@ function drawMap(g) {
 function drawCard(g) {
   const c = card.list[0], ink = c.ink || '#ffffff', sh = c.ink ? null : '#181028';
   if (c.vision) {
-    Art.drawVision(g, c.vision, card.t); const show = k => { g.globalAlpha = Math.max(0, Math.min(1, (card.t - k) * 2)); };
+    if (!Peintures.show(g, [[c.vision, 0]], card.t, 9, 10, 156)) Art.drawVision(g, c.vision, card.t); const show = k => { g.globalAlpha = Math.max(0, Math.min(1, (card.t - k) * 2)); };
     show(0.7); centered(g, c.title, 173, GOLD, sh); c.lines.forEach((l, i) => { show(1.4 + i * 0.9); centered(g, l, 186 + i * 12, ink, sh); });
     if (card.t > 1.6) { g.globalAlpha = 0.6; Art.text(g, Manette.keyed('E'), VW - 14, VH - 12, ink, sh); } g.globalAlpha = 1; return;
   }
@@ -1305,9 +1309,9 @@ function drawCard(g) {
 function drawTitle(g) {
   const s = saved && saved.state; Art.drawTitle(g, clock, s ? { buds: Object.keys(Story.MEMORIES).map(k => !!s.keep.mem[k]), bloom: s.end, boat: s.keep.boat, chat: s.keep.joy.chat } : {}, Cine.title());
   if (Cine.title().t < 0) { if (clock > 1.2) { g.globalAlpha = 0.72 + Math.sin(clock * 2.6) * 0.28; centered(g, Manette.keyed('Appuie sur E'), 104, '#f4ecff', '#140c3c'); g.globalAlpha = 1; } return; } if (!Cine.titleReady()) return;
-  const options = saved ? [[confirmErase ? 'Effacer l\'ancienne ?' : 'Nouvelle partie'], ['Continuer']] : [['Commencer']];
+  const options = saved ? [[confirmErase ? 'Effacer l\'ancienne ?' : 'Nouvelle partie'], ['Continuer']] : [['Commencer']]; options.push([`Images : ${Peintures.on ? 'peintes' : 'pixels'}`]);
   options.forEach(([label], i) => { // posé sur le lac : le village reste visible
-    const on = i === Math.min(titleChoice, options.length - 1), x = 28, y = 197 - (options.length - i) * 13 + 3, ink = '#1c0c44';
+    const on = i === titleChoice, x = 28, y = 197 - (options.length - i) * 13 + 3, ink = '#1c0c44';
     for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 2], [1, 1], [-1, 1]]) Art.text(g, label, x + dx, y + dy, ink, null);
     Art.text(g, label, x, y, on ? '#fff4b0' : '#c8b0e0', null);
     if (on) { const X = x - 9 + Math.round(Math.sin(clock * 5) * 0.8); Art.ell(g, X, y + 4, 3.5, 4.5, ink); Art.ell(g, X, y + 4, 2.5, 3.5, '#ffe068'); }
@@ -1317,18 +1321,17 @@ function drawTitle(g) {
 
 function render() { Cine.during(paint); }
 function paint() {
-  const g = screen2d; g.imageSmoothingEnabled = false;
+  const g = screen2d; g.imageSmoothingEnabled = false; Peintures.begin(g);
   if (mode === 'title') return drawTitle(g);
   if (mode === 'card') return drawCard(g);
-  if (mode === 'geste') return Mains.draw(g);
   const [vx, vy] = view(), film = Cine.view(); if (film) [cam.x, cam.y] = film; else { cam.x += (vx - cam.x) * 0.14; cam.y += (vy - cam.y) * (gaze ? 0.03 : 0.14); }
   if (inside && (!film || Cine.indoors())) drawRoom(g); else drawWorld(g);
   if (mode === 'cine') { Cine.draw(g); if (Cine.hud()) drawHud(g); return; }
   if (fade) { g.globalAlpha = Math.max(0, Math.min(1, fade.run ? fade.t / 0.18 : (0.5 - fade.t) / 0.24)); g.fillStyle = '#000000'; g.fillRect(0, 0, VW, VH); g.globalAlpha = 1; }
-  Vie.drawGift(g); if (!film) { drawHud(g); Vie.drawGauge(g); Gestes.drawRound(g); } drawPrompt(g); Cine.draw(g);
+  Vie.drawGift(g); if (!film && !Mains.bare()) { drawHud(g); Vie.drawGauge(g); Gestes.drawRound(g); } drawPrompt(g); Cine.draw(g);
   Gestes.drawLids(g);
   if (mode === 'dialog') drawDialog(g);
-  if (Gestes.GAMES[mode]) Gestes.GAMES[mode].panel(g);
+  if (Gestes.GAMES[mode]) Gestes.GAMES[mode].panel(g); Mains.draw(g);
   if (mode === 'fish' && fish.fight) Gestes.drawBar(g); else if (mode === 'fish') { const now = biting(), t = now ? Manette.keyed('E : TIRE !') : fish.msg, w = Art.textWidth(t) + 24; Art.panel(g, (VW - w) / 2 | 0, VH - 34, w, 20); centered(g, t, VH - 27, now ? GOLD : '#ffffff'); }
   if (mode === 'clock') { g.fillStyle = 'rgba(8,8,28,.5)'; g.fillRect(0, 0, VW, VH); const h = menu.options.length * 14 + 14; drawMenu(g, menu.options, menu.index, VW / 2 - 104, (VH - h) / 2, 208, h); }
   if (mode === 'notebook') drawNotebook(g);
@@ -1338,7 +1341,7 @@ function paint() {
 // Agrandissement entier, en pixels physiques : tous les pixels gardent la même taille.
 function fit() {
   const c = screen2d.canvas, r = devicePixelRatio || 1, k = Math.max(1, Math.floor(Math.min(innerWidth * r / VW, innerHeight * r / VH)));
-  c.style.width = VW * k / r + 'px'; c.style.height = VH * k / r + 'px';
+  c.style.width = VW * k / r + 'px'; c.style.height = VH * k / r + 'px'; Peintures.fit(c.style.width, c.style.height, k);
 }
 addEventListener('resize', fit); fit();
 

@@ -1,0 +1,348 @@
+{
+ "style": "Hand-painted early 1990s fantasy adventure game artwork, anime cel look: crisp dark ink outlines, flat cel-shaded characters with hard-edged shadows, gouache painterly background, strong directional light, saturated colors. No text, no letters, no signature, no logo, no border.",
+ "tete": "Head and shoulders portrait, three-quarter view, face filling the picture, eyes looking slightly to the viewer's right, plain softly brushed %s background. Normal round human ears. ",
+ "gens": {
+  "maelle": [
+   "dusty rose",
+   "Woman of 30, village baker, warm golden blonde hair in a messy high bun with loose strands, dark pink ribbon headband, blue eyes, a little flour on one cheek, pink dress, white collar, cream apron straps."
+  ],
+  "bastien": [
+   "rust brown",
+   "Huge gentle village blacksmith of 60, a father, tanned weathered skin with deep wrinkles on the forehead and around kind tired eyes, completely bald, thick dark brown full beard with grey streaks and moustache, heavy brows, dark brown eyes, red shirt, brown leather apron straps, soot marks."
+  ],
+  "tibere": [
+   "soft violet",
+   "Wandering musician of 30, slim, long midnight blue hair to the shoulders, violet eyes, purple beret with one yellow feather, yellow scarf, violet tunic, wry charm."
+  ],
+  "odile": [
+   "pale slate blue",
+   "Elegant kind woman of 65, silver white hair in a bun on top of the head, thin round blue-grey glasses, grey-blue eyes, blue dress, lilac shawl with a small gold brooch, fine wrinkles."
+  ],
+  "anselme": [
+   "dark umber",
+   "Tired monk-like bell keeper of 60, brown hood over his head, long white beard and moustache, bushy white brows, deep-set dark eyes with bags, brown rough robe."
+  ],
+  "lison": [
+   "warm yellow",
+   "Little girl of 6, ginger orange hair in two thick braids with red bows, green eyes, many freckles, round cheeks, bright yellow dress with white collar, mischievous."
+  ],
+  "rosalie": [
+   "moss green",
+   "Innkeeper woman of 34, long loose auburn red hair, green headscarf with small cream dots, dark green eyes, tired eyes, green dress, cream apron straps."
+  ],
+  "gaspard": [
+   "ochre",
+   "Big burly woodcutter of 40, messy reddish brown hair, short reddish stubble beard and moustache, green eyes, slightly red nose, tired guilty look, mustard brown thick shirt with open collar."
+  ],
+  "helene": [
+   "cool grey blue",
+   "Woman of 36, long dark brown hair in a loose side braid falling on the shoulder, grey-blue eyes, reserved proud face, muted blue dress, sage green shawl."
+  ],
+  "mathis": [
+   "leaf green",
+   "Boy of 9, wild spiky copper brown hair, green eyes, serious stubborn face, green tunic, small white bandage around the left hand held near his chest."
+  ],
+  "sibylle": [
+   "deep teal",
+   "Elderly village healer woman of 65, a grandmother with a soft round feminine face, brown skin, crow's feet and deep smile lines, wrinkled cheeks, long silver white hair flowing under a deep teal hood with gold trim, teal-green eyes with lashes, calm severe look, teal robe, necklace with a green stone."
+  ],
+  "philemon": [
+   "dark wine red",
+   "Elderly stiff village bailiff of 65, old gaunt face with hollow cheeks, deep wrinkles on the forehead and around the mouth, bags under the eyes, clean-shaven, thin lips, white-grey hair to the jaw, tall dark indigo stovepipe hat with a gold band, blue-grey eyes, crimson coat, white ruffled jabot, gold chain."
+  ],
+  "colombe": [
+   "candy pink",
+   "Seamstress of 26, wavy dark plum bob hair with a pink fabric flower on one side, warm brown eyes, long lashes, cream blouse with pink collar, a needle with red thread pinned to it."
+  ],
+  "firmin": [
+   "postal blue",
+   "Shy postman of 32, light brown hair, blue eyes, blue postman cap with dark visor and gold trim, blue jacket with brass buttons, brown leather satchel strap, small blue ink stain on the chin.",
+   "In all six panels he has the same small blue ink stain on the chin."
+  ],
+  "yvon": [
+   "sea blue",
+   "Kind old fisherman of 75, deeply tanned wrinkled face, white hair, white bushy beard and thick white moustache covering the closed mouth, squinting gentle blue eyes, yellow ochre bucket hat with a rust band, teal shirt, braces."
+  ],
+  "ursule": [
+   "mauve pink",
+   "Gossipy lively old grandmother of 70, round wrinkled face, crow's feet, smile lines, soft sagging cheeks, grey mauve hair in a bun, round golden glasses pushed up on her forehead above the hairline, sharp brown eyes, plum dress, mustard yellow shawl, knowing smile."
+  ],
+  "basile": [
+   "royal purple",
+   "Flamboyant travelling salesman of 38, brown skin, black hair, elegant thin black moustache and tiny goatee, gold earring, striped magenta and cream turban with a gold jewel, purple coat, green scarf.",
+   "In all six panels he has the same thin curled black moustache above the mouth and the same small goatee."
+  ],
+  "nestor": [
+   "warm orange",
+   "Boy of 7, messy straw blond bowl haircut with a small white feather stuck in it, blue eyes, freckles, a missing front tooth, bright orange shirt with cream collar."
+  ]
+ },
+ "planche": "Expression sheet of exactly the same character as the reference picture, same face, same age, same hair, same clothes, same colors, same ink-outlined anime cel style, same plain %s background in every panel. Six equal panels in a grid of three columns and two rows, thin black lines between panels, no text, no numbers. Same head size, same three-quarter angle and same framing in every panel: only the face changes. In reading order: {cases}",
+ "humeurs": [
+  {
+   "joie": "happy open smile, bright eyes",
+   "rire": "laughing out loud, eyes squeezed shut in joy, mouth wide open",
+   "tendre": "tender soft gentle smile, half-lidded warm eyes",
+   "triste": "sad, eyebrows raised in the middle, looking down, closed mouth, dry eyes, no tears",
+   "peine": "crying, tears running down the cheeks, trembling mouth",
+   "peur": "frightened, wide eyes, small pupils, pale, clenched teeth"
+  },
+  {
+   "surprise": "surprised, eyes wide open, eyebrows high, small round open mouth",
+   "colere": "angry, frowning hard, glaring, tight mouth",
+   "doute": "doubtful, one eyebrow raised, sideways glance, crooked mouth",
+   "clos": "exactly like panel 5 but eyelids closed, calm",
+   "neutre": "calm neutral face, eyes open, mouth closed",
+   "parle": "exactly like panel 5 but speaking, mouth half open"
+  }
+ ],
+ "cine": {
+  "prologue1": {
+   "image": "Cinematic wide shot. a colossal ancient linden tree with a thick gnarled trunk and a dark round hollow in it, its branches hung with glowing paper lanterns, warm golden evening. Villagers of all ages in simple medieval clothes dance in a round under it, seen from a distance. small mountain village of cream stone cottages with red tiled roofs, a pointed bell tower and a windmill behind.",
+   "avec": []
+  },
+  "prologue2": {
+   "image": "Cinematic wide shot. A medieval village square at night, empty: under a colossal ancient linden tree with a thick gnarled trunk and a dark round hollow in it, the paper lanterns are going out one by one, a lute lies abandoned on the grass in the foreground, thick white fog creeps in low between the roots. Deep blue tones, one last warm lantern.",
+   "avec": []
+  },
+  "prologue3": {
+   "image": "Cinematic wide shot. A narrow medieval village street at blue dawn in the fog, completely deserted, every wooden shutter closed on the stone houses, wet cobblestones. High up on the right, one single small arched window is lit in yellow, and behind its glass the silhouette of a girl looks down at the empty street. Lonely, silent.",
+   "avec": []
+  },
+  "prologue4": {
+   "image": "Cinematic wide shot. Five villagers in plain medieval clothes stand apart from each other on a grey misty square, each turned away, heads lowered, not looking at one another, long shadows, cold light. Behind them the huge trunk of a linden tree with a few falling leaves.",
+   "avec": []
+  },
+  "arrivee": {
+   "image": "Cinematic wide shot. Dusk with rising mist. a ten-year-old child seen from behind, wild spiky red-orange hair, bright red scarf, teal tunic, cream trousers, brown boots, stands small on an ochre road under an old stone gate, looking down at a small mountain village of cream stone cottages with red tiled roofs, a pointed bell tower and a windmill where a few windows are lit, and a colossal ancient linden tree with a thick gnarled trunk and a dark round hollow in it rising above the roofs, violet and orange sky.",
+   "avec": []
+  },
+  "aube1": {
+   "image": "Cinematic wide shot. Radiant sunrise over a small mountain village of cream stone cottages with red tiled roofs, a pointed bell tower and a windmill, a colossal ancient linden tree with a thick gnarled trunk and a dark round hollow in it in the middle full of fresh green leaves, golden shafts of light, large white birds flying, dew sparkling, hopeful.",
+   "avec": []
+  },
+  "aube2": {
+   "image": "Cinematic wide shot. Grey rainy dawn on a mountain lake: heavy blue clouds, reeds bending, rings of the first raindrops on the water, a wooden pontoon, a windmill with still sails on the shore, a small patch of pale yellow light far away.",
+   "avec": []
+  },
+  "aube3": {
+   "image": "Cinematic wide shot, completely deserted, nobody in sight. Cold pale dawn on an empty ochre road at the edge of the village. Right behind an old stone gate stands a gigantic solid vertical wall of thick white fog, three times higher than the trees, filling the whole background from left to right and hiding everything behind it, silent and waiting. A few yellow linden leaves fall on the road.",
+   "avec": []
+  },
+  "soir": {
+   "image": "Cinematic wide shot. First evening in the village square: a colossal ancient linden tree with a thick gnarled trunk and a dark round hollow in it, street lamps just lit, warm yellow windows, fireflies, violet sky with first stars, a grey cat on a wall. Cosy and calm.",
+   "avec": []
+  },
+  "averse": {
+   "image": "Cinematic wide shot. Sudden summer downpour over the village square: slanting rain, a white flash of lightning behind a colossal ancient linden tree with a thick gnarled trunk and a dark round hollow in it, puddles splashing, a few tiny villagers run for shelter holding aprons and baskets over their heads.",
+   "avec": []
+  },
+  "porte": {
+   "image": "Cinematic wide shot. Thick white fog pours like slow water through an old stone gate and over the low walls into a village street, swallowing a wooden fence and a well, midday light turning pale and grey.",
+   "avec": []
+  },
+  "place": {
+   "image": "Cinematic wide shot. Night. High walls of white fog surround a village square on every side; in the middle, a colossal ancient linden tree with a thick gnarled trunk and a dark round hollow in it, almost leafless, holds a small circle of golden lamp light. Ominous and beautiful.",
+   "avec": []
+  },
+  "minuit": {
+   "image": "Cinematic wide shot. Seen from high above at midnight, under a big moon: an ocean of white fog rolls over a village, only the tip of a pointed bell tower, a windmill sail and the crown of a huge linden tree still stand out.",
+   "avec": []
+  },
+  "retour": {
+   "image": "Cinematic wide shot. Close-up of a child's open hand holding a small golden jingle bell, a closed hollow metal sphere with a thin cross-shaped slit at the bottom and a tiny ring on top, like on a cat collar, that shines with intense golden light rays, linden leaves whirling upwards all around, dark blue foggy background, magical.",
+   "avec": []
+  },
+  "fer": {
+   "image": "Cinematic wide shot. Sunrise on a country road, big golden sun low on the hills. A huge bald blacksmith with a brown beard (the man of picture 1) and his grown-up daughter with a golden bun (the woman of picture 2) hug tightly, seen from the side, eyes closed, moved to tears. On the low stone wall beside them, a neat row of small open rectangular baking tins for bread loaves, plain dark metal, empty, without lids or handles, sorted from tiny to large.",
+   "avec": [
+    "bastien",
+    "maelle"
+   ]
+  },
+  "chant": {
+   "image": "Cinematic wide shot, night by a mountain lake with a full moon and its long reflection. A very long wooden bench seen from the front. At the far left end of the bench sits the old lady of picture 1 with her lilac shawl, one hand on her mouth, moved, looking at the musician. At the far right end of the bench sits the blue-haired musician of picture 2, looking down at the lute he plays. Between them the middle of the bench is empty, wide enough for three people. Stars, tender silence.",
+   "avec": [
+    "odile",
+    "tibere"
+   ],
+   "lieu": "Wild shore of a mountain lake, reeds and grass."
+  },
+  "cloche": {
+   "image": "Cinematic wide shot. Top of a stone bell tower at dusk, open arches: the old hooded man with a long white beard of picture 1 pulls a new pale rope with all his weight, a big bronze bell swings above him catching the last orange light, far below tiny village roofs with lit windows, violet and orange sky.",
+   "avec": [
+    "anselme"
+   ]
+  },
+  "lucioles": {
+   "image": "Cinematic wide shot. Night in a dark forest clearing: the red-haired mother of picture 1 kneels in the grass facing her little girl with braids of picture 2; between them a glass jar full of glowing fireflies lights their faces from below with warm yellow-green light. They hold each other's hands, emotional, fireflies float around.",
+   "avec": [
+    "rosalie",
+    "lison"
+   ],
+   "lieu": "Deep forest clearing, only huge dark trees, ferns and grass all around."
+  },
+  "maison": {
+   "image": "Cinematic wide shot. Sunny vegetable garden with a wooden fence crossing the picture. On the near side, the burly man of picture 1 stands with both hands lying flat on the top rail. On the far side stand the boy of picture 2 and, a little behind, the woman of picture 3 beside a small gate. On the top rail in the middle stands a small red toy boat with a white sail. Hesitant, hopeful.",
+   "avec": [
+    "gaspard",
+    "mathis",
+    "helene"
+   ],
+   "lieu": "Garden of a medieval farm, one cream stone cottage with a red tiled roof in the distance."
+  },
+  "page": {
+   "image": "Cinematic wide shot. Night in a small hillside cemetery with a crescent moon, five simple old gravestones. The hooded bearded man of picture 1 and the bareheaded bailiff in a crimson coat of picture 2 kneel on each side of a gravestone, each holding one end of an old cut rope, bringing the two frayed ends together. A lantern on the ground lights them, a torn paper page lies on the grass.",
+   "avec": [
+    "anselme",
+    "philemon"
+   ],
+   "lieu": "Grassy hillside, old trees, medieval graveyard."
+  },
+  "cherche": {
+   "image": "Cinematic wide shot. Night. A gigantic wave of white fog towers over a village square and bends down like a searching hand towards a ten-year-old child seen from behind, wild spiky red-orange hair, bright red scarf, teal tunic, cream trousers, brown boots, alone at the foot of a colossal ancient linden tree with a thick gnarled trunk and a dark round hollow in it, holding a tiny golden light in the hand. Warm lanterns fading.",
+   "avec": []
+  },
+  "cinq": {
+   "image": "Cinematic wide shot. Out of thick white night fog, a dozen villagers of all ages come forward in a wide half circle, each carrying a warm lit lantern, faces gentle and moved, towards a ten-year-old child seen from behind, wild spiky red-orange hair, bright red scarf, teal tunic, cream trousers, brown boots, standing in the centre foreground.",
+   "avec": []
+  },
+  "ronde": {
+   "image": "Cinematic wide shot. Night festival: the whole village dances in a big joyful round hand in hand under a colossal ancient linden tree with a thick gnarled trunk and a dark round hollow in it covered with golden blossoms and paper lanterns, the fog is retreating far away under a starry sky; among the dancers in the foreground a small ten-year-old child seen from behind with spiky red-orange hair, a red scarf, a teal green tunic and cream trousers, holding hands with taller adults.",
+   "avec": []
+  },
+  "matin": {
+   "image": "Cinematic wide shot. Glorious morning: a colossal ancient linden tree with a thick gnarled trunk and a dark round hollow in it, entirely covered with golden white blossoms, petals drifting in clear sunlight, a village with smoke rising from the chimneys, sails of the windmill turning, villagers setting long tables with bread and flowers.",
+   "avec": []
+  },
+  "depart": {
+   "image": "Cinematic wide shot. Morning on an ochre road leaving a village by an old stone gate: a ten-year-old child seen from behind, wild spiky red-orange hair, bright red scarf, teal tunic, cream trousers, brown boots, walks away towards sunlit mountains and turns one hand up to wave; in the background under the gate a crowd of villagers wave goodbye, arms high.",
+   "avec": []
+  },
+  "reste": {
+   "image": "Cinematic wide shot. Blue evening: the open door of a windmill spills warm yellow light; the old lady of picture 1 with her lilac shawl stands on the threshold with a ladle in hand, calling and smiling, a steaming soup table behind her. In the foreground, a ten-year-old child seen from behind, wild spiky red-orange hair, bright red scarf, teal tunic, cream trousers, brown boots, runs towards the door.",
+   "avec": [
+    "odile"
+   ]
+  },
+  "tournee": {
+   "image": "Cinematic wide shot. Snowy winter night in a village street: the hooded healer woman of picture 1 walks alone from door to door with a lantern and a basket, footprints behind her, all the windows dark except one, big snowflakes, blue and warm light.",
+   "avec": [
+    "sibylle"
+   ]
+  },
+  "carriole": {
+   "image": "Cinematic wide shot. Early misty morning in autumn colours at a village gate: a small blond boy of five with a bowl haircut, a little bundle at his feet, seen from behind, watches a horse cart drive away on the road; beside him the old fisherman of picture 1 awkwardly holds out one hand towards him.",
+   "avec": [
+    "yvon"
+   ]
+  },
+  "couvert": {
+   "image": "Cinematic wide shot. Winter night inside a poor cottage: an old white-haired man sits very straight at a wooden table by candlelight, two plates are laid, his own and one in front of an empty chair. Through the window, snow piles up on the sill. Silent waiting, deep blue and amber.",
+   "avec": [],
+   "lieu": "Interior of a medieval cottage, plaster and timber walls, no other people."
+  },
+  "lampe": {
+   "image": "Cinematic wide shot. Dramatic low angle inside a cottage at night: a man's strong arm sweeps across a wooden table, an open book, a soup bowl and a burning oil lamp fly off the table in mid-air, splashes and sparks, harsh orange light, big shadow on the wall. No face visible.",
+   "avec": [],
+   "lieu": "Interior of a medieval cottage, plaster and timber walls."
+  },
+  "agneau": {
+   "image": "Cinematic wide shot. White misty morning on a country road: a small boy with midnight blue hair sits alone on a milestone; out of the fog comes a kind old man with a grey beard and a worn long coat, holding a white lamb in his arms. Soft pale golden light.",
+   "avec": [],
+   "lieu": "Open countryside, meadows and a dirt road."
+  },
+  "bouchon": {
+   "image": "Cinematic wide shot. Sunset on a lake: the old fisherman with a yellow hat of picture 1 and the little blond boy with a feather in his hair of picture 2 sit side by side on a wooden pontoon looking at each other and smiling, fishing rod forgotten, the red cork just going under with rings on the golden water.",
+   "avec": [
+    "yvon",
+    "nestor"
+   ],
+   "lieu": "Wild shore of a mountain lake, reeds and hills."
+  },
+  "feu": {
+   "image": "Cinematic wide shot. Night: a wooden cottage is burning, tall orange flames through the roof, sparks rising in a dark blue sky; in the foreground the dark silhouette of a big man carries a child in his arms away from the fire.",
+   "avec": []
+  },
+  "corde": {
+   "image": "Foggy night, forty years ago. Exactly two people. In the foreground a pale nervous seventeen-year-old youth with light brown jaw-length hair and a crimson coat cuts a thick bell rope with a knife, tears in his eyes. In the background a young man in a brown monk robe is fast asleep, his head on his arms on a small table, beside a cup of wine. One lantern on the table. Nobody else.",
+   "avec": [],
+   "lieu": "Interior of a medieval stone bell tower."
+  },
+  "bois": {
+   "image": "Cinematic wide shot. Dark forest at night drowned in white fog: far away, one tiny man with a raised lantern, lost, calls out between huge black tree trunks. Immense, silent, cold blue, a single warm dot of light.",
+   "avec": [],
+   "lieu": "Deep wild forest, nothing but trees."
+  },
+  "fagots": {
+   "image": "Cinematic wide shot. Blue snowy dawn in front of a windmill door: a neat bundle of firewood tied with string lies on the snowy doorstep; footprints lead away to a thin young man in a dark coat who leaves without looking back. A window has just lit up.",
+   "avec": []
+  },
+  "lettres": {
+   "image": "Cinematic wide shot. Outdoor wash-house with white sheets drying in the wind: the shy postman of picture 1 and the plum-haired seamstress of picture 2 face each other, blushing, while dozens of cream envelopes whirl around them in the sunlight.",
+   "avec": [
+    "firmin",
+    "colombe"
+   ]
+  },
+  "miche": {
+   "image": "Cinematic wide shot. Close shot of a single badly burnt round loaf of bread, its crust charred coal black, cracked, with a few dark brown patches, on a blue wooden window sill of a bakery at sunrise, thin grey smoke rising from it, a pot of geraniums, an empty street outside in the golden light, melancholy still life.",
+   "avec": []
+  },
+  "rondes": {
+   "image": "Cinematic wide shot. Night, small cemetery on a hill with five gravestones: the old hooded man with the white beard of picture 1 walks alone with a lantern among the graves; far behind, in a big dark house, one lit window with the motionless silhouette of a man in a tall hat.",
+   "avec": [
+    "anselme"
+   ]
+  },
+  "fuite": {
+   "image": "Cinematic wide shot. Dusk at the edge of a dark forest: a woman in a sage green shawl with a bag holds a boy by the hand, both seen from behind, hurrying into a wall of white fog that is about to swallow them. Cold violet light.",
+   "avec": [],
+   "lieu": "Edge of a wild forest, grass and huge trees."
+  },
+  "bateau": {
+   "image": "Cinematic wide shot. Sunny lake shore: the copper-haired boy of picture 1 and the blond boy of picture 2 crouch on a wooden pontoon, delighted, cheering at a small red toy boat with a white sail that floats, leaning a little, on sparkling blue water.",
+   "avec": [
+    "mathis",
+    "nestor"
+   ],
+   "lieu": "Wild shore of a mountain lake, reeds and hills."
+  },
+  "yeux": {
+   "image": "Foggy night forest. Two children walk hand in hand, seen from three quarters behind. On the left, a ten-year-old child with wild spiky red-orange hair, bright red scarf, teal tunic, cream trousers, brown boots. On the right, the smaller little girl of picture 1 with two ginger braids tied with red bows, wearing a bright yellow dress with a white collar and no scarf; she walks with her eyes closed and a trusting smile, a jar of fireflies under her arm. Far ahead a soft golden glow between the trees.",
+   "avec": [
+    "lison"
+   ],
+   "lieu": "Deep wild forest, nothing but trees and ferns."
+  },
+  "titre": {
+   "image": "Title screen key art, breathtaking composition. Sunset over a calm mountain lake. In the right half, on a hill at the water's edge, a colossal ancient linden tree with a huge golden sun setting right behind its crown, long light shafts; around its foot a small village of cream stone houses with red tiled roofs, lit windows, a pointed bell tower and a windmill. In the right foreground, seen from behind and small, a ten-year-old child with wild spiky red-orange hair, a long bright red scarf floating in the wind, teal tunic and brown boots stands in the tall grass next to a sitting grey cat, both looking at the tree. The upper left is a wide empty violet and orange sky with a few clouds; the lower left is dark quiet water with thin mist.",
+   "avec": [],
+   "taille": [
+    1664,
+    928
+   ]
+  }
+ },
+ "autres": {
+  "tilleul": {
+   "image": "Close view of the trunk of a colossal ancient linden tree, thick gnarled bark that vaguely suggests a kind sleeping old face, without being a human face; in the middle a round dark hollow from which a warm golden light glows, tiny golden motes floating, heart-shaped green and yellow leaves framing the top, dark green blurred background.",
+   "avec": [],
+   "taille": [
+    640,
+    768
+   ]
+  },
+  "ursule_nez": {
+   "image": "Exactly the same old lady as in the reference picture, same face, same hair, same clothes, same background, same framing. Only one change: her round golden glasses are now worn normally on her nose, in front of her eyes, and there is nothing on her forehead.",
+   "avec": [
+    "ursule"
+   ],
+   "taille": [
+    640,
+    768
+   ]
+  }
+ },
+ "monde": "Setting: a medieval European mountain village, thick-walled cream limestone cottages, steep red clay tile roofs, green ivy, small arched windows, wrought iron oil lanterns."
+}

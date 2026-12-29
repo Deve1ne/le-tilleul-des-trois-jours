@@ -25,10 +25,12 @@ Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
 
 [InstallDelete]
 Type: filesandordirs; Name: "{app}\js"
+Type: filesandordirs; Name: "{app}\images"
 
 [Files]
 Source: "..\index.html"; DestDir: "{app}"
 Source: "..\js\*"; DestDir: "{app}\js"
+Source: "..\images\*"; DestDir: "{app}\images"; Flags: recursesubdirs
 Source: "tilleul.ico"; DestDir: "{app}"
 
 ; Le jeu est une page : le raccourci l'ouvre dans le navigateur habituel.

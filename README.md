@@ -25,6 +25,7 @@ Puis un grelot tinte, et c'est de nouveau le premier matin. Le pain est encore a
 - **Dix-huit habitants**, qui ont chacun leurs heures, leurs lieux, et une chose qu'ils ne disent pas.
 - **Trois jours qui recommencent**, et un carnet qui, lui, n'oublie rien.
 - **Six grandes histoires** et **dix-neuf petits bonheurs** : on peut sauver le village, ou simplement retrouver des lunettes.
+- **Des cinématiques et des portraits peints**, dans le goût des jeux d'aventure des années 90. Tu préfères les pixels ? La touche I passe de l'un à l'autre, à tout moment.
 - **Pas de combat.** On parle, on écoute, on arrive à l'heure. On sonne une cloche, on fait des ricochets, on dirige un chœur de grenouilles.
 - Un jeu **plutôt facile**, en français, dans l'esprit des jeux d'aventure de la Super Nintendo. Compte une à deux heures.
 
@@ -32,6 +33,13 @@ Puis un grelot tinte, et c'est de nouveau le premier matin. Le pain est encore a
 |---|---|
 | ![La place, le premier jour](captures/place.png) | ![La même, le soir](captures/nuit.png) |
 | ![L'averse du deuxième jour](captures/pluie.png) | ![À l'auberge, à l'heure de la soupe](captures/auberge.png) |
+
+Quelques moments de l'histoire :
+
+| | |
+|---|---|
+| ![On raconte qu'au nord, un village danse sous un tilleul](captures/cine-prologue.jpg) | ![L'arrivée, un soir de brume](captures/cine-arrivee.jpg) |
+| ![L'orage sur la place](captures/cine-averse.jpg) | ![Minuit : la brume entre dans le village](captures/cine-minuit.jpg) |
 
 ## Jouer
 
@@ -61,6 +69,7 @@ Le jeu s'ouvre dans ton navigateur habituel, sans connexion internet. F11 pour l
 | Carnet | C | Y ou Menu | △ ou Options | X ou + |
 | Grelot | G | X | □ | Y |
 | Couper le son | M | Affichage | Create ou Share | − |
+| Images peintes ou en pixels | I | Écran-titre | Écran-titre | Écran-titre |
 
 Branche la manette, appuie sur un bouton : les indications à l'écran prennent ses noms.
 
@@ -102,7 +111,7 @@ Six histoires pèsent plus lourd que les autres. Rends-en **quatre** au Tilleul,
 
 ![Une pierre plate, et le bon moment](captures/ricochet.png)
 
-Pêche, ricochets, grenouilles, cache-cache : ils se recommencent autant qu'on veut. Et pendant les gestes en gros plan, si tu n'appuies pas, les mains finissent seules.
+Pêche, ricochets, grenouilles, cache-cache : ils se recommencent autant qu'on veut. Et pendant les gestes à faire au bon moment, si tu n'appuies pas, les mains finissent seules.
 
 ## Coups de pouce
 
@@ -118,5 +127,7 @@ Pêche, ricochets, grenouilles, cache-cache : ils se recommencent autant qu'on v
 ## Sous l'écorce
 
 Du JavaScript et un canvas, sans aucune dépendance. Les décors, les personnages et la musique sont écrits en code ; les airs existent aussi en MIDI dans `midi/`.
+
+Les tableaux des cinématiques et les portraits (`images/`) ont été peints par Qwen-Image, en local, avec ComfyUI et PyTorch : descriptions dans `outils/peintures.json`, `outils/peindre.py` pour peindre, `outils/ranger.py` pour les mettre dans le jeu. Les dessins d'origine, en code, sont toujours là : la ligne « Images » de l'écran-titre, ou la touche I, passe de l'un à l'autre.
 
 `node test.js` joue des dizaines de parties et vérifie que chaque histoire peut se terminer.
