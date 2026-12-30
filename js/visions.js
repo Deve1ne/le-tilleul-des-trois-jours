@@ -134,6 +134,18 @@
         q.translate(0, -42); q.rotate(-0.22); lit(q, 'M-10 -10 C-11 -24 10 -24 10 -10 C10 -2 5 3 0 3 C-5 3 -10 -2 -10 -10 Z', k.skin, '#ffe8c0', 1.8, 1.2); for (const x of [-5, 2.6]) { oval(q, x, -10, 1.9, 2.3, '#fffdf4'); oval(q, x - 0.6, -10.5, 1, 1.4, INK); } line(q, 'M-7.6 -14.4 Q-5 -16.4 -2.8 -15 M0.6 -15 Q3 -16.4 5.6 -14.4', k.hair, 1.1); line(q, 'M-6.4 -4 Q-3.6 -6 -1.2 -4.6 Q1.4 -6 4.4 -4', k.hair, 1.5); oval(q, -1.2, -1.6, 1.6, 1.5, '#7c2c30');
         lit(q, 'M-12 -15 C-14 -30 13 -31 12 -15 C5 -19 -5 -19 -12 -15 Z', '#d04880', '#fff0d0', 1.6, 1.6); line(q, 'M-7 -17.6 Q-6 -24 0 -27 M1 -18.4 Q3 -24 7 -25', '#f4ecd8', 2); oval(q, -1, -18, 1.8, 1.8, '#f8cc48'); q.restore(); }
     },
+    // La rive, avant l'aube : deux caisses, un pot de lait, et une canne posée par terre.
+    lait(q) {
+      q.fillStyle = fade(q, 0, 0, 0, 88, '#182060', '#385098', '#7c90c4', '#f0c0a8'); q.fillRect(0, 0, W, H); stars(q, 40, 40); ridge(q, 82, 26, 40, 11, '#38488c'); ridge(q, 86, 14, 18, 3, '#243470');
+      q.fillStyle = fade(q, 0, 84, 0, 140, '#c0a8b8', '#5c78b0', '#1c3868'); q.fillRect(0, 84, W, 72); for (let i = 0; i < 70; i++) { const y = 86 + hash(i, 131) * 42, x = hash(i, 132) * W; line(q, `M${x} ${y} l${6 + hash(i, 133) * 16} 0`, i % 2 ? '#e0c8d0' : '#38589c', 0.9); }
+      fill(q, `M0 126 Q190 114 ${W} 128 L${W} ${H} L0 ${H} Z`, '#1c3444'); grass(q, 122, 152, 240, ['#102838', '#24504c', '#3c6c54', '#183444'], 6); halo(q, 192, 128, 110, 'rgba(255,190,90,.4)');
+      const lamp = '#ffd8a0'; for (const x of [140, 244]) { lit(q, `M${x - 22} 134 L${x + 22} 134 L${x + 22} 156 L${x - 22} 156 Z`, '#6c4830', '#e0a870', x < 192 ? 1.6 : -1.6, 1.4); line(q, `M${x - 21} 144 L${x + 21} 144`, '#38241c', 1); }
+      back(q, 'ursule', 140, 142, 0.84, lamp, 2, 1.4, { wide: 1.02, over: () => { lit(q, 'M-24 -40 C-24 -60 -10 -68 0 -68 C10 -68 24 -60 24 -40 L0 -14 Z', '#c89830', '#fff0b0', 2, 1.8); line(q, 'M-14 -48 L0 -20 L14 -48', '#946c20', 1); }, top: hair => lit(q, round(0, -98, 7, 6.4), hair, '#fff0e0', 1.8, 1.4) });
+      back(q, 'yvon', 244, 142, 0.92, lamp, -2, 1.4, { wide: 1.08, over: () => line(q, 'M-12 -62 L-6 -14 M12 -62 L6 -14', '#5c3c28', 2.6), top: () => { lit(q, 'M-24 -86 C-12 -80 12 -80 24 -86 L20 -92 L-20 -92 Z', '#b88830', '#ffe8a8', -1.8, 1); lit(q, 'M-14 -90 C-14 -108 14 -108 14 -90 Z', '#c89840', '#fff0b8', -2, 1.6); line(q, 'M-14 -91 L14 -91', '#9c4828', 2.6); } });
+      { q.save(); q.translate(192, 152); lit(q, 'M-8 0 C-13 -8 -9 -14 -5 -17 L-6 -21 L6 -21 L5 -17 C9 -14 13 -8 8 0 Z', '#d89860', '#fff0d0', 1.6, 1.6); oval(q, 0, -21, 6, 2, '#fffdf0'); line(q, 'M8 -16 C15 -16 15 -6 9 -5', '#8c5430', 2); q.restore(); }
+      line(q, 'M282 153 L374 128', INK, 3); line(q, 'M282 153 L374 128', '#c89058', 1.6); // la canne, par terre
+      { q.save(); q.translate(92, 152); lit(q, 'M-7 0 L-7 -15 L7 -15 L7 0 Z', '#ffc850', '#fff8d0', 1.4, 1.4); line(q, 'M-7 -15 L-7 0 M7 -15 L7 0', '#3c2430', 1.4); lit(q, 'M-9 -15 L-4 -20 L4 -20 L9 -15 Z', '#4c3448', '#c89868', 1, 1); lit(q, 'M-9 0 L9 0 L9 3 L-9 3 Z', '#4c3448', '#c89868', 0, 1); halo(q, 0, -7, 50, 'rgba(255,226,130,.55)'); q.restore(); }
+    },
   };
 
   const TONE = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -154,6 +166,7 @@
     lucioles(g, t) { for (let i = 0; i < 11; i++) { const out = i > 5, a = t * (0.5 + hash(i, 121) * 0.5) + i * 2.1, x = out ? 192 + Math.sin(a) * (24 + hash(i, 122) * 60) : 193 + Math.sin(a) * 9, y = out ? 58 + Math.cos(a * 1.3) * 26 + hash(i, 123) * 16 : 116 + Math.cos(a * 1.4) * 10, k = 0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.9); g.globalAlpha = 0.2 + k * 0.25; ell(g, x, y, 4, 4, '#e0f870'); g.globalAlpha = 0.5 + k * 0.5; ell(g, x, y, 1.6, 1.6, '#fffff0'); } g.globalAlpha = 1; },
     maison: (g, t) => dust(g, t, 26, '#ffffe8', 9),
     page(g, t) { mist(g, t, 104, 0.28); g.globalAlpha = 0.1 + Math.sin(t * 9) * 0.03; ell(g, 262, 138, 34, 26, '#ffd070'); g.globalAlpha = 1; },
+    lait(g, t) { mist(g, t, 92, 0.16); g.globalAlpha = 0.1 + Math.sin(t * 8) * 0.03; ell(g, 92, 144, 34, 26, '#ffd880'); g.globalAlpha = 1; },
     anis(g, t) { mist(g, t, 116, 0.18); g.globalAlpha = 0.1 + Math.sin(t * 8) * 0.03; ell(g, 206, 84, 38, 30, '#ffd880'); g.globalAlpha = 1; },
   };
   const done = {};

@@ -262,7 +262,7 @@ function interact() {
   if (t.spot === cat.spot && cat.spot) { cat.love = clock; Sound.play('ronron'); }
   if (t.spot) return say(t.spot.steps());
   if (t.house) { const no = Rooms.closed(state, t.house); return no ? say(no) : enter(t.house); }
-  if (t.prop) return say((state.end && (t.prop.fin || state.keep.mem.anis && t.prop.refait) || t.prop.say).map(l => [t.prop.kind === 'sign' ? 'Panneau' : '', l]));
+  if (t.prop) return say((state.end && (t.prop.fin || state.keep.mem[t.prop.apres || 'anis'] && t.prop.refait) || (t.prop.apres && state.cur[t.prop.apres] && state.min < 24 * 60 && t.prop.refait) || t.prop.say).map(l => [t.prop.kind === 'sign' ? 'Panneau' : '', l]));
   say(Story.tree(state));
 }
 // ---------- Les maisons ----------
@@ -361,7 +361,7 @@ function doorOf(id, place) {
   return [h.x, h.y + 8];
 }
 const DIRS = { etal: 'down', forge: 'right', place_o: 'left', place_a: 'left', rive_m: 'left', rive_n: 'left', banc: 'left', quai: 'left', ponton: 'left', tombe: 'up', place_n: 'right', porte: 'up', porte_b: 'up', porte_h: 'up', porte_m: 'up', porte_c: 'left', porte_f: 'up',
-  lavoir: 'right', lavoir_u: 'left', lavoir_f: 'up', rivage: 'left', barriere: 'down',  jardin: 'left', tombe_p: 'left', tombe_b: 'up', tour_p: 'left',  atelier_f: 'left', chantier: 'right', table_g: 'left', table_f: 'right', rive: 'left' };
+  lavoir: 'right', lavoir_u: 'left', lavoir_f: 'up', rivage: 'left', barriere: 'down',  jardin: 'left', tombe_p: 'left', tombe_b: 'up', rive_u: 'left', seuil_h: 'down', seuil_f: 'up', tour_p: 'left',  atelier_f: 'left', chantier: 'right', table_g: 'left', table_f: 'right', rive: 'left' };
 const dirOf = (id, place) => id === 'mathis' && place === 'potager' && state.cur.parole ? 'up' : DIRS[place]; // Mathis regarde la barrière quand son père y est
 function placeActors() {
   unstick();
@@ -702,7 +702,7 @@ function pickChatter(dt) {
     if ((chat.t += dt) > 1.4 + words.length * 0.05 && ++chat.i && (chat.t = 0, chat.i >= chat.lines.length)) { quiet[chat.id] = clock + 14; chat = null; }
     return;
   }
-  if (state.end || toasts.length) return; // une annonce à la fois
+  if (toasts.length) return; // une annonce à la fois
   for (const [id, [who, cond, lines]] of Story.CHATTER.entries()) {
     if ((quiet[id] || 0) > clock || !cond(state.cur, state) || !Object.entries(who).every(([n, p]) => actors[n].place === p && !actors[n].path && actors[n].visible && Math.hypot(actors[n].x - hero.x, actors[n].y - hero.y) < 110)) continue;
     chat = { id, lines, i: 0, t: 0 }; for (const n in who) Story.witness(state, n); return;
@@ -1154,7 +1154,7 @@ function drawMenu(g, options, index, x, y, w, h) {
 const INK = '#3c2618', RED = '#a02820', GREEN = '#286430', FADED = '#8c6840';
 const ink = (g, t, x, y, col = INK) => Art.text(g, t, x, y, col, null);
 // L'histoire de chacun a trouvé sa fin : on pose le sceau.
-const HEALED = { maelle: 'fer', bastien: 'fer', tibere: 'chant', odile: 'chant', anselme: 'page', philemon: 'page', lison: 'lucioles', rosalie: 'lucioles', gaspard: 'maison', helene: 'maison', mathis: 'maison', colombe: 'lettres', firmin: 'lettres', yvon: 'oreille', ursule: 'lunettes', basile: 'anis', nestor: 'poules', sibylle: 'rhume' };
+const HEALED = { maelle: 'fer', bastien: 'fer', tibere: 'chant', odile: 'chant', anselme: 'page', philemon: 'page', lison: 'lucioles', rosalie: 'lucioles', gaspard: 'maison', helene: 'maison', mathis: 'maison', colombe: 'lettres', firmin: 'lettres', yvon: 'oreille', ursule: 'lait', basile: 'anis', nestor: 'poules', sibylle: 'garde' };
 const healed = id => HEALED[id] ? !!(state.keep.mem[HEALED[id]] || state.keep.joy[HEALED[id]]) : (state.keep.notes[id] || []).length === Object.keys(Story.NOTES[id]).length;
 function drawNotebook(g) {
   g.fillStyle = 'rgba(16,8,20,.62)'; g.fillRect(0, 0, VW, VH);
@@ -1261,7 +1261,7 @@ function drawMemories(g) {
     stick(); Art.wrap(lit ? label : 'Souvenir à trouver', 72).forEach((l, j) => ink(g, l, x + PW + 8, y + 3 + j * 11, lit ? RED : FADED));
   });
   const joys = Object.entries(Story.JOYS), found = joys.filter(([k]) => state.keep.joy[k]).length; bookJoy %= joys.length;
-  joys.forEach(([k], i) => { const x = 13 + i * 19 + (i > 8 ? 4 : 0); if (i === bookJoy) { g.fillStyle = 'rgba(255,250,234,.85)'; g.fillRect(x - 2, 172, 19, 25); g.fillStyle = RED; g.fillRect(x - 2, 196, 19, 1); } g.drawImage(Art.dried(i, state.keep.joy[k]), x, 172); });
+  joys.forEach(([k], i) => { const x = 11 + i * 18 + (i > 9 ? 4 : 0); if (i === bookJoy) { g.fillStyle = 'rgba(255,250,234,.85)'; g.fillRect(x - 1, 172, 18, 25); g.fillStyle = RED; g.fillRect(x - 1, 196, 18, 1); } g.drawImage(Art.dried(i, state.keep.joy[k]), x, 172); });
   ink(g, `Petits bonheurs : ${found} sur ${joys.length}`, 18, 199, FADED); const [k, label] = joys[bookJoy], t = state.keep.joy[k] ? label : 'Un bonheur à trouver'; ink(g, t, 368 - Art.textWidth(t), 199, state.keep.joy[k] ? RED : FADED);
 }
 const MAP = { x: 16, y: 25, k: 0.226 };

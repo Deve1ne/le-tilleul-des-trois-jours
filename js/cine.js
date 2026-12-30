@@ -394,7 +394,7 @@ const Cine = (() => {
     },
     // Cinq coups, un pour chacun. À chaque coup, des gens sortent du blanc.
     cinq(then) {
-      const E = 3.2, LINES = ['Un coup pour Armand, meunier.', 'Un coup pour Louis Vasseur.', 'Un coup pour Paul, son frère.', 'Un coup pour Jeanne, laitière.', 'Et un coup pour l\'enfant de la route.'], COME = [['ursule', 'odile', 'tibere'], ['maelle', 'bastien', 'basile'], ['yvon', 'nestor', 'colombe', 'firmin'], ['rosalie', 'lison', 'sibylle'], ['philemon', 'gaspard', 'helene', 'mathis']], R = [40, 66, 92, 118, 146, 186], len = E * 5 + 2.4;
+      const E = 3.2, LINES = ['Un coup pour Armand, meunier.', 'Un coup pour Louis Vasseur.', 'Un coup pour Paul, son frère.', 'Un coup pour Jeanne, laitière.', 'Et un coup pour l\'enfant de la route.'], COME = [['ursule', 'odile', 'tibere'], ['maelle', 'bastien', 'basile'], ['rosalie', 'lison', 'sibylle'], ['yvon', 'nestor', 'colombe', 'firmin'], ['philemon', 'gaspard', 'helene', 'mathis']], R = [40, 66, 92, 118, 146, 186], len = E * 5 + 2.4;
       const when = {}; COME.forEach((ids, i) => ids.forEach((id, j) => { when[id] = i * E + 0.5 + j * 0.28 + (id === 'gaspard' ? 0.7 : 0); })); when.anselme = E * 5 - 0.6;
       const settle = () => { eve.r = R[5]; crowd().forEach(sat); hero.mood = ''; };
       play({

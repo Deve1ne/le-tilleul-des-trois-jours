@@ -84,7 +84,7 @@
   const ROSE = [['#f060a8', '#ffb8dc', '#fff0a0']], WHITE = [['#e8ecff', '#ffffff', '#f8c840']], CORAL = [['#f05848', '#ffa890', '#ffe890']];
   const bushes = [WHITE, ROSE, CORAL].map((blooms, v) => { const [c, g] = mk(28, 24); leafy(g, [[7, 14, 6, 6], [21, 14, 6, 6], [14, 16, 10, 6], [14, 9, 9, 7]], LEAFY[v], 20 + v, blooms); return { img: outline(c), ax: 14, ay: 22 }; });
 
-  const BUDS = [[20, 98], [48, 114], [82, 123], [130, 123], [164, 113], [192, 98], [106, 116]];
+  const BUDS = [[20, 98], [48, 114], [82, 123], [130, 123], [164, 113], [192, 98], [106, 116], [66, 92]];
   // 'old' au premier jour, 'tired' au deuxième, 'dying' au troisième ; 'gold' quand il refleurit.
   const grown = {}, greatTree = kind => grown[kind] ||= growTree(kind); // un quart de seconde à peindre : une seule fois par état
   function growTree(kind) {

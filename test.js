@@ -24,7 +24,7 @@ const event = (s, npc) => { const e = S.EVENTS.find(e => e.npc === npc && e.cond
 const spot = (s, kind) => { for (const p of S.SPOTS.filter(p => p.kind === kind)) { assert(p.cond(s), p.id); play(s, p.steps()); assert(!p.cond(s)); } };
 const house = id => World.HOUSES.find(h => h.id === id);
 
-// ---------- 1. Les sept histoires
+// ---------- 1. Les huit histoires
 const fresh = () => { const c = S.newGame(); assert(c.loop === 0 && c.day === 3 && !S.has(c, 'grelot')); play(c, S.tree(c)); assert(S.has(c, 'grelot')); while (S.tick(c, 10) !== 'fog'); S.rewind(c); assert(c.loop === 1 && c.day === 1); return c; };
 const s = fresh();
 goto(s, 1, 11); talk(s, 'tibere', 'place_w');
@@ -98,7 +98,7 @@ talk(s, 'colombe', 'lavoir', 1); talk(s, 'firmin', 'lavoir_f'); talk(s, 'colombe
   goto(s, 2, 17.5); event(s, 'yvon'); assert(s.keep.joy.oreille && !lead('repas'));
   goto(s, 2, 20.5); s.cur.accord = s.cur.chante = 1; by('tibere', /la fin/); assert(S.knows(s, 'tibere', 'couvert')); delete s.cur.chante; delete s.cur.accord;
 }
-for (const j in S.JOYS) if (!['discours', 'soupe'].includes(j)) assert(s.keep.joy[j], j);
+for (const j in S.JOYS) if (!['discours', 'soupe', 'garde'].includes(j)) assert(s.keep.joy[j], j);
 
 // ---------- 3. Sans la cloche, Lison ne peut pas sortir du bois
 S.rewind(s); goto(s, 2, 20); talk(s, 'lison', 'clairiere'); assert(!s.cur.suit);
@@ -138,7 +138,7 @@ for (const full of [0, 1]) { const c = S.newGame(); c.end = true; if (full) { fo
 for (const full of [false, true]) {
   const again = () => { const s = S.newGame(); S.rewind(s); S.rewind(s); for (const m in S.MEMORIES) s.keep.mem[m] = 1; for (const j in S.JOYS) s.keep.joy[j] = 1; if (full) for (const id in S.NOTES) s.keep.notes[id] = Object.keys(S.NOTES[id]); return s; };
   const fresh = S.newGame(); S.rewind(fresh);
-  const dreams = S.GOSSIP.filter(g => g[1](again().cur, again())), heard = new Set(); assert.equal(dreams.length, 13); assert(!S.GOSSIP.some(g => g[1](fresh.cur, fresh)));
+  const dreams = S.GOSSIP.filter(g => g[1](again().cur, again())), heard = new Set(); assert.equal(dreams.length, 14); assert(!S.GOSSIP.some(g => g[1](fresh.cur, fresh)));
   for (let h = 6; h < 24; h += 0.5) for (const [id, , line] of dreams) { const s = again(); s.min = h * 60; if (!['home', 'gone'].includes(S.where(s, id)) && S.talk(s, id).includes(line)) heard.add(line); }
   for (const [id, , line] of dreams) assert(heard.has(line), id + ' ne raconte jamais son rêve');
 }
@@ -223,6 +223,28 @@ for (const cur of [{}, { cloche: 1 }, { aveu: 1, verite: 1 }, { cloche: 1, aveu:
   goto(c, night + 1, 10); if (night < 2) want('basile', 'place_b', /./); goto(c, night + 1, 21); want('anselme', tower, /./);
 }
 
+// La huitième : à deux heures du matin, qu'Yvon passe encore pour sourd ou non, l'une ou l'autre nuit. Sans la question, rien n'arrive.
+for (const open of [0, 1]) for (const night of [1, 2]) {
+  const c = fresh(), want = (id, place, re) => { assert.equal(S.where(c, id), place); return play(c, S.talk(c, id), o => Math.max(0, o.findIndex(([l]) => re.test(l)))); }, heard = () => { if (open) { c.cur.ecoute = 1; c.cur.late = { ecoute: c.day - 1 }; } };
+  c.keep.joy.lunettes = 1; c.keep.notes.anselme = ['tombe']; goto(c, 1, 9); want('ursule', 'lavoir_u', /laitière/); assert(S.knows(c, 'ursule', 'jeanne'));
+  want('colombe', 'atelier', /grand-mère/); assert(S.knows(c, 'colombe', 'lait')); goto(c, 1, 26.5); heard(); want('ursule', 'rive_u', /./); assert(S.knows(c, 'ursule', 'message')); assert(!S.EVENTS.some(e => e.npc === 'ursule' && e.cond(c))); play(c, S.talk(c, 'yvon')); play(c, S.talk(c, 'ursule'));
+  if (night === 1) { while (S.tick(c, 10) !== 'fog'); S.rewind(c); } else goto(c, 2, 7); goto(c, night, 10); heard();
+  want('yvon', 'rivage', /Ursule vous parle|Demandez/); assert(c.cur.question && S.knows(c, 'yvon', 'pourquoi')); goto(c, night, 25); assert.equal(S.where(c, 'ursule'), 'home');
+  goto(c, night, 26.2); assert(S.shown(c).some(l => l.id === 'lait_deux' && l.next.now)); event(c, 'ursule'); assert(c.keep.mem.lait); for (const id of ['ursule', 'yvon']) play(c, S.talk(c, id)); goto(c, night + 1, 10); for (const id of ['ursule', 'yvon', 'colombe', 'nestor']) play(c, S.talk(c, id));
+}
+{ // Le lendemain, Yvon ne refait plus le sourd devant qui l'a entendu avouer, et une nuit manquée se raconte et se rattrape.
+  const c = fresh(), says = id => play(c, S.talk(c, id), o => Math.max(0, o.findIndex(([l]) => /tout bas|la réponse/.test(l)))).lines.join(' '); c.cur.question = 1; goto(c, 2, 10); assert(/rien demandé/.test(says('yvon')));
+  c.cur.lait = 1; c.keep.notes.nestor = ['pleure']; assert(/deuxième caisse/.test(says('yvon')) && c.cur.entendu, 'le repas de Nestor reste possible');
+  const d = fresh(); d.cur.garde = 1; d.cur.parole = 1; d.keep.notes.sibylle = ['veille']; goto(d, 2, 10); play(d, S.talk(d, 'helene'), o => 0); assert.equal(d.cur.garde, 2); goto(d, 2, 25.2); event(d, 'helene'); assert(d.keep.joy.garde);
+}
+// La nuit de garde : que Gaspard ait parlé ou non, que Colombe sache ou non. Si l'on a trahi Hélène, plus personne ne garde.
+for (const cur of [{}, { parole: 1 }, { parole: 1, pardonne: 1, lac: 2, aime: 1 }]) {
+  const c = fresh(), want = (id, re) => play(c, S.talk(c, id), o => Math.max(0, o.findIndex(([l]) => re.test(l)))); c.keep.joy.rhume = 1; c.keep.notes.sibylle = ['mot', 'assiettes']; Object.assign(c.cur, cur);
+  goto(c, 1, 10); want('sibylle', /dormez/); assert(S.knows(c, 'sibylle', 'veille')); if (cur.parole) want('helene', /ne dort|ouvriez/); else { goto(c, 1, 21.5); assert.equal(S.where(c, 'helene'), 'jardin'); want('helene', /ne dort|ouvriez/); } assert.equal(c.cur.garde, 1);
+  { const bad = JSON.parse(JSON.stringify(c)); bad.cur.trahi = 1; bad.min = 25.5 * 60; assert(S.where(bad, 'helene') === 'gone' && S.where(bad, 'firmin') === 'home'); }
+  goto(c, 1, 24.5); assert.equal(S.where(c, 'helene'), 'seuil_h'); want('helene', /./); goto(c, 1, 25.2); event(c, 'helene'); assert(c.keep.joy.garde); for (const id of ['helene', 'firmin']) want(id, /./); goto(c, 2, 9); assert.notEqual(S.where(c, 'helene'), 'seuil_h'); want('sibylle', /./);
+}
+
 // ---------- La nuit : les deux premières se jouent jusqu'à 6 h, la troisième finit à minuit
 for (const day of [1, 2, 3]) {
   const c = fresh(); c.day = day; c.min = 1430; const r = S.tick(c, 40);
@@ -268,7 +290,7 @@ function simulate({ seed = 1, follow, all, goal, maxLoops = 40 }) {
   const pass = minutes => { const r = S.tick(c, minutes); if (r === 'fog') { S.rewind(c); pos = World.PLACES.depart; stats.seconds += 12; } return r; };
   const read = out => { stats.seconds += out.lines.join('').length / READ + out.lines.length * 0.3; if (out.finale) done = true; if (out.jeu) stats.seconds += 30; return out; };
   let lead = '', tries = 0; const tried = {}; // après un échec, il essaie une autre réponse
-  const pick = follow ? o => { const good = o.findIndex(([l]) => lead === 'discours' ? /discours|bonsoir/.test(l) : lead.startsWith('chat') ? /chat/.test(l) : /clé|montrer|page arrachée|registre|dormait|sœur|Mathis|mains de Firmin|tout bas|malade|la réponse|Porter ses|même encre|pierres|Vasseur|[Aa]près minuit|osait/.test(l)); return lead === 'verre' && tries > 1 ? (good + tries - 1) % o.length : Math.max(0, good); } : o => Math.floor(rnd() * o.length);
+  const pick = follow ? o => { const good = o.findIndex(([l]) => lead === 'discours' ? /discours|bonsoir/.test(l) : lead.startsWith('chat') ? /chat/.test(l) : /clé|montrer|page arrachée|registre|dormait|sœur|Mathis|mains de Firmin|tout bas|malade|la réponse|Porter ses|même encre|pierres|Vasseur|[Aa]près minuit|osait|laitière|Vous la connaissiez|grand-mère|Ursule vous parle|Demandez-lui cette|dormez, vous|ne dort jamais|vous qui ouvriez/.test(l)); return lead === 'verre' && tries > 1 ? (good + tries - 1) % o.length : Math.max(0, good); } : o => Math.floor(rnd() * o.length);
   const go = to => { const t = walkTime(pos, to); stats.seconds += t; pos = to; return pass(t * 60 / SECONDS_PER_HOUR); };
   const scenes = () => { for (const e of S.EVENTS) if (e.cond(c)) { const p = World.PLACES[S.where(c, e.npc)]; if (p && Math.hypot(p[0] - pos[0], p[1] - pos[1]) < 62) read(play(c, e.steps(c), pick)); } };
   const meet = id => { const p = S.where(c, id); if (!World.PLACES[p]) return false; if (go(World.PLACES[p])) return false; if (S.where(c, id) !== p) return false; scenes(); read(play(c, S.talk(c, id), pick)); scenes(); return true; };
@@ -321,12 +343,12 @@ function simulate({ seed = 1, follow, all, goal, maxLoops = 40 }) {
 }
 if (process.env.TIME) console.log('carte', process.uptime().toFixed(1), 's');
 const minutes = r => Math.round(r.seconds / 60), median = a => a.sort((x, y) => x - y)[a.length >> 1];
-const end = simulate({ follow: true, goal: () => false }), all = simulate({ follow: true, all: true, goal: c => S.memCount(c) === 7 && S.joyCount(c) === Object.keys(S.JOYS).length });
-console.log(`Pistes suivies : fin en ${end.loop} boucles, ${minutes(end)} min (${end.mem} souvenirs, ${end.joy} bonheurs). Tout : ${all.loop} boucles, ${minutes(all)} min (${all.mem}/7, ${all.joy}/${Object.keys(S.JOYS).length}).`);
+const end = simulate({ follow: true, goal: () => false }), all = simulate({ follow: true, all: true, goal: c => S.memCount(c) === 8 && S.joyCount(c) === Object.keys(S.JOYS).length });
+console.log(`Pistes suivies : fin en ${end.loop} boucles, ${minutes(end)} min (${end.mem} souvenirs, ${end.joy} bonheurs). Tout : ${all.loop} boucles, ${minutes(all)} min (${all.mem}/8, ${all.joy}/${Object.keys(S.JOYS).length}).`);
 const N = Number(process.argv[2]) || 60, SEED = Number(process.argv[3]) || 100, crowd = Array.from({ length: N }, (_, i) => simulate({ seed: SEED + i, goal: () => false }));
 const won = crowd.filter(r => r.done);
 console.log(`Au hasard (${N}) : ${won.length} finissent, médiane ${median(won.map(r => r.loop))} boucles et ${median(won.map(minutes))} min, pire ${Math.max(...crowd.map(r => r.loop))} boucles.`);
-assert(end.done && end.loop <= 4, 'trop long en suivant les pistes'); assert(all.mem === 7 && all.joy === Object.keys(S.JOYS).length && all.loop <= 6, 'tout voir est trop long');
+assert(end.done && end.loop <= 4, 'trop long en suivant les pistes'); assert(all.mem === 8 && all.joy === Object.keys(S.JOYS).length && all.loop <= 6, 'tout voir est trop long');
 assert(won.length >= N * 0.95, 'un joueur distrait reste bloqué');
 console.log('OK', Object.keys(S.NAMES).length, 'habitants,', visited.size, 'lieux,', World.TREES.length, 'arbres');
 // La mise en scène ne vise que des répliques qui existent, des humeurs et des gestes qui existent.
@@ -346,8 +368,8 @@ console.log('OK', Object.keys(S.NAMES).length, 'habitants,', visited.size, 'lieu
   const c = fresh(); c.min = 20.5 * 60; assert(Rooms.passing(c, 'auberge').length >= 4 && !Rooms.passing(c, 'forge').length); c.day = 3; assert(!Rooms.passing(c, 'auberge').includes('tibere'));
   console.log('Habitudes : ' + n + ' occupations du soir, toutes à leur place.'); }
 // La fin se joue quoi qu'on ait réparé, et mène au matin. Avant elle, personne ne demande ni ne dit ton nom.
-for (let mask = 0; mask < 256; mask++) {
-  const c = fresh(); Object.keys(S.MEMORIES).forEach((k, i) => { if (mask >> i & 1) c.keep.mem[k] = 1; }); if (mask & 128) { for (const k in S.JOYS) c.keep.joy[k] = 1; c.keep.boat = 'La Lampe'; }
+for (let mask = 0; mask < 512; mask++) {
+  const c = fresh(); Object.keys(S.MEMORIES).forEach((k, i) => { if (mask >> i & 1) c.keep.mem[k] = 1; }); if (mask & 256) { for (const k in S.JOYS) c.keep.joy[k] = 1; c.keep.boat = 'La Lampe'; }
   c.vigil = 1; for (const id in S.NAMES) assert(World.PLACES[S.where(c, id)], id); const night = play(c, S.VIGIL(c)); assert(night.matin && night.lines.length >= 12); delete c.vigil;
   c.end = true; for (const id in S.NAMES) play(c, S.talk(c, id)); assert.deepStrictEqual([1, 2].map(n => play(c, S.tree(c), () => n).credits), ['route', 'rester']);
 }
