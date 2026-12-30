@@ -2,14 +2,12 @@
 // Chaque air est un MP3 rangé dans un petit script : ouvert en file://, le navigateur ne laisse lire aucun autre fichier.
 (function (root) {
   'use strict';
-  const KEY = 'tilleul-musique', START = 0.25, KEEP = 3; // la première note tombe à START ; on garde en mémoire les trois derniers airs
+  const START = 0.25, KEEP = 3; // la première note tombe à START ; on garde en mémoire les trois derniers airs
   const airs = {}, ready = new Map();
-  let on = true; try { on = localStorage.getItem(KEY) !== 'origine'; } catch { /* stockage indisponible : le choix ne sera pas retenu */ }
 
   root.Disques = {
     START,
-    get on() { return on; },
-    toggle() { on = !on; try { localStorage.setItem(KEY, on ? 'orchestre' : 'origine'); } catch { /* idem */ } return on; },
+    get on() { return root.Peintures.on; }, // un seul réglage : peinture et orchestre, ou pixels et musique calculée
     // Appelé par chaque fichier de musiques/.
     add(name, gain, mp3) { airs[name] = { gain, mp3 }; },
     // L'air décodé, `null` tant qu'il se prépare, `false` s'il manque : l'orchestre calculé prend alors sa place.
