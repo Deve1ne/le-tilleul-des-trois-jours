@@ -161,7 +161,7 @@ if (process.env.TIME) console.log('récit', process.uptime().toFixed(1), 's');
 { // la musique d'orchestre : chaque air est gravé d'après la partition actuelle ; le lecteur enchaîne à l'heure, change d'orchestre sans perdre sa place, et se passe d'un air manquant
   const fs = require('fs'), vm = require('vm'), { SONGS } = require('./js/music.js'), sha = f => require('crypto').createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 12);
   for (const id of Object.keys(SONGS)) {
-    const s = fs.readFileSync(`${__dirname}/musiques/${id}.js`, 'utf8'), [, mark, name, gain, mp3] = /partition (\w+)\nDisques\.add\('([\w-]+)', ([\d.]+), '([\w+/=]+)'\);\n$/.exec(s);
+    const s = fs.readFileSync(`${__dirname}/musiques/${id}.js`, 'utf8'), [, mark, name, gain, mp3] = /partition (\w+)\r?\nDisques\.add\('([\w-]+)', ([\d.]+), '([\w+/=]+)'\);\r?\n$/.exec(s);
     assert.equal(mark, sha(`${__dirname}/midi/${id}.mid`), id + ' : relancer outils/orchestre.py'); assert.equal(name, id); assert(+gain > 0.3 && +gain < 1.5); const b = Buffer.from(mp3, 'base64'); assert(b[0] === 255 && b[1] >= 224 && b.length > 5e5, id + ' : MP3 illisible');
   }
   const played = [], notes = []; let tick, on = true; const lost = new Set(), param = () => ({ value: 0, setTargetAtTime() {} }), node = () => ({ gain: param(), connect: x => x, disconnect() {} });
