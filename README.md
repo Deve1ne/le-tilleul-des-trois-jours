@@ -24,7 +24,7 @@ Puis un grelot tinte, et c'est de nouveau le premier matin. Le pain est encore a
 
 - **Dix-huit habitants**, qui ont chacun leurs heures, leurs lieux, et une chose qu'ils ne disent pas.
 - **Trois jours qui recommencent**, et un carnet qui, lui, n'oublie rien.
-- **Neuf grandes histoires** et **vingt-cinq petits bonheurs** : on peut sauver le village, ou simplement retrouver des lunettes.
+- **Dix grandes histoires** et **vingt-cinq petits bonheurs** : on peut sauver le village, ou simplement retrouver des lunettes.
 - **Des cinématiques et des portraits peints**, dans le goût des jeux d'aventure des années 90.
 - **Une musique d'orchestre**, jouée par de vrais instruments enregistrés.
 - **Deux styles** : peinture et orchestre, ou pixels et musique d'origine façon Super Nintendo. La touche I passe de l'un à l'autre, à tout moment.
@@ -107,7 +107,7 @@ Une bulle au-dessus de quelqu'un, c'est le bon moment. Un **bourgeon** : une gra
 
 ### Le but
 
-Neuf histoires pèsent plus lourd que les autres. Rends-en **quatre** au Tilleul, puis va le voir le troisième soir. Les cinq autres, et tous les petits bonheurs, sont là pour ceux qui n'ont pas envie de partir.
+Dix histoires pèsent plus lourd que les autres. Rends-en **quatre** au Tilleul, puis va le voir le troisième soir. Les six autres, et tous les petits bonheurs, sont là pour ceux qui n'ont pas envie de partir.
 
 ### Les petits jeux
 

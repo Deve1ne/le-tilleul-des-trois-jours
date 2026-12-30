@@ -96,7 +96,7 @@
     etal: [624, 632], place_e: [560, 420], place_w: [420, 438], place_s: [498, 462], place_n: [408, 408], place_o: [430, 404], place_a: [446, 416], place_l: [536, 456],
     ponton: [306, 616], banc: [390, 590], quai: [412, 590], forge: [676, 268], forge_m: [714, 276],
     table_b: [672, 480], table_t: [708, 482], auberge: [800, 456], auberge_l: [824, 466],
-    tour: [250, 246], tour_p: [268, 256], tombe_p: [132, 290], tombe_b: [80, 283], tombe: [106, 286], moulin: [206, 450], rive: [368, 566], lisiere: [716, 560], lisiere_l: [752, 566],
+    tour: [250, 246], tour_p: [268, 256], tour_s: [232, 258], tombe_p: [132, 290], tombe_b: [80, 283], tombe: [106, 286], moulin: [206, 450], rive: [368, 566], lisiere: [716, 560], lisiere_l: [752, 566],
     clairiere: [830, 658], porte: [488, 90], porte_b: [484, 124], porte_h: [462, 134], porte_m: [472, 148], porte_c: [518, 126], porte_f: [506, 146],
     place_u: [394, 380], place_f: [570, 382], place_p: [456, 460], place_b: [576, 442], table_g: [648, 504], table_f: [612, 504], cachette: [402, 494], poulailler: [242, 470], poulailler_a: [142, 454], poulailler_y: [218, 498], porte_a: [480, 104], rive_a: [426, 656], lavoir_a: [992, 404], fournil: [590, 628], guet: [560, 650], marche: [808, 474], ronde: [946, 262],
     perron: [368, 238], chantier: [1094, 254], soins: [1106, 468], seuil: [1130, 462], potager: [1050, 546], barriere: [1050, 510], jardin: [1104, 540],

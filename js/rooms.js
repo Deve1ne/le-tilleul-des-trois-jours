@@ -189,7 +189,7 @@
   // On entre partout, sauf à la tour, et chez Sibylle quand elle cache quelqu'un. Renvoie ce qu'on lit devant une porte close, ou null.
   function closed(s, house) {
     if (s.cur.suit) return [N("Pas maintenant. Lison te tient la main.")];
-    if (house.id === 'tour') return [N(s.cur.cloche ? "La corde se balance encore. Anselme a déjà les mains abîmées." : "La porte de la tour est fermée. Par la fente, on voit pendre un bout de corde. Coupé net. Pas usé : coupé.")];
+    if (house.id === 'tour') return [N(s.cur.reve ? "Un balai barre la porte. Dessus, un papier : « Il dort. » Au dos, un tampon de la mairie." : s.cur.cloche ? "La corde se balance encore. Anselme a déjà les mains abîmées." : "La porte de la tour est fermée. Par la fente, on voit pendre un bout de corde. Coupé net. Pas usé : coupé.")];
     if (s.end) return [N("Tout le monde est dehors, sous l'arbre.")];
     const hiding = house.id === 'soins' && !s.cur.trahi && !s.cur.parole && living(s, 'soins').some(id => id !== 'sibylle');
     return hiding && !knows(s, 'sibylle', 'mot') ? [N("Tu frappes. À l'intérieur, une voix d'enfant s'arrête net. Puis plus rien. Un silence qui se retient de respirer.")] : null;

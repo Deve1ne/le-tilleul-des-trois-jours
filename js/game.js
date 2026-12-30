@@ -361,7 +361,7 @@ function doorOf(id, place) {
   return [h.x, h.y + 8];
 }
 const DIRS = { etal: 'down', forge: 'right', place_o: 'left', place_a: 'left', rive_m: 'left', rive_n: 'left', banc: 'left', quai: 'left', ponton: 'left', tombe: 'up', place_n: 'right', porte: 'up', porte_b: 'up', porte_h: 'up', porte_m: 'up', porte_c: 'left', porte_f: 'up', porte_a: 'down', poulailler_a: 'right', poulailler_y: 'left', rive_a: 'left', lavoir_a: 'up', fournil: 'down', guet: 'up', marche: 'down', ronde: 'up',
-  lavoir: 'right', lavoir_u: 'left', lavoir_f: 'up', rivage: 'left', barriere: 'down',  jardin: 'left', tombe_p: 'left', tombe_b: 'up', rive_u: 'left', seuil_h: 'down', seuil_f: 'up', tour_p: 'left',  atelier_f: 'left', chantier: 'right', table_g: 'left', table_f: 'right', rive: 'left' };
+  lavoir: 'right', lavoir_u: 'left', lavoir_f: 'up', rivage: 'left', barriere: 'down',  jardin: 'left', tombe_p: 'left', tombe_b: 'up', rive_u: 'left', seuil_h: 'down', seuil_f: 'up', tour_p: 'left', tour_s: 'right',  atelier_f: 'left', chantier: 'right', table_g: 'left', table_f: 'right', rive: 'left' };
 const dirOf = (id, place) => id === 'mathis' && place === 'potager' && state.cur.parole ? 'up' : DIRS[place]; // Mathis regarde la barrière quand son père y est
 function placeActors() {
   unstick();
@@ -381,9 +381,10 @@ const strikes = (id, t = clock) => { const u = t + (id === 'gaspard' ? 0.6 : 0);
 // Qui a pris un parapluie. Firmin abrite sa sacoche, pas sa tête. Anselme n'en a pas : il dit qu'il fait beau.
 const BROLLY = { odile: '#a070d0', colombe: '#f080a8', ursule: '#5890d0', sibylle: '#38a090', lison: '#f8c840', rosalie: '#60b060', philemon: '#505070', firmin: '#4878d0', maelle: '#f0a050' };
 const dryUnder = id => !inside && BROLLY[id] && Story.rain(state) > 0.2 && !(id === 'lison' && state.cur.suit) ? Art.brolly(BROLLY[id]) : null;
+const napping = id => id === 'anselme' && !!state.cur.dort && (state.cur.late || {}).dort === state.day && actors[id].place === 'tour'; // il dort contre la tour
 function toolOf(id) {
   const a = actors[id], tool = a && !a.path && a.visible && WORK[id] && WORK[id][a.place], c = state.cur;
-  if (!tool || (id === 'gaspard' && c.pardonne) || (id === 'mathis' && c.pardonne) || (id === 'lison' && (c.suit || c.sauvee || state.day !== 2)) || (id === 'yvon' && mode === 'fish') || dryUnder(id)) return null;
+  if (!tool || napping(id) || (id === 'gaspard' && c.pardonne) || (id === 'mathis' && c.pardonne) || (id === 'lison' && (c.suit || c.sauvee || state.day !== 2)) || (id === 'yvon' && mode === 'fish') || dryUnder(id)) return null;
   return tool === 'marteau' && mode === 'dialog' ? null : tool; // on pose le marteau pour parler
 }
 function hammer(dt) {
@@ -602,6 +603,7 @@ function drawPerson(g, id, p, moving) {
   const word = says ? Math.floor(talk.shown) : 0; let doing = cue || (!moving && (says || act.mood || act.pose) ? { pose: act.pose || (word % 40 > 12 ? Art.TALKS[look] : ''), mood: act.mood, open: says && word % 6 < 3, up: says && word % 24 > 12 } : idle !== false && idle < 1.5 ? { pose: 'tic', up: idle > 0.4 && idle < 0.7 || idle > 1 && idle < 1.25 } : null);
   if (!moving && !doing && (sit || p.pose || p.mood)) doing = { pose: p.pose || '', mood: p.mood, up: p.pose && (clock * 0.8 + p.x) % 1 > 0.6 };
   if (doing && !cue && sit) { doing.sit = 1; if (!doing.mood && !says && pose === 10) doing.mood = 'clos'; if (!says && pose === 9) doing.breath = 1; }
+  if (napping(id)) doing = { pose: '', mood: 'clos', sit: 1, breath: pose === 9 ? 1 : 0 };
   if (doing && frames) { doing.tool = tool; doing.hit = +beat; doing.up = 0; }
   g.drawImage(doing ? Art.playing(look, p.dir, doing) : frames ? frames[+beat] : sprites[look][p.dir][pose], x - Art.CW / 2, y - Art.CH + 2);
   if (shelter) g.drawImage(shelter, x - 15 + (id === 'firmin' ? 9 : 0), over - 9 + (id === 'firmin' ? 14 : 0));

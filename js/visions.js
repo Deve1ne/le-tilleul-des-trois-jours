@@ -145,6 +145,20 @@
       { q.save(); q.translate(158, 148); q.rotate(-1.3); lit(q, 'M-7 0 L-9 -14 L9 -14 L7 0 Z', '#98a0b0', '#ffffff', 1.4, 1.2); q.restore(); } for (let i = 0; i < 46; i++) oval(q, 118 + hash(i, 144) * 40, 143 + hash(i, 145) * 9, 1.1, 0.8, '#f8d870');
       for (const [x, y, c] of [[128, 142, '#f4ecdc'], [104, 149, '#c87038']]) { lit(q, `M${x - 8} ${y} C${x - 11} ${y - 9} ${x - 2} ${y - 10} ${x + 3} ${y - 7} L${x + 7} ${y - 13} L${x + 9} ${y - 4} C${x + 7} ${y + 3} ${x - 4} ${y + 4} ${x - 8} ${y} Z`, c, '#fffdf0', 1.2, 1.2); oval(q, x + 8, y - 13, 1.8, 1.6, '#d83c30'); }
     },
+    // Le pied de la tour, la nuit : un homme dort contre le mur, et quelqu'un d'autre tient la corde.
+    reve(q) {
+      q.fillStyle = fade(q, 0, 0, 0, 120, '#080c30', '#182058', '#38408c', '#6c68a8'); q.fillRect(0, 0, W, H); stars(q, 90, 80); halo(q, 56, 30, 60, 'rgba(200,205,255,.35)'); oval(q, 56, 30, 11, 11, '#fff8dc');
+      ridge(q, 108, 24, 42, 12, '#20245c'); fill(q, `M0 126 Q190 114 ${W} 126 L${W} ${H} L0 ${H} Z`, '#183448');
+      const wall = 'M196 0 L340 0 L346 136 L190 136 Z'; fill(q, wall, '#2c2850'); inside(q, wall, () => { for (let r = 0; r < 11; r++) for (let i = 0; i < 7; i++) { const x = 184 + i * 26 - (r % 2) * 13, y = r * 12.6; lit(q, `M${x + 1} ${y + 1} L${x + 25} ${y + 1} L${x + 25} ${y + 11.6} L${x + 1} ${y + 11.6} Z`, ['#54507c', '#4c4870', '#5c5888'][(i + r * 2) % 3], r > 6 ? '#e8c090' : '#8880b0', -1, -1.2, 0.7); } }); line(q, wall, INK, 2.4);
+      halo(q, 218, 128, 130, 'rgba(255,190,90,.45)'); grass(q, 122, 154, 280, ['#143040', '#2c5c54', '#5c7c48', '#183848', '#8c8c4c'], 6);
+      line(q, 'M158 0 C156 40 161 74 158 132', INK, 4.4); line(q, 'M158 0 C156 40 161 74 158 132', '#f0dca0', 2.6); for (let i = 0; i < 26; i++) line(q, `M${156.6 + Math.sin(i / 5)} ${3 + i * 4.8} l3 1.8`, '#a87840', 0.7);
+      const lamp = '#ffd890'; back(q, 'sibylle', 136, 152, 1.02, lamp, -2.4, 0.8, { top: hair => { lit(q, 'M-13 -84 C-15 -102 15 -102 13 -84 C16 -66 15 -52 11 -40 L-11 -40 C-15 -52 -16 -66 -13 -84 Z', hair, '#fff4e0', -2.2, 0.8); line(q, 'M-6 -92 Q-9 -66 -6 -43 M0 -95 Q-1 -66 0 -42 M6 -92 Q9 -66 6 -43', shade(hair, -0.35), 0.8); }, over: coat => { lit(q, 'M10 -58 C18 -64 21 -76 20 -86 L27 -86 C30 -72 26 -56 16 -46 Z', coat, lamp, -1.6, 1); lit(q, round(23, -89, 4.6, 4.8) + round(22, -76, 4.4, 4.6), LOOKS.sibylle.skin, '#ffe8c0', -1.2, 1); } });
+      { const k = LOOKS.anselme, top = shade(k.top, -0.12); q.save(); q.translate(262, 150); // assis contre le mur, la tête sur le côté
+        lit(q, 'M-14 -10 C-30 -12 -46 -8 -52 -3 L-50 4 L16 4 L18 -10 Z', shade(top, -0.1), lamp, 1.6, 1.6); lit(q, 'M-58 -8 L-50 -9 L-48 4 L-57 4 Z', k.boots, lamp, 1, 1); lit(q, 'M-18 2 C-22 -18 -18 -36 -8 -42 L12 -42 C22 -34 24 -14 22 2 Z', top, lamp, 2.2, 1.2);
+        lit(q, 'M-22 0 C-26 -18 -20 -36 -8 -38 L12 -36 C22 -28 25 -12 24 0 L14 -4 L6 2 L-4 -3 L-13 3 Z', '#207c90', '#c0f0f0', 1.8, 1.4); line(q, 'M-12 -30 Q-14 -14 -11 -4 M2 -33 Q0 -16 3 -4 M14 -28 Q16 -14 15 -6', '#145464', 1);
+        q.translate(-2, -42); q.rotate(-0.24); lit(q, 'M-14 2 C-18 -16 -12 -31 0 -31 C13 -31 18 -14 13 2 Z', top, lamp, 2.2, 0.8); lit(q, 'M-10 -8 C-10 -21 9 -21 9 -8 C9 0 5 4 0 4 C-6 4 -10 0 -10 -8 Z', k.skin, '#ffe8c0', 1.6, 1); line(q, 'M-7.4 -9 Q-5 -7 -2.6 -9 M1.6 -9 Q4 -7 6.4 -9', INK, 1.1); line(q, 'M-8 -13 Q-5 -15 -2.4 -13.4 M1.6 -13.4 Q4 -15 7 -13', k.hair, 1.8); lit(q, 'M-10 -4 C-6 -6 6 -6 9 -4 C10 8 5 17 -1 19 C-7 16 -11 8 -10 -4 Z', k.hair, '#ffffff', 1.6, 1); oval(q, -1, 1, 2.4, 1.8, '#7c3c38'); q.restore(); }
+      { q.save(); q.translate(212, 152); lit(q, 'M-7 0 L-7 -15 L7 -15 L7 0 Z', '#ffc850', '#fff8d0', 1.4, 1.4); line(q, 'M-7 -15 L-7 0 M7 -15 L7 0', '#3c2430', 1.4); lit(q, 'M-9 -15 L-4 -20 L4 -20 L9 -15 Z', '#4c3448', '#c89868', 1, 1); lit(q, 'M-9 0 L9 0 L9 3 L-9 3 Z', '#4c3448', '#c89868', 0, 1); halo(q, 0, -7, 50, 'rgba(255,226,130,.55)'); q.restore(); }
+    },
     // La rive, avant l'aube : deux caisses, un pot de lait, et une canne posée par terre.
     lait(q) {
       q.fillStyle = fade(q, 0, 0, 0, 88, '#182060', '#385098', '#7c90c4', '#f0c0a8'); q.fillRect(0, 0, W, H); stars(q, 40, 40); ridge(q, 82, 26, 40, 11, '#38488c'); ridge(q, 86, 14, 18, 3, '#243470');
@@ -178,6 +192,7 @@
     maison: (g, t) => dust(g, t, 26, '#ffffe8', 9),
     page(g, t) { mist(g, t, 104, 0.28); g.globalAlpha = 0.1 + Math.sin(t * 9) * 0.03; ell(g, 262, 138, 34, 26, '#ffd070'); g.globalAlpha = 1; },
     semaine: (g, t) => dust(g, t, 34, '#fff4b8'),
+    reve(g, t) { mist(g, t, 118, 0.14); g.globalAlpha = 0.1 + Math.sin(t * 8) * 0.03; ell(g, 218, 144, 40, 26, '#ffd880'); g.globalAlpha = 1; },
     lait(g, t) { mist(g, t, 92, 0.16); g.globalAlpha = 0.1 + Math.sin(t * 8) * 0.03; ell(g, 92, 144, 34, 26, '#ffd880'); g.globalAlpha = 1; },
     anis(g, t) { mist(g, t, 116, 0.18); g.globalAlpha = 0.1 + Math.sin(t * 8) * 0.03; ell(g, 206, 84, 38, 30, '#ffd880'); g.globalAlpha = 1; },
   };

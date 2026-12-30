@@ -42,9 +42,10 @@ const Mains = (() => {
   }
 
   // ---------- Sonner : on tire quand la corde est en haut, et la cloche prend son élan. À contretemps, ça ne coûte rien. ----------
+  const ringer = () => state.cur.reve ? 'sibylle' : 'anselme'; // qui tire la corde avec toi
   const TOWER = [215, 226], ROPE = 227, sonner = {
     start: () => ({ A: 0.12, p: 0, used: false, hits: 0, dust: [], ring: -9 }), view: () => [TOWER[0] + 24, TOWER[1] - 44],
-    enter() { stage({ hero: { x: ROPE - 9, y: 241, dir: 'right' }, anselme: { x: ROPE + 10, y: 238, dir: 'left' } }); },
+    enter() { stage({ hero: { x: ROPE - 9, y: 241, dir: 'right' }, [ringer()]: { x: ROPE + 10, y: 238, dir: 'left' } }); },
     good: s => Math.sin(s.p) > 0.3, pulled(s) { if (s.used || s.hits) return; if (!sonner.good(s)) { if (s.t - (s.creak || -1) > 0.4) { s.creak = s.t; Sound.play('move'); } return; } s.used = true; s.A = Math.min(1, s.A + 0.24); s.jerk = 0.25; Sound.play('toc', 0.9); Sound.note('harp', 43, 0, 0.5, 0.4 + s.A * 0.3); sonner.shed(s, 10); },
     shed(s, n) { for (let i = 0; i < n; i++) s.dust.push({ x: TOWER[0] - 16 + Math.random() * 32, y: TOWER[1] - 66, v: 14 + Math.random() * 30, t: 0 }); }, // quarante ans de poussière
     press(s, act) { if (act === 'ok') sonner.pulled(s); },
@@ -53,7 +54,7 @@ const Mains = (() => {
       if (s.A >= 0.98 && Math.sign(before) !== Math.sign(Math.cos(s.p))) { s.hits++; s.ring = s.t; Sound.play('bell'); sonner.shed(s, 20); if (s.hits === 3) s.end = s.t + 1.1; }
       for (const d of s.dust) { d.t += dt; d.y += d.v * dt; } s.dust = s.dust.filter(d => d.t < 2.4).slice(-90);
     },
-    cast(s, id) { if (id !== 'hero' && id !== 'anselme') return null; const high = Math.sin(s.p) > 0 && !s.used; return { pose: s.hits > 1 && id === 'hero' ? 'joie' : high ? 'leve' : 'serre', mood: s.hits ? id === 'hero' ? 'joie' : 'peine' : s.jerk ? 'clos' : '', up: s.jerk ? 1 : 0 }; },
+    cast(s, id) { if (id !== 'hero' && id !== ringer()) return null; const high = Math.sin(s.p) > 0 && !s.used; return { pose: s.hits > 1 && id === 'hero' ? 'joie' : high ? 'leve' : 'serre', mood: s.hits ? id === 'hero' ? 'joie' : 'peine' : s.jerk ? 'clos' : '', up: s.jerk ? 1 : 0 }; },
     things(g, list, s) {
       list.push([239.5, () => { // le bout d'autrefois, puis la corde neuve, et le nœud qui monte et descend
         const slide = Math.round(Math.sin(s.p) * s.A * 11) - (s.jerk ? 4 : 0), x = X(ROPE), top = Y(TOWER[1] - 72), low = Y(TOWER[1] + 8) - slide, knot = Y(TOWER[1] - 44) - slide;
