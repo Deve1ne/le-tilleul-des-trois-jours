@@ -1219,12 +1219,16 @@ function drawWeek(g) {
   const id = IDS[bookIndex], here = seen.find(b => b.id === id && b.day === state.day && b.from * 60 <= state.min && b.to * 60 > state.min); ink(g, Story.met(state, id) ? Story.NAMES[id] + (here && !state.end ? ', ' + Story.PLACE_NAMES[here.place].toLowerCase() : '') : 'Quelqu\'un...', 42, 195, RED);
   gain(g, 218, 199); ink(g, 'souvenir', 226, 195, FADED); gain(g, 284, 199, true); ink(g, 'petit bonheur', 292, 195, FADED);
 }
+// Le ruban de qui a donné le sien : un petit nœud, au coin du portrait.
+const BOW = ['XX.....XX', 'XoXX.XXoX', 'XooXdXooX', 'XoodddooX', 'XooXdXooX', 'XXXo.oXXX', '.XoX.XoX.', '.XoX.XoX.', '.XX...XX.'];
+function bow(g, i, x, y) { const c = Art.HUES[i % Art.HUES.length], ink = { X: INK, o: c, d: Art.shade(c, -0.3) }; BOW.forEach((row, b) => [...row].forEach((k, a) => { if (ink[k]) { g.fillStyle = ink[k]; g.fillRect(x + a, y + b, 1, 1); } })); }
+const tied = id => !!(state.keep.ruban || {})[id];
 function drawPeople(g) {
   IDS.forEach((id, i) => {
     const x = 14 + (i % 6) * 28, y = 21 + Math.floor(i / 6) * 25, on = i === bookIndex;
     g.fillStyle = on ? '#fffaea' : 'rgba(140,104,64,.22)'; g.fillRect(x, y, 26, 23); face(g, id, x + 1, y, 24, 23);
     if (on) { g.fillStyle = RED; for (const [a, b, w, h] of [[-1, -1, 28, 1], [-1, 23, 28, 1], [-1, -1, 1, 25], [26, -1, 1, 25]]) g.fillRect(x + a, y + b, w, h); }
-    if (healed(id)) g.drawImage(Art.sealet, x + 17, y + 13);
+    if (healed(id)) g.drawImage(Art.sealet, x + 17, y + 13); if (tied(id)) bow(g, i, x, y);
   });
   const id = IDS[bookIndex], known = Story.met(state, id), seen = Object.values(state.keep.seen).filter(b => b.id === id).sort((a, b) => a.from - b.from), h = state.min / 60;
   // le portrait collé, et où trouver la personne en ce moment
@@ -1233,7 +1237,7 @@ function drawPeople(g) {
   if (known) {
     ink(g, Story.NAMES[id], 80, 105, RED); Art.wrap(Story.ROLES[id], 104).forEach((l, i) => ink(g, l, 80, 116 + i * 10, FADED));
     if (!state.end) { const here = seen.find(b => b.day === state.day && b.from <= h && b.to > h); ink(g, 'En ce moment :', 80, 140, FADED); ink(g, here ? Story.PLACE_NAMES[here.place] : 'qui sait ?', 80, 151, here ? GREEN : INK); }
-    if (healed(id)) g.drawImage(Art.seal, 58, 146);
+    if (healed(id)) g.drawImage(Art.seal, 58, 146); if (tied(id)) bow(g, bookIndex, 16, 100);
   } else ink(g, 'Quelqu\'un...', 80, 105, RED);
   const notes = state.keep.notes[id] || []; let y = 24;
   if (!known) Art.wrap('Tu n\'as pas encore rencontré cette personne. Chacun a ses heures et ses lieux : parle aux gens pour remplir leur emploi du temps.', 158).forEach((l, i) => ink(g, l, 202, 24 + i * 11, FADED));
@@ -1261,7 +1265,7 @@ function drawMemories(g) {
     stick(); Art.wrap(lit ? label : 'Souvenir à trouver', 72).forEach((l, j) => ink(g, l, x + PW + 8, y + 3 + j * 11, lit ? RED : FADED));
   });
   const joys = Object.entries(Story.JOYS), found = joys.filter(([k]) => state.keep.joy[k]).length; bookJoy %= joys.length;
-  joys.forEach(([k], i) => { const x = 11 + i * 18 + (i > 9 ? 4 : 0); if (i === bookJoy) { g.fillStyle = 'rgba(255,250,234,.85)'; g.fillRect(x - 1, 172, 18, 25); g.fillStyle = RED; g.fillRect(x - 1, 196, 18, 1); } g.drawImage(Art.dried(i, state.keep.joy[k]), x, 172); });
+  joys.forEach(([k], i) => { const x = 11 + i * 16 + (i > 10 ? 4 : 0); if (i === bookJoy) { g.fillStyle = 'rgba(255,250,234,.85)'; g.fillRect(x, 172, 17, 25); g.fillStyle = RED; g.fillRect(x, 196, 17, 1); } g.drawImage(Art.dried(i, state.keep.joy[k]), x, 172); });
   ink(g, `Petits bonheurs : ${found} sur ${joys.length}`, 18, 199, FADED); const [k, label] = joys[bookJoy], t = state.keep.joy[k] ? label : 'Un bonheur à trouver'; ink(g, t, 368 - Art.textWidth(t), 199, state.keep.joy[k] ? RED : FADED);
 }
 const MAP = { x: 16, y: 25, k: 0.226 };

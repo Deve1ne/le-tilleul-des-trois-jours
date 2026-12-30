@@ -57,6 +57,9 @@
 
   const hint = id => s => { s.cur.tip = { id, slot: slot(s) }; if (s.keep.hints[id]) return null; s.keep.hints[id] = 1; return { toast: 'Carnet : nouvelle piste' }; };
 
+  // Sa grande et sa petite histoire sont finies.
+  const complete = (s, id) => Story.ARCS[id].every(k => s.keep.mem[k] || s.keep.joy[k]);
+
   // Une conversation déjà entendue dans le même créneau devient une courte réplique, ou va droit au choix.
   function talk(s, id) {
     if (s.end) return Story.FINALE[id](s);
@@ -67,6 +70,7 @@
     // Jamais avant un choix : on ne fait pas attendre quelqu'un qui revient répondre.
     const ask = steps.findIndex(x => x.ask), grave = Story.gravely(s, id, place), late = s.cur.late || {}, known = Object.fromEntries(Object.entries(s.cur).filter(([flag]) => late[flag] !== s.day));
     const rumour = ask < 0 && !grave && Story.GOSSIP.find(([who, cond, line]) => who === id && !s.cur.heard[line] && cond(known, s)), tell = () => { s.cur.heard[rumour[2]] = 1; return rumour[2]; };
+    if ((ask < 0 || s.cur.heard[key]) && !grave && s.min < MIDNIGHT && !Story.busy(s, id, place) && complete(s, id) && !(s.keep.ruban || {})[id]) { const said = s.cur.heard[key] ? [] : steps; s.cur.heard[key] ||= 1; return [...said, ...Story.RUBANS[id], t => { (t.keep.ruban ||= {})[id] = 1; return { toast: 'Ruban : ' + Story.NAMES[id], sfx: 'item' }; }]; }
     if (!s.cur.heard[key]) { s.cur.heard[key] = 1; return rumour ? [...steps, tell()] : steps; }
     if (rumour) return [tell()];
     if (ask >= 0) return [steps.slice(0, ask).reverse().find(x => typeof x === 'string') || '...', steps[ask]];
@@ -120,6 +124,6 @@
     const lead = open.sort((a, b) => rank(a) - rank(b))[0]; return lead ? { lead } : null;
   }
 
-  Object.assign(Story, { newGame, where, witness, talk, rewind, tick, leads, shown, advice, met, has, knows, memCount, joyCount, fx: { note, give, giveForever, take, set, sfx, plan, geste, act, joy, memory, hint } });
+  Object.assign(Story, { complete, newGame, where, witness, talk, rewind, tick, leads, shown, advice, met, has, knows, memCount, joyCount, fx: { note, give, giveForever, take, set, sfx, plan, geste, act, joy, memory, hint } });
   if (typeof module !== 'undefined') module.exports = Story; else root.Story = Story;
 })(this);
