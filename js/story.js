@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
 
-  const DAWN = 6 * 60, MIDNIGHT = 24 * 60;
+  const DAWN = 6 * 60, MIDNIGHT = 24 * 60, NIGHT_END = 30 * 60; // les deux premières nuits se jouent : après minuit, l'horloge continue (25 h = 1 h du matin)
   const Story = { DAWN, ENOUGH: 4 };
   Story.define = content => Object.assign(Story, content);
 
@@ -17,13 +17,14 @@
     if (s.end || s.vigil) return 'fin_' + id; // la dernière nuit, tout le monde vient sur la place
     let place = 'gone';
     for (const [h, p] of Story.SCHEDULE[id](s)) if (s.min >= h * 60) place = p;
+    if (s.min >= MIDNIGHT && s.day < 3 && place !== 'gone' && !Story.up(s, id, place)) place = 'home'; // après minuit, tout le monde rentre
     return place;
   }
   // Le carnet retient le créneau pendant lequel on a croisé quelqu'un.
   function witness(s, id) {
     if (s.end) return;
     const plan = Story.SCHEDULE[id](s), i = plan.reduce((best, [h], j) => (s.min >= h * 60 ? j : best), 0), [from, place] = plan[i];
-    if (!Story.PLACE_NAMES[place]) return;
+    if (!Story.PLACE_NAMES[place] || where(s, id) !== place) return;
     s.keep.seen[[id, s.day, from, place].join(':')] = { id, day: s.day, from, to: plan[i + 1] ? plan[i + 1][0] : 24, place };
   }
 
@@ -79,7 +80,7 @@
   function tick(s, minutes) {
     if (s.end) return null;
     s.min += minutes;
-    if (s.min < MIDNIGHT) return null;
+    if (s.min < (s.day === 3 ? MIDNIGHT : NIGHT_END)) return null;
     if (s.day === 3) { s.min = MIDNIGHT; return 'fog'; }
     s.day++; s.min = DAWN;
     return 'dawn';

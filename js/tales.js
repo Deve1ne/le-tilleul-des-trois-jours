@@ -17,9 +17,9 @@
     grelot: "Grelot du Tilleul", pain: "Pain de Maëlle", corde: "Corde d'acier", lettre: "Lettre de Maëlle", sifflet: "Sifflet du meunier", page: "Page arrachée", oeuf: "Œuf de Duchesse",
     gateau: "Petit gâteau", cle: "Clé de la maison", bonnet: "Bonnet de laine", herbe: "Sauge blanche", poule: "Poule", clous: "Deux clous", bol: "Soupe d'Odile", courrier: "Lettres de Firmin",
   };
-  const MEMORIES = { fer: "Le pain et le fer", chant: "La berceuse du meunier", cloche: "La cloche muette", lucioles: "Onze lucioles", maison: "La maison de Gaspard", page: "La page arrachée" };
+  const MEMORIES = { fer: "Le pain et le fer", chant: "La berceuse du meunier", cloche: "La cloche muette", lucioles: "Onze lucioles", maison: "La maison de Gaspard", page: "La page arrachée", anis: "Le troisième bonbon" };
   // Sous le tableau de chaque souvenir.
-  const VISIONS = { fer: ["Elle écrivait. Il forgeait.", "Ils se disaient la même chose."], chant: ["Quarante ans de place, entre eux.", "Et quelqu'un pour les asseoir."], cloche: ["Un coup par minute.", "Il avait quarante ans à sonner."], lucioles: ["Chacune se taisait", "pour protéger l'autre."], maison: ["Personne n'a franchi la barrière.", "Personne n'est parti."], page: ["Toute sa vie, il avait dit : « il a été ».", "Cette nuit, il a dit : « j'ai »."] };
+  const VISIONS = { fer: ["Elle écrivait. Il forgeait.", "Ils se disaient la même chose."], chant: ["Quarante ans de place, entre eux.", "Et quelqu'un pour les asseoir."], cloche: ["Un coup par minute.", "Il avait quarante ans à sonner."], lucioles: ["Chacune se taisait", "pour protéger l'autre."], maison: ["Personne n'a franchi la barrière.", "Personne n'est parti."], page: ["Toute sa vie, il avait dit : « il a été ».", "Cette nuit, il a dit : « j'ai »."], anis: ["Ils ne se cherchaient pas.", "Ils le cherchaient, lui."] };
   const JOYS = { poules: "Trois poules et un colonel", gateau: "Dix ans", poisson: "Le Vieux Barbu", lettres: "La soixantième lettre", lunettes: "Sur la tête", discours: "Un discours plus court", bonnet: "Le bonnet de Jean", cache: "Trouvée !", verre: "Un verre plein", soupe: "La soupe est à midi", bateau: "Il flotte !", chat: "Propriétaire : le village", clous: "Dix-huit et deux", lampe: "Après la pluie", grenouille: "Le chœur du lac", ricochet: "Cinq ricochets", oreille: "Dur d'oreille", rhume: "Un vrai rhume", facteur: "Cinq portes" };
 
   const NOTES = {
@@ -27,7 +27,7 @@
     bastien: { pain: "Il dit que le pain d'ici ne vaut rien. Il a fini celui de Maëlle jusqu'à la miette.", lire: "Il ne sait pas lire. Sa femme lisait pour lui. Depuis sa mort, personne ne le sait.", moules: "Onze moules à pain sous l'établi : un par anniversaire, jamais offerts." },
     tibere: { corde: "Il lui faut une corde d'acier pour son luth. Un forgeron saurait tirer ce fil.", chanson: "Il cherche le village d'où vient une berceuse dont il ne connaît pas la fin.", couvert: "Il avait promis à Armand de rentrer avant la neige. Armand a mis son couvert tous les soirs.", armand: "Un vieil homme sans mémoire l'a élevé : Armand, le mari d'Odile." },
     odile: { bols: "Elle met deux bols sur la table depuis quarante ans.", berceuse: "Dès 20 h, au banc du lac, elle fredonne la berceuse d'Armand en entier. Tu en connais la fin." },
-    anselme: { chat: "Il dit « Ah, tu es là » au chat qui veille avec lui. Depuis le temps, c'est devenu son nom.", tombe: "Dès 21 h, il veille une tombe vide au cimetière, à l'ouest de la tour.", faute: "Il dormait la nuit où cinq personnes se sont perdues dans la brume. La cloche aurait dû les guider." },
+    anselme: { chat: "Il dit « Ah, tu es là » au chat qui veille avec lui. Depuis le temps, c'est devenu son nom.", tombe: "Dès 21 h, il veille une tombe vide au cimetière, à l'ouest de la tour.", faute: "Il dormait la nuit où cinq personnes se sont perdues dans la brume. La cloche aurait dû les guider.", anis: "Quatre fois l'an, quelqu'un pose un bonbon sur les deux pierres Vasseur. Toujours après minuit, quand Anselme est rentré." },
     lison: { chat: "Elle a appelé le chat Printemps. Comme ça, il y en a au moins un qui rentre le soir.", lucioles: "Elle veut des lucioles pour sa maman, « parce qu'elle pleure quand il fait noir ».", fugue: "Le 2e soir, dès 19 h, elle part seule au bois. La brume se referme derrière elle.", son: "Dans la brume, les yeux ne servent à rien. Il faudrait un son qui porte jusqu'au bois." },
     rosalie: { pere: "Elle dit que le père de Lison rentrera au printemps. Elle baisse les yeux en le disant.", verite: "Jean ne reviendra pas. Lison le savait depuis le début.", balcon: "Il manque deux clous au balcon posé par Jean. Elle a raconté à Lison qu'il y avait des guêpes." },
     gaspard: { soeur: "Il dit qu'Hélène est « chez sa sœur, dans le Nord », et que la lampe est tombée toute seule.", verre: "Le soir, à l'auberge, sa version change : il a crié. Seulement crié.", vrai: "Il a balayé la table du bras. La lampe a brûlé la main de Mathis. Il l'a dit, sans rien enlever." },
@@ -38,15 +38,15 @@
     colombe: { lettres: "Un inconnu lui écrit chaque semaine. Elle en parle à tout le monde, surtout au facteur.", page: "Philémon lui avait demandé de brûler une page du registre. Elle ne brûle pas les pages." },
     firmin: { encre: "Il a les doigts pleins d'encre bleue. Pour un facteur, c'est beaucoup.", auteur: "C'est lui, l'inconnu des lettres. Il a peur que Colombe soit déçue.", portes: "Il écrit aussi à ceux qui ne reçoivent jamais rien. Il en avait assez de faire semblant de chercher." },
     yvon: { chat: "Il appelle le chat Poisson. Il crie « POISSON ! », et le chat arrive.", barbu: "Trente ans qu'il poursuit le même silure. Il te prête sa canne.", sourd: "Il n'est pas sourd. Il l'est devenu le jour où Nestor lui a demandé quand sa mère reviendrait." },
-    ursule: { chat: "Elle appelle le chat Commissaire : il passe partout, il voit tout, il ne dit rien.", lavoir: "Elle voit tout depuis le lavoir. Quand tu ne sais plus où aller, va lui parler.", soeur: "Hélène est fille unique. Il n'y a pas de sœur dans le Nord, et tout le village le sait.", corde: "La nuit de la brume, elle a vu le fils du bailli traverser la place, une corde sur l'épaule." },
-    basile: { nouvelle: "C'est lui qui a porté la nouvelle à Rosalie, l'hiver dernier. La petite écoutait derrière la porte.", sous: "Le lendemain, Lison lui a acheté un flacon d'élixir, trois sous, « pour papa ». Il n'arrive pas à les dépenser." },
+    ursule: { chat: "Elle appelle le chat Commissaire : il passe partout, il voit tout, il ne dit rien.", lavoir: "Elle voit tout depuis le lavoir. Quand tu ne sais plus où aller, va lui parler.", soeur: "Hélène est fille unique. Il n'y a pas de sœur dans le Nord, et tout le village le sait.", corde: "La nuit de la brume, elle a vu le fils du bailli traverser la place, une corde sur l'épaule.", petit: "Les Vasseur étaient trois frères. Le petit avait dormi dans le creux du Tilleul, la nuit de la brume." },
+    basile: { nouvelle: "C'est lui qui a porté la nouvelle à Rosalie, l'hiver dernier. La petite écoutait derrière la porte.", sous: "Le lendemain, Lison lui a acheté un flacon d'élixir, trois sous, « pour papa ». Il n'arrive pas à les dépenser.", anis: "À 1 h du matin, au cimetière, il pose deux bonbons. Il garde le troisième.", nom: "Il s'appelle Basile Vasseur. Il voudrait qu'on ne touche à rien." },
     nestor: { poules: "Il a perdu trois poules : Duchesse, Brioche et Colonel. Elles sont quelque part dans le village.", pleure: "Papi est sourd, il faut crier. Mais quand Nestor pleure, la nuit, il arrive tout de suite." },
   };
 
   const PLACE_NAMES = {
     etal: "Boulangerie", place_e: "Grand-place", place_w: "Grand-place", place_s: "Grand-place", place_n: "Grand-place", place_o: "Grand-place", place_a: "Grand-place", place_l: "Grand-place", place_u: "Grand-place", place_f: "Grand-place", place_p: "Grand-place", place_b: "Grand-place",
     ponton: "Ponton", banc: "Banc du lac", quai: "Banc du lac", forge: "Forge", forge_m: "Forge", table_b: "Auberge", table_t: "Auberge", table_g: "Auberge", table_f: "Auberge", auberge: "Auberge", auberge_l: "Auberge",
-    tour: "Tour", tour_p: "Tour", tombe: "Cimetière", tombe_p: "Cimetière", moulin: "Moulin", rive: "Rive du lac", lisiere: "Lisière", lisiere_l: "Lisière", clairiere: "Clairière", porte: "Porte nord", porte_b: "Porte nord", porte_h: "Porte nord", porte_m: "Porte nord", porte_c: "Porte nord", porte_f: "Porte nord",
+    tour: "Tour", tour_p: "Tour", tombe: "Cimetière", tombe_p: "Cimetière", tombe_b: "Cimetière", moulin: "Moulin", rive: "Rive du lac", lisiere: "Lisière", lisiere_l: "Lisière", clairiere: "Clairière", porte: "Porte nord", porte_b: "Porte nord", porte_h: "Porte nord", porte_m: "Porte nord", porte_c: "Porte nord", porte_f: "Porte nord",
     chantier: "Chez Gaspard", barriere: "Potager", seuil: "Chez Sibylle", jardin: "Potager", potager: "Potager", soins: "Chez Sibylle", perron: "Mairie", atelier: "Atelier", atelier_f: "Atelier", lavoir: "Lavoir", lavoir_u: "Lavoir", lavoir_f: "Lavoir", rive_m: "Rive du lac", rive_n: "Rive du lac", rivage: "Cabane", poulailler: "Moulin", cachette: "Derrière le puits",
   };
 
@@ -60,12 +60,13 @@
   const drizzle = [[6, 0.2], [7.5, 0.45], [10, 0.3], [12.8, 0.5], [13.2, 1], [15.8, 1], [16.3, 0.5], [17.4, 0.25], [18, 0]];
   const rain = s => { if (s.end || s.day !== 2 || !s.loop) return 0; const h = s.min / 60, i = drizzle.findIndex(([at]) => h < at); if (i < 1) return i ? 0 : drizzle[0][1]; const [a, v] = drizzle[i - 1], [b, w] = drizzle[i]; return v + (w - v) * (h - a) / (b - a); };
   const rainy = (c, s) => rain(s) > 0.6;
+  const late = s => !!s.cur.reste && s.cur.reste === s.day; // ce soir, Anselme a promis de rester après minuit
   const SCHEDULE = {
     maelle: s => s.day < 3 ? [[6, 'etal'], [13, 'place_e'], [17, 'ponton'], [20, 'home']] : s.cur.adieu ? [[6, 'forge_m'], [19, 'place_e']] : [[6, 'porte'], [9, 'gone']],
     bastien: s => s.day === 3 ? (s.cur.adieu ? [[6, 'forge']] : s.cur.lu ? [[6, 'porte_b'], [9, 'forge']] : [[6, 'forge']]) : s.cur.lu ? [[6, 'forge']] : [[6, 'forge'], [19, 'table_b'], [23, 'home']],
     tibere: s => s.day === 1 ? [[6, 'gone'], [10, 'place_w'], [19, s.cur.accord ? 'quai' : 'table_t']] : [[6, 'home'], [8, 'place_w'], ...(s.day === 2 || s.cur.accord ? [[19, s.cur.accord ? 'quai' : 'table_t']] : [[14, 'gone']])],
     odile: () => [[6, 'home'], [7, 'moulin'], [12, 'place_n'], [16, 'home'], [19.5, 'banc']],
-    anselme: s => [[6, 'tour'], [12, noon(s) ? 'place_a' : 'place_s'], [14, 'tour'], [20.5, s.cur.cloche ? 'tour' : 'tombe']],
+    anselme: s => [[6, 'tour'], [12, noon(s) ? 'place_a' : 'place_s'], [14, 'tour'], [20.5, s.cur.cloche && !late(s) ? 'tour' : 'tombe'], ...(late(s) ? [[28, 'home']] : [])],
     lison(s) {
       const morning = s.cur.cache && !s.cur.trouvee ? 'cachette' : 'place_l';
       if (s.day === 1) return [[6, 'home'], [8, morning], [12, 'rive'], [18, 'auberge_l'], [21, 'home']];
@@ -77,14 +78,16 @@
     helene: s => s.cur.trahi ? [[6, 'gone']] : s.cur.parole ? [[6, 'home'], [7, 'jardin'], [20, 'home']] : s.day === 3 ? [[6, 'porte_h'], [9, 'gone']] : [[6, 'home'], [21, 'jardin']],
     mathis: s => s.cur.trahi ? [[6, 'gone']] : s.cur.parole ? [[6, 'home'], [7, 'potager'], ...(launch(s) ? [[17, 'rive_m'], [19.5, 'potager']] : []), [20, 'home']] : s.day === 3 ? [[6, 'porte_m'], [9, 'gone']] : [[6, 'home'], [14, 'potager'], [17, 'home']],
     sibylle: () => [[6, 'home'], [7, 'soins'], [21, 'home']],
-    philemon: s => s.cur.aveu ? [[6, 'home'], [8, 'perron'], ...(noon(s) ? [[12, 'place_o'], [14, 'perron']] : []), [20.5, s.cur.cloche ? 'tour_p' : 'tombe_p']] : [[6, 'home'], [8, 'perron'], [12, 'place_p'], [14, 'perron'], [21, 'home']],
+    philemon: s => s.cur.aveu ? [[6, 'home'], [8, 'perron'], ...(noon(s) ? [[12, 'place_o'], [14, 'perron']] : []), [20.5, s.cur.cloche && !late(s) ? 'tour_p' : 'tombe_p']] : [[6, 'home'], [8, 'perron'], [12, 'place_p'], [14, 'perron'], [21, 'home']],
     colombe: () => [[6, 'home'], [8, 'atelier'], [15, 'lavoir'], [18, 'atelier'], [20, 'home']],
     firmin: () => [[6, 'home'], [7, 'porte_f'], [9, 'place_f'], [12, 'atelier_f'], [15, 'lavoir_f'], [18, 'table_f'], [21, 'home']],
     yvon: () => [[6, 'rivage'], [21, 'home']],
     ursule: () => [[6, 'home'], [7, 'lavoir_u'], [12, 'place_u'], [14, 'lavoir_u'], [20, 'home']],
-    basile: s => s.day < 3 ? [[6, 'home'], [8, 'place_b'], [20, 'home']] : [[6, 'porte_c'], [9, 'gone']],
+    basile: s => s.day < 3 ? [[6, 'home'], [8, 'place_b'], [20, 'home'], [25, 'tombe_b'], [28, 'home']] : [[6, 'porte_c'], [9, 'gone']],
     nestor: s => launch(s) || s.cur.entendu ? [[6, 'home'], [7, 'poulailler'], [17, 'rive_n'], [19.5, 'home']] : [[6, 'home'], [7, 'poulailler'], [19, 'home']],
   };
+
+  const UP = { lison: 'clairiere', rosalie: 'place_s', gaspard: 'seuil', basile: 'tombe_b' }, up = (s, id, place) => UP[id] === place || id === 'anselme' && late(s); // ceux qui sont dehors après minuit, et où
 
   // ---------------------------------------------------------------- Dialogues
   // Étapes : "texte" (la personne à qui on parle), [nom, texte] ('' = narration), effet, { ask: [[choix, étapes], ...] }.
@@ -234,22 +237,25 @@
     // ---- La cloche muette
     anselme(s, place) {
       if (place === 'place_a') return s.cur.soupe ? ["Je lui ai encore parlé du temps qu'il fait. Mais cette fois, je le pensais."] : ["Je lui porte son chapeau. Il faut bien que quelqu'un le tienne, il le tordrait."];
-      if (s.cur.verite) return ["Quarante ans. J'ai demandé pardon à cette tombe pendant quarante ans, pour un verre de vin que je n'avais pas choisi.", "Je ne sais pas quoi faire de toute cette place, à l'intérieur. Alors je sonne."];
-      if (s.cur.cloche) return ["Je sonnerai toutes les nuits, maintenant. Pour ceux qui sont encore dehors.", "Elle est juste. Quarante ans de poussière, et elle est juste. Du premier coup."];
+      if (place === 'tombe' && s.cur.trouve && s.min >= 24 * 60) return ["Va dormir. Il en est à la fois où Paul a perdu une chaussure dans le lac."];
+      if (place === 'tombe' && late(s) && (s.min >= 24 * 60 || s.cur.verite || s.cur.cloche)) return ["Il n'est pas encore venu. J'ai le temps.", "Je n'avais jamais vu le cimetière à une heure pareille. C'est le même."];
+      const stones = STONES(s, place), more = stones.length ? { ask: [...stones, ["Bonne nuit.", ["Bonne nuit. Regarde où tu marches."]]] } : null;
+      if (s.cur.verite) return ["Quarante ans. J'ai demandé pardon à cette tombe pendant quarante ans, pour un verre de vin que je n'avais pas choisi.", "Je ne sais pas quoi faire de toute cette place, à l'intérieur. Alors je sonne.", more];
+      if (s.cur.cloche) return ["Je sonnerai toutes les nuits, maintenant. Pour ceux qui sont encore dehors.", "Elle est juste. Quarante ans de poussière, et elle est juste. Du premier coup.", more];
       if (place === 'tombe') {
         const guilt = [
           "Il n'y a personne là-dessous. Une pierre, un nom. Armand, meunier.", note('anselme', 'tombe'), "La nuit de la brume, il y avait cinq personnes dehors. Mon travail, c'était de sonner. Un coup par minute. On marche vers la cloche, les yeux fermés, et on rentre chez soi.",
           "Quatre, je peux te dire leurs noms. Le cinquième, c'était un enfant de la route, venu le matin pour la fête. Personne n'avait pensé à lui demander le sien.",
           "J'avais vingt ans. Je n'étais même pas fatigué. Je me suis assis, et je me suis réveillé au matin.", "Un coup par minute. Je les compte encore, ceux que je n'ai pas sonnés.", note('anselme', 'faute'),
         ];
-        if (!has(s, 'sifflet')) return [...guilt, "Odile, je la salue tous les midis. « Belle journée, Odile. » Tous les midis, je lui mens avec le temps qu'il fait."];
+        if (!has(s, 'sifflet')) return [...guilt, "Odile, je la salue tous les midis. « Belle journée, Odile. » Tous les midis, je lui mens avec le temps qu'il fait.", more];
         return [...guilt, { ask: [["Lui montrer le sifflet du meunier.", [
           N("Tu poses le sifflet dans sa main. Il le retourne. Sous le bois, un « A » gravé au couteau."), "Il l'avait au cou, ce soir-là. Où as-tu... Où est-il ?",
           N("Tu racontes. L'autre côté de la brume. L'agneau. L'enfant recueilli. La berceuse sans fin."), geste('raconter'), "Il a vécu.", "Il a vécu, il a élevé un petit, il est mort dans un lit. Pas dans un fossé, à attendre que je sonne.",
           act('anselme', 'larme'), N("Il pleure comme on pose un sac, en faisant attention à ce qu'il y a dedans."), "Et Odile ? Odile savait, pour moi ? Elle savait, et elle me répondait quand même : « Belle journée, Anselme. »",
           "J'ai une corde de secours, à la tour. Je l'ai achetée il y a trente-neuf ans. Je n'ai jamais osé la nouer.", geste('sonner'), set('cloche'), sfx('bell'), plan('cloche'),
           N("La cloche sonne. Dans tout le village, des gens s'arrêtent, une main en l'air. On l'entend jusqu'au fond du bois."), memory('cloche'),
-        ]], ["Le laisser veiller.", ["Va dormir. La nuit n'est pas bonne, ici."]]] }];
+        ]], ...stones, ["Le laisser veiller.", ["Va dormir. La nuit n'est pas bonne, ici."]]] }];
       }
       if (place === 'place_s') return ["Odile est là-bas ? Je vais la saluer. Comme tous les midis.", "Je ne reste jamais longtemps. Elle finit toujours par me proposer une assiette."];
       return [
@@ -485,6 +491,12 @@
       if (knows(s, 'gaspard', 'soeur') && !knows(s, 'ursule', 'soeur')) options.push(["Hélène est chez sa sœur ?", [
         "Hélène est fille unique, mon trésor.", N("Elle tord un drap, lentement."), "Tout le monde le sait. Et tout le monde dit : « Elle est chez sa sœur. » On a tous vu les volets réparés. On a tous dit : quel bricoleur, ce Gaspard.", note('ursule', 'soeur'),
         "Demande donc à Sibylle pourquoi elle fait la soupe pour trois. Et sois utile avant d'être curieux, c'est comme ça qu'on entre chez elle."]]);
+      if (knows(s, 'basile', 'anis') && !knows(s, 'ursule', 'petit')) options.push(["Les frères Vasseur, ils étaient deux ?", [
+        "Trois, mon trésor. Louis, Paul, et un petit de huit ans, toujours dans leurs jambes.",
+        "Le lendemain de la brume, je l'ai vu sortir du Tilleul. Du creux, tu sais, dans le tronc. Il avait dormi là. Il avait de l'écorce plein les cheveux, et il souriait. Et puis il a vu les gens.", note('ursule', 'petit'),
+        { ask: [["Qu'est-ce qu'il faisait dans l'arbre ?", [
+          "On ne lui a pas demandé. On lui a donné une couverture.", "Il n'a plus dit un mot. Sa mère l'a emmené dans le Nord avant la fin de la semaine. Un gentil petit. Il s'appelait Basile, comme le colporteur.",
+          N("Elle tord son drap. Elle le tord moins fort. Elle ne le tord plus."), "...Quatre fois l'an. Quatre fois l'an, il me vend un peigne, et moi je lui dis : « Bonjour, monsieur. »", "Ne va pas le répéter. J'ai une réputation."]]] }]]);
       const first = s.keep.joy.lunettes ? ["Alors, qu'est-ce qu'on raconte ? Non, c'est moi qui raconte. Assieds-toi.", ...hint] : [
         "Approche, approche, je n'y vois rien. J'ai perdu mes lunettes ! J'ai retourné tout le lavoir. J'ai accusé un canard.", note('ursule', 'lavoir'),
         { ask: [["Elles sont sur votre tête.", [N("Elle lève une main. Tâte. Un long silence."), "Personne n'a rien vu. Surtout pas moi.", joy('lunettes'), "Tu es une bonne personne. Quand tu ne sauras plus où aller, viens me voir. Du lavoir, on voit tout. Surtout ce qu'on lave."]], ["Je les cherche.", ["Merci, mon trésor. Commence par le canard."]]] }];
@@ -492,11 +504,24 @@
     },
 
     basile(s, place) {
-      if (place === 'porte_c') return ["Départ à 9 h ! La carriole du Nord n'attend personne. Enfin, elle attend un peu. Je ne suis pas un monstre.", where(s, 'helene') !== 'porte_h' ? (s.cur.adieu ? "Trois places réservées, trois places vides. Je n'ai jamais fait une si mauvaise affaire. Je n'arrive pas à être fâché." : "Une seule passagère, finalement. Elle s'est mise au bout du banc, comme si quelqu'un allait lui demander de se pousser.") : s.cur.adieu ? "J'ai une place vide, du coup. C'est la première fois que ça me fait plaisir." : "Trois passagers pour le Nord. Personne ne parle. J'ai l'habitude : les gens qui partent, ça regarde ses chaussures."];
+      if (place === 'tombe_b') return s.cur.trouve ? ["Attends, celle-là, elle est bonne. Paul revient avec une seule chaussure, et Louis, pour pas qu'il se fasse gronder, il jette la sienne."]
+        : s.cur.nom ? ["Je t'avais dit de pas y toucher. T'as touché à rien ? Bon.", "Reste, si tu veux. Mais tu dis rien."] : [
+          N("Un homme est accroupi entre les deux pierres. Il a trois bonbons dans la main. Il en pose un à gauche, un à droite."), "C'est fermé !", N("Il se retourne. Le sourire arrive un peu après."),
+          "Ah, c'est toi. Tu dors pas ? J'ai une tisane pour ça. C'est de l'eau, comme l'élixir, mais chaude.", note('basile', 'anis'), { ask: [
+            ["Vous les connaissiez ?", ["Qui ça ? ...Ah, eux ? Non, non. C'est pour le commerce. Un bonbon, les gens se disent : voilà un homme bien, et ils achètent un peigne.", N("Il est une heure du matin. Il n'y a personne."),
+              "Louis, il l'aurait croqué tout de suite. Paul, il aurait gardé le sien, pour le manger devant Louis après.", N("Il s'entend parler."), "Enfin, j'imagine. Des garçons de cet âge-là. Bon, moi, je me lève tôt."]],
+            ["Et le troisième bonbon ?", ["J'en ai pris un de trop.", N("Il le remet dans sa poche. Il y en a d'autres, au fond. Ça fait un bruit de billes.")]], ["Bonne nuit.", ["C'est ça. Et t'as rien vu."]]] }];
+      const MORNING = "Il est venu me réveiller à sept heures, le vieux. Il voulait savoir si Paul ronflait. J'ai dit oui. Il était content.";
+      if (place === 'porte_c') return [s.cur.trouve ? MORNING : null, "Départ à 9 h ! La carriole du Nord n'attend personne. Enfin, elle attend un peu. Je ne suis pas un monstre.", where(s, 'helene') !== 'porte_h' ? (s.cur.adieu ? "Trois places réservées, trois places vides. Je n'ai jamais fait une si mauvaise affaire. Je n'arrive pas à être fâché." : "Une seule passagère, finalement. Elle s'est mise au bout du banc, comme si quelqu'un allait lui demander de se pousser.") : s.cur.adieu ? "J'ai une place vide, du coup. C'est la première fois que ça me fait plaisir." : "Trois passagers pour le Nord. Personne ne parle. J'ai l'habitude : les gens qui partent, ça regarde ses chaussures."].filter(Boolean);
       const bon = knows(s, 'rosalie', 'pere') && !s.keep.joy.bonnet && !s.cur.items.bonnet ? [{ ask: [["Vous venez du Nord. Vous connaissez Jean ?", [
         N("Le sourire reste en place une seconde de trop, comme une enseigne."), "...C'est moi qui ai porté la nouvelle, l'hiver dernier. L'échafaudage. Rosalie m'a payé le café. Elle a dit : « La petite ne doit pas savoir. »",
         "Sauf que la porte était entrouverte, et que j'ai vu deux petites bottes derrière. Je n'ai rien dit. J'ai fini mon café.", note('basile', 'nouvelle'), "Le lendemain, la petite m'a acheté un flacon. Trois sous. « C'est pour papa, s'il y a de la brume, là où il est. » Je les ai encore, les trois sous. Je n'arrive pas à les dépenser.", note('basile', 'sous'), "On m'avait donné son bonnet, pour elles. Je l'ai gardé. Je vends des miracles toute la journée, et je n'ai pas su rendre un bonnet.",
         "Prends-le. Donne-le à Rosalie. Dis-lui... Non. Donne-le, c'est tout.", give('bonnet')]], ["Bonne route.", ["Toujours ! C'est la seule que je connaisse."]]] }] : [];
+      const nom = knows(s, 'ursule', 'petit') && !knows(s, 'basile', 'nom') ? ["Basile Vasseur ?", [
+        N("Il range ses peignes, du plus grand au plus petit. Ils étaient déjà rangés."), "Qui t'a dit ça ? ...Non. Je veux pas le savoir.", "Trente ans que je viens. Personne m'a jamais demandé : « Basile comment ? » J'avais préparé une réponse, au début.",
+        { ask: [["C'était quoi ?", ["« Basile tout court. »", N("Il attend. C'était censé être drôle."), "Écoute. Le vieux de la tour, il vient les voir tous les soirs. À minuit il rentre, et moi j'y vais. On s'est jamais croisés. C'est bien réglé, comme ça. Touche pas à ça, tu veux ?", note('basile', 'nom'), set('nom')]]] }]] : null;
+      if (nom) { if (bon.length) bon[0].ask.unshift(nom); else bon.push({ ask: [nom, ["Bonne route.", ["Toujours ! C'est la seule que je connaisse."]]] }); }
+      if (s.cur.trouve) return [MORNING, ...bon];
       return ["Approchez, approchez ! Élixir contre la brume ! Trois gouttes et elle vous contourne ! Remboursé si vous disparaissez !", "Pour toi, c'est gratuit, parce que c'est de l'eau. Chut.", ...bon];
     },
 
@@ -512,6 +537,19 @@
   // ---- Le chat de personne : cinq rubans, cinq noms, et personne n'en a parlé à son voisin.
   const CAT = { yvon: "Poisson", ursule: "Commissaire", anselme: "Tu-es-là", lison: "Printemps", helene: "Personne" };
   const catNames = s => Object.keys(CAT).filter(id => knows(s, id, 'chat')), WITNESSES = 3;
+  // Les deux pierres du cimetière : ce qu'on peut en dire à Anselme, le soir, qu'il veille ou qu'il sonne.
+  const STONES = (s, place) => {
+    const here = place === 'tombe', options = []; if (s.min < 20.5 * 60) return options;
+    if (!knows(s, 'anselme', 'anis')) options.push([here ? "Et ces deux pierres, là ?" : "Et les deux pierres Vasseur ?", [
+      "Louis et Paul Vasseur. Quatorze et douze ans. Il y en a un qui est sorti, et l'autre est parti le chercher. On n'a jamais su lequel. Alors sur les deux, on a gravé : « Parti chercher son frère. » Leur mère est partie dans le Nord avec ce qui lui restait.",
+      here ? N("Sur chaque pierre, il y a un rond plus clair, grand comme une pièce.") : null, (here ? "Ça, ce sont les bonbons." : "Il y a des bonbons, dessus.") + " À l'anis. Quatre fois l'an, quelqu'un en pose un sur chacune. Moi, je rentre à minuit. Le matin, ils y sont.", note('anselme', 'anis'),
+      { ask: [["Qui ?", ["Je pourrais rester, une nuit, et voir. Mais s'il attend que je m'en aille, c'est qu'il a ses raisons.", "Je rentre à minuit pile. Pour qu'il sache."]]] }].filter(Boolean)]);
+    if (knows(s, 'basile', 'nom') && s.day < 3 && !late(s) && !s.cur.trouve) options.push([here ? "Restez après minuit, cette nuit." : "Allez au cimetière, cette nuit. Après minuit.", [
+      "Après minuit ? Pour quoi faire ?", N(here ? "Tu regardes les deux pierres." : "Tu regardes du côté des deux pierres."), "Ah, non. S'il voulait me voir, il viendrait avant minuit.",
+      { ask: [["Et s'il n'osait pas ?", ["Trente ans que je rentre à minuit pile, pour ne pas le gêner.", N("Il regarde sa lanterne. Il la pose par terre."), "Je ne la lèverai pas. Qu'il ne croie pas qu'on l'attend.", t => { t.cur.reste = t.day; return null; }]], ["Vous avez raison.", ["On dérange vite quelqu'un, la nuit."]]] }]]);
+    return options;
+  };
+
   const OWNERS = {
     yvon: () => ["Quel rat ? Ah, le CHAT ! C'est le mien. Il s'appelle Poisson.", "Je crie « POISSON ! », il arrive. J'ai essayé « Minou ». Ça marche beaucoup moins bien."],
     ursule: () => ["À moi, mon trésor. Il s'appelle Commissaire. Il passe partout, il voit tout, il ne dit rien.", "Moi, je vois tout et je parle, sauf quand il faudrait. Devine lequel des deux on caresse."],
@@ -593,7 +631,7 @@
     'lison:clairiere': ["J'ai pas peur. C'est les lucioles qui ont peur. Alors je leur parle."], 'gaspard:seuil': ["Ils ont fait leurs lits. Tu te rends compte ? Avant de se sauver, ils ont fait leurs lits.", "J'ai frappé un peu fort. C'est tout. J'ai juste frappé un peu fort."],
     'gaspard:barriere': ["Je bouge pas d'ici. C'est ça, le travail, maintenant : pas bouger.", "Elle est solide, cette barrière. C'est pas moi qui l'ai faite."], 'gaspard:table_g': s.cur.verre ? ["Je m'en vais dans cinq minutes. C'est à lui que je le dis, pas à toi."] : ["C'est ma tournée ! ...Ben, où ils vont, tous ?"],
     'maelle:porte': ["Je ne regarde pas vers la forge. Tu remarqueras que je ne regarde pas.", "Neuf heures, c'est vite là, quand on n'attend rien."], 'maelle:ponton': ["Ici, on n'entend pas l'enclume. Les premiers soirs, ça m'a reposée. Maintenant, je tends l'oreille."],
-    'bastien:porte_b': ["Passe devant. Je te suis. Je te suis, je te dis."], 'helene:porte_h': ["Il fait semblant de dormir, regardez. C'est pour que je n'aie pas à parler."], 'anselme:tombe': ["Un coup par minute. ...Un. ...Un."],
+    'bastien:porte_b': ["Passe devant. Je te suis. Je te suis, je te dis."], 'helene:porte_h': ["Il fait semblant de dormir, regardez. C'est pour que je n'aie pas à parler."], 'anselme:tombe': late(s) && s.min >= 24 * 60 ? ["Va dormir, si tu as sommeil. Moi, je reste."] : ["Un coup par minute. ...Un. ...Un."], 'basile:tombe_b': s.cur.trouve ? ["Et il jette la sienne ! Tu te rends compte ? Ils sont rentrés avec une chaussure chacun."] : ["Chut. Tu dis rien, j'ai dit."],
     'philemon:tombe_p': ["J'avais dix-sept ans. Ce n'est pas une excuse. C'est une date."], 'philemon:tour_p': ["J'avais dix-sept ans. Ce n'est pas une excuse. C'est une date."], 'philemon:place_o': ["La voirie... Non. Non."],
     'tibere:quai': s.cur.chante ? ["Écoute. Même l'eau attend la suite."] : ["Quelle heure est-il ? Non. Ne me dis pas."],
   })[id + ':' + place] || (id === 'mathis' && s.cur.flotte ? ["« Droit devant. » C'est ce que je lui ai dit, avant de le lâcher."] : null);
@@ -638,6 +676,8 @@
     ['ursule', c => c.adieu, "Onze ans que je les regarde se rater, ces deux-là. J'avais fini par ne plus regarder. On ne devrait jamais tourner le dos à sa fenêtre."], ['ursule', c => c.aime, "Ma petite est rentrée avec les doigts bleus. Je n'ai rien dit. J'ai lavé."], ['ursule', c => c.soupe, "Elle leur a donné de la soupe. À tous les deux. Moi, je la leur aurais versée sur la tête. C'est pour ça que c'est elle, Odile, et que moi, c'est moi."], ['ursule', c => c.pardonne, "Tu as vu, la barrière ? Personne ne l'a passée. C'est la plus belle chose que j'aie vue de l'année, et il ne s'est rien passé."],
     ['basile', c => c.adieu, "J'ai remboursé son voyage à la boulangère. Elle m'a payé en pain. J'ai perdu trois sous et pris deux kilos."], ['basile', c => c.cloche, "Une cloche, c'est mauvais pour mes affaires. Si les gens ne se perdent plus, qui va acheter mon élixir ?"],
     ['basile', (c, s) => c.sauvee && knows(s, 'basile', 'sous'), "J'ai rendu ses trois sous à la petite. Elle les a comptés. Elle m'a dit : « Et les intérêts ? » Elle ira loin."],
+    ['basile', dream('anis', 'trouve'), "J'ai rêvé qu'on m'appelait. J'ai répondu. D'habitude, dans mes rêves, je réponds pas."], ['ursule', c => c.trouve, "Le colporteur m'a vendu un peigne. J'ai dit : « Merci, Basile. » Il m'a rendu la monnaie deux fois."],
+    ['anselme', c => c.trouve, "J'ai demandé au bailli de refaire les pierres. « Parti chercher Basile. » Il dit que ça fait beaucoup de lettres. J'ai dit que je paierais les lettres."], ['lison', c => c.trouve, "Le monsieur aux peignes, il m'a montré une cachette. C'est la meilleure du village ! Mais il m'a fait promettre un truc. Si on me crie que j'ai gagné, faut que je sorte."],
     ['bastien', c => c.distribue, "Quelqu'un m'a écrit. Y avait rien d'écrit. C'est la première lettre que je lis jusqu'au bout."], ['yvon', c => c.distribue, "J'ai reçu une lettre d'un admirateur du lac. C'est le Barbu, ça. Il écrit bien, pour un poisson."], ['sibylle', c => c.distribue, "On m'a écrit : « Et vous, comment allez-vous ? » J'ai cherché toute la journée à qui il fallait la faire suivre."],
     ['odile', c => c.distribue, "On m'a envoyé des graines. J'ai pris deux pots. C'est l'habitude."], ['anselme', c => c.distribue, "Quelqu'un me dit bonjour tous les matins, tout bas. Je ne sais pas qui. Alors je réponds à tout le monde."],
     ['odile', c => c.soigne, "Sibylle m'a rapporté le bol. Lavé. Avec un mot dedans : « Moins de sel. » Je l'ai accroché au mur."], ['helene', c => c.soigne, "Sibylle m'a demandé comment allait ma main. Elle a regardé ma main, et puis moi. Je lui ai répondu. On y a passé la matinée."], ['mathis', c => c.soigne, "Sibylle, elle m'a demandé si ça allait. Et après, elle a attendu. C'était long. J'ai fini par répondre."],
@@ -746,6 +786,20 @@
       ["Anselme", "Je ne te pardonne pas. Je veux que tu l'entendes bien, parce que tout le village va te dire que si."], ["Anselme", "Demain, tu le diras à Odile. Toi. Pas moi. Moi, je viendrai avec toi, parce que je sais ce que c'est, de traverser cette place tout seul."],
       s.cur.cloche ? null : ["Anselme", "Donne cette corde. Il y a une cloche, là-haut, et j'ai quarante ans de retard."], s.cur.cloche ? null : geste('sonner'), s.cur.cloche ? null : set('cloche'), sfx('bell'), memory('page')].filter(Boolean) },
 
+    { npc: 'anselme', with: 'basile', cond: s => late(s) && !s.cur.trouve && where(s, 'anselme') === 'tombe' && where(s, 'basile') === 'tombe_b', steps: s => [
+      set('trouve'), N("Basile passe la grille sans bruit, la main dans sa poche. Anselme est assis près de la pierre d'Armand. Sa lanterne est par terre."), act('basile', '!'), ["Basile", "Ah ! Bonsoir ! Belle nuit, hein ? Un peigne ?"], ["Anselme", "Il est une heure du matin."], ["Basile", "J'ai des lacets, aussi."],
+      N(s.cur.nom ? "Il se tourne vers toi. Il ne dit rien, mais ça dure." : "Il te voit aussi. Il ne dit rien, mais ça dure."), ["Anselme", "C'est vous, les bonbons."], ["Basile", "Quels bonbons ?"], N("Il en a trois dans la main."), ["Anselme", "Vous les avez connus ? Vous deviez être tout petit."],
+      ["Basile", "Dites, ce qui est marqué, là. C'est vous qui l'avez fait graver ?"], ["Anselme", "C'est le bailli. « Parti chercher son frère. » Pourquoi ?"], ["Basile", "C'est mal écrit."], ["Anselme", "Comment, mal écrit ?"], ["Basile", "Ils étaient ensemble. Ils se cherchaient pas. C'est moi qu'ils cherchaient."],
+      act('anselme', '...'), N("Anselme regarde la première pierre, puis la seconde. Il les relit."), ["Anselme", "Il y avait un petit. Un petit qui ne parlait pas."], ["Basile", "Je me suis rattrapé."], ["Anselme", "Tu étais où ?"],
+      ["Basile", "Dans le Tilleul. Dans le creux. On jouait à cache-cache. Je gagnais jamais, j'étais le plus petit, et là, j'avais trouvé le creux."],
+      ["Basile", "Ils sont passés devant. Louis a crié : « C'est bon, t'as gagné, sors de là ! » Il faisait toujours le coup. Je sortais, il m'attrapait, et il disait : perdu. Alors j'ai pas bougé. J'avais la main sur la bouche, tellement je rigolais."],
+      ["Basile", "Après, c'était Paul. Plus loin. Il disait plus que j'avais gagné, il disait juste mon nom. J'ai pensé : tiens, il a trouvé un autre truc."], ["Basile", "La brume, je l'ai même pas vue. Je me suis endormi."],
+      ["Anselme", "Si j'avais sonné, tu serais sorti ?"], ["Basile", "À la cloche ? Ben oui. La cloche, c'était la soupe."], N("Il s'arrête."), ["Basile", "Je dis pas ça pour vous."], ["Anselme", "Tu peux le dire."],
+      ["Basile", "Ma mère aussi, elle a cru qu'ils se cherchaient. Je lui ai jamais dit que c'était moi. Voilà. Bon ! Faut que je range ma carriole, moi."], N("Il ne s'en va pas. Anselme ramasse sa lanterne et la lève jusqu'à son visage. Il prend son temps."), ["Anselme", "Trouvé."],
+      act('basile', 'larme'), N("Basile ouvre la bouche. Il n'a rien à vendre."), ["Basile", "...Vous avez mis quarante ans."], ["Anselme", "On ne m'avait pas dit qu'il en restait un."],
+      N("Basile pose un bonbon sur la pierre de Louis, un sur celle de Paul. Il regarde le troisième. Il le met dans sa bouche."), ["Basile", "C'est infect."], ["Anselme", "Alors pourquoi l'anis ?"], ["Basile", "C'était Louis qui choisissait. Moi, je voulais ceux au miel. Mais j'étais le petit, alors..."],
+      N("Il parle jusqu'à quatre heures. Anselme a posé la lanterne entre les deux pierres."), act('anselme', 'coeur'), memory('anis')] },
+
     { npc: 'odile', with: ['philemon', 'anselme'], cond: s => noon(s) && !s.cur.soupe && where(s, 'odile') === 'place_n' && where(s, 'philemon') === 'place_o' && where(s, 'anselme') === 'place_a', steps: s => [
       set('soupe'), N("Midi. Philémon avait mis son manteau de cérémonie, puis il l'a enlevé. Anselme se tient un pas derrière lui, et porte son chapeau."),
       s.day > s.cur.midi ? ["Philémon", "Hier, nous sommes déjà venus. Je lui ai parlé de la voirie. Vingt minutes. Restez, je vous en prie."] : null,
@@ -777,7 +831,7 @@
   const found = id => s => { s.keep.hints[id] = 1; return null; }, tamed = id => s => !!s.keep.joy[id], from = (h, to) => s => !!s.loop && !s.end && s.min >= h * 60 && s.min < to * 60;
   SPOTS.push(
     ...[0, 1, 2, 3, 4].map(i => ({ id: 'lampe' + i, kind: 'lampe', label: "Rallumer", tame: tamed('lampe'), cond: s => snuffed(s, i) && s.min >= 18 * 60, steps: () => [set('lampe' + i), found('lampe'), s => LIT(s) === 5 ? joy('lampe')(s) : s.keep.joy.lampe ? null : { toast: `Réverbères : ${LIT(s)} sur 5` }, s => ({ lueur: i, rang: LIT(s) })] })),
-    { id: 'grenouille', kind: 'grenouille', label: "Écouter", tame: tamed('grenouille'), cond: from(19.5, 24), steps: () => [found('grenouille'), () => ({ jeu: 'choeur', suite: [joy('grenouille')] })] },
+    { id: 'grenouille', kind: 'grenouille', label: "Écouter", tame: tamed('grenouille'), cond: from(19.5, 30), steps: () => [found('grenouille'), () => ({ jeu: 'choeur', suite: [joy('grenouille')] })] },
     { id: 'ricochet', kind: 'ricochet', label: "Lancer", tame: tamed('ricochet'), cond: from(7, 17), steps: () => [found('ricochet'), () => ({ jeu: 'ricochet', suite: [joy('ricochet')] })] });
 
   // Le chat fait sa tournée. `tame` : déjà rencontré, il n'est plus une chose à trouver, juste un chat.
@@ -814,9 +868,9 @@
     // Onze lucioles
     { id: 'lison', entry: 1, mem: 'lucioles', who: 'lison', text: "Lison cherche quelque chose au bord du lac, l'après-midi du 1er jour.", when: [[1, 12, 18]], cond: s => !knows(s, 'lison', 'lucioles') && !s.keep.mem.lucioles },
     { id: 'bocal', mem: 'lucioles', who: 'lison', text: "Lison veut des lucioles pour sa mère. Le 2e jour, dès midi, elle rôde à la lisière du bois, près de l'auberge.", when: [[2, 12, 24]], cond: s => knows(s, 'lison', 'lucioles') && !knows(s, 'lison', 'fugue') && !s.keep.mem.lucioles },
-    { id: 'bois', mem: 'lucioles', who: 'lison', text: "Le 2e soir, Lison se perd au bois. Va la chercher : à la cloche, elle saura marcher.", when: [[2, 19.2, 24]], cond: s => knows(s, 'lison', 'fugue') && !s.keep.mem.lucioles && !s.cur.suit && !s.cur.sauvee && (s.cur.cloche || !knows(s, 'lison', 'son')) },
+    { id: 'bois', mem: 'lucioles', who: 'lison', text: "Le 2e soir, Lison se perd au bois. Va la chercher : à la cloche, elle saura marcher.", when: [[2, 19.2, 30]], cond: s => knows(s, 'lison', 'fugue') && !s.keep.mem.lucioles && !s.cur.suit && !s.cur.sauvee && (s.cur.cloche || !knows(s, 'lison', 'son')) },
     { id: 'sonner', mem: 'lucioles', who: 'anselme', text: "Pour sortir Lison de la brume, il faut que la cloche sonne. Montre le sifflet à Anselme, la nuit du 1er ou du 2e jour.", when: DAYS(20.5, 24), cond: s => knows(s, 'lison', 'son') && has(s, 'sifflet') && !s.cur.cloche && !s.keep.mem.lucioles && !!s.keep.mem.cloche },
-    { id: 'mere', mem: 'lucioles', who: 'rosalie', text: "Lison te tient la main. Rosalie la cherche sur la grand-place.", when: [[2, 6, 24]], cond: s => s.cur.suit },
+    { id: 'mere', mem: 'lucioles', who: 'rosalie', text: "Lison te tient la main. Rosalie la cherche sur la grand-place.", when: [[2, 6, 30]], cond: s => s.cur.suit },
     // La maison de Gaspard
     { id: 'gaspard', entry: 1, mem: 'maison', who: 'gaspard', text: "Au nord-est, un homme répare seul une maison brûlée. Il parle fort.", when: DAYS(6, 17, [1, 2, 3]), cond: s => !s.keep.mem.maison && !knows(s, 'gaspard', 'soeur') },
     { id: 'soeur', mem: 'maison', who: 'ursule', text: "Hélène serait « chez sa sœur ». Ursule doit la connaître, cette sœur.", when: DAYS(7, 20, [1, 2, 3]), cond: s => !s.keep.mem.maison && knows(s, 'gaspard', 'soeur') && !knows(s, 'ursule', 'soeur') && !knows(s, 'sibylle', 'mot') },
@@ -864,14 +918,21 @@
     { id: 'lampe', entry: 1, joy: 'lampe', spot: 'lampe', what: "Réverbères", text: "Le 2e jour, la pluie éteint cinq réverbères autour de la place. Le soir venu, personne ne pense à les rallumer.", when: [[2, 18, 24]], cond: s => !s.keep.joy.lampe },
     { id: 'grenouille', entry: 1, joy: 'grenouille', spot: 'grenouille', what: "Grenouilles", text: "La nuit, sur la rive nord du lac, quatre grenouilles répètent un air qu'elles ont entendu quelque part.", when: DAYS(19.5, 24, [1, 2, 3]), cond: s => !s.keep.joy.grenouille },
     { id: 'ricochet', entry: 1, joy: 'ricochet', spot: 'ricochet', what: "Ricochets", text: "Au bout du ponton, le jour, un tas de pierres plates ne demande qu'à traverser le lac.", when: DAYS(7, 17, [1, 2, 3]), cond: s => !s.keep.joy.ricochet },
+    // Le troisième bonbon. `masque` : le carnet ne dit pas encore qui
+    { id: 'anis', mem: 'anis', who: 'anselme', text: "Au cimetière, deux pierres portent la même phrase. Anselme, le soir, sait sûrement pourquoi.", when: DAYS(20.5, 24, [1, 2, 3]), cond: s => !s.keep.mem.anis && knows(s, 'anselme', 'tombe') && !knows(s, 'anselme', 'anis') },
+    { id: 'anis_nuit', mem: 'anis', who: 'basile', masque: "Quelqu'un", text: "Après minuit, quand Anselme est rentré, quelqu'un vient au cimetière. Les deux premières nuits, tu peux veiller, toi aussi.", when: DAYS(25, 28), cond: s => !s.keep.mem.anis && knows(s, 'anselme', 'anis') && !knows(s, 'basile', 'anis') },
+    { id: 'anis_petit', mem: 'anis', who: 'ursule', text: "Louis et Paul Vasseur... Ursule avait quinze ans, et une fenêtre. Elle a dû les connaître.", when: DAYS(7, 20, [1, 2, 3]), cond: s => !s.keep.mem.anis && knows(s, 'basile', 'anis') && !knows(s, 'ursule', 'petit') },
+    { id: 'anis_nom', mem: 'anis', who: 'basile', text: "Personne n'a jamais demandé à Basile son nom de famille. De jour, il est sur la place.", when: DAYS(8, 20), cond: s => !s.keep.mem.anis && knows(s, 'ursule', 'petit') && !knows(s, 'basile', 'nom') },
+    { id: 'anis_reste', mem: 'anis', who: 'anselme', text: "Anselme rentre à minuit pile, et Basile vient à 1 h. Le soir du 1er ou du 2e jour, demande à Anselme de rester.", when: DAYS(20.5, 24), cond: s => !s.keep.mem.anis && knows(s, 'basile', 'nom') && !late(s) },
+    { id: 'anis_deux', mem: 'anis', who: 'basile', text: "Anselme est resté au cimetière. Basile y sera à 1 h du matin. Sois là.", when: s => [[s.cur.reste, 25, 28]], cond: s => !s.keep.mem.anis && late(s) && !s.cur.trouve },
     // Le Tilleul
     { id: 'tilleul', tree: 1, text: "Assez de bourgeons luisent. Le Tilleul t'attend au soir du 3e jour, dès 18 h.", when: [[3, 18, 24]], cond: s => memCount(s) >= Story.ENOUGH },
   ];
 
   const ADVISER = { id: 'conseil', who: 'ursule', text: "Plus rien à suivre ? Ursule, au lavoir, a toujours une idée.", when: DAYS(7, 20, [1, 2, 3]), cond: () => true };
 
-  const budLines = (n, all) => n === all ? [N("Au loin, le Tilleul frémit. Ses six bourgeons luisent."), N("Il t'attend au soir du troisième jour, à partir de 18 h.")]
-    : n === Story.ENOUGH ? [N("Au loin, le Tilleul frémit. Quatre bourgeons luisent : c'est assez pour repousser la brume. Il t'attend au soir du troisième jour."), N("Mais deux histoires manquent encore. Rien ne presse. Tu as tout le temps du monde, trois jours à la fois.")]
+  const budLines = (n, all) => n === all ? [N("Au loin, le Tilleul frémit. Ses sept bourgeons luisent."), N("Il t'attend au soir du troisième jour, à partir de 18 h.")]
+    : n === Story.ENOUGH ? [N("Au loin, le Tilleul frémit. Quatre bourgeons luisent : c'est assez pour repousser la brume. Il t'attend au soir du troisième jour."), N("Mais trois histoires manquent encore. Rien ne presse. Tu as tout le temps du monde, trois jours à la fois.")]
     : [N("Quelque part sur le Tilleul, un bourgeon s'est mis à luire.")];
 
   // Sous les images de l'arrivée, avant le premier pas.
@@ -879,7 +940,7 @@
   const ARRIVAL = [N("Le soir tombe quand tu arrives au village, par la route du nord."), N("On t'avait parlé d'une fête, sous un tilleul. Tu ne sais plus qui. Les lampes sont allumées. Personne ne danse."), N("Flèches ou ZQSD : marcher. E : parler aux gens, écouter l'arbre.")];
   const AWAKENING = [
     N("Tu te réveilles au pied du tilleul. Le grelot est dans ta main. L'herbe est sèche. Il n'y a pas de brume."), N("Au loin, une enclume. Un rire d'enfant. Personne n'a rien oublié, puisque rien n'est encore arrivé."),
-    ["Le Tilleul", "Trois jours. C'est peu. C'est tout ce que j'ai."], ["Le Tilleul", "Six histoires, ici, pèsent plus lourd que les autres. Rends-moi quatre d'entre elles, et je tiendrai."], ["Le Tilleul", "Si le temps te manque, le grelot te ramènera à ce matin. Eux auront oublié. Toi, non."],
+    ["Le Tilleul", "Trois jours. C'est peu. C'est tout ce que j'ai."], ["Le Tilleul", "Sept histoires, ici, pèsent plus lourd que les autres. Rends-moi quatre d'entre elles, et je tiendrai."], ["Le Tilleul", "Si le temps te manque, le grelot te ramènera à ce matin. Eux auront oublié. Toi, non."],
     N("C : carnet, avec tes pistes et la carte. G : grelot, pour faire passer le temps. M : couper le son."), N("Une bulle au-dessus de quelqu'un ? C'est le bon moment. Un bourgeon : une grande histoire. Une fleur : un petit bonheur."),
   ];
 
@@ -889,14 +950,15 @@
       ["Le Tilleul", "Alors reprends ce grelot, et ne le lâche plus. Il se souvient du premier matin."], giveForever('grelot'), N("Regarde-les bien, avant minuit. Personne d'autre ne s'en souviendra."), N("G : faire tinter le grelot, pour laisser passer le temps.")];
     if (s.end) return [N("Le Tilleul est en fleurs. Toutes les histoires du village y bourdonnent."), { ask: [["Rester encore un peu.", []], ["Reprendre la route.", [() => ({ credits: 'route' })]], ["Rendre le grelot, et rester.", [N("Tu poses le grelot entre deux racines. Il ne tinte pas. Il n'a plus personne à ramener."), () => ({ credits: 'rester' })]]] }];
     const n = memCount(s), j = joyCount(s), all = Object.keys(MEMORIES).length, flowers = j ? [N(`Entre ses racines, ${j === 1 ? "une petite fleur a poussé" : j + " petites fleurs ont poussé"}, là où tu as rendu quelqu'un un peu plus léger.`)] : [];
-    if (n < Story.ENOUGH) return [N(n === 0 ? "Le Tilleul est immense et gris. Six bourgeons fermés, sur les plus basses branches." : `Sur les plus basses branches, ${n} bourgeon${n > 1 ? "s luisent" : " luit"}. Il en faudrait quatre pour tenir tête à la brume.`), ...flowers, ["Le Tilleul", "Le village oublie. Moi, je garde. Apporte-moi ce qu'ils n'osent pas se dire."]];
-    if (s.day < 3 || s.min < 18 * 60) return [["Le Tilleul", `${n === all ? "Mes six bourgeons sont prêts" : n + " bourgeons, c'est assez"}. Reviens au soir du troisième jour, dès 18 h, quand la brume sera là.`], ...flowers];
-    const said = [["fer", "un moule trop petit"], ["chant", "un bol de trop"], ["cloche", "une corde neuve"], ["lucioles", "onze lucioles"], ["maison", "un bateau taillé d'une seule main"], ["page", "une page qu'on n'a pas brûlée"]].filter(([k]) => s.keep.mem[k]).map(x => x[1]);
+    if (n < Story.ENOUGH) return [N(n === 0 ? "Le Tilleul est immense et gris. Sept bourgeons fermés, sur les plus basses branches." : `Sur les plus basses branches, ${n} bourgeon${n > 1 ? "s luisent" : " luit"}. Il en faudrait quatre pour tenir tête à la brume.`), ...flowers, ["Le Tilleul", "Le village oublie. Moi, je garde. Apporte-moi ce qu'ils n'osent pas se dire."]];
+    if (s.day < 3 || s.min < 18 * 60) return [["Le Tilleul", `${n === all ? "Mes sept bourgeons sont prêts" : n + " bourgeons, c'est assez"}. Reviens au soir du troisième jour, dès 18 h, quand la brume sera là.`], ...flowers];
+    const said = [["fer", "un moule trop petit"], ["chant", "un bol de trop"], ["cloche", "une corde neuve"], ["lucioles", "onze lucioles"], ["maison", "un bateau taillé d'une seule main"], ["page", "une page qu'on n'a pas brûlée"], ["anis", "un bonbon à l'anis"]].filter(([k]) => s.keep.mem[k]).map(x => x[1]);
     return [["Le Tilleul", `Tu m'as apporté ${said.slice(0, -1).join(", ")} et ${said[said.length - 1]}.`], ["Le Tilleul", n === all ? "La brume prend ce qui n'a pas été dit. Ce soir, elle n'aura presque rien à prendre. Presque." : "La brume prend ce qui n'a pas été dit. Il en reste un peu, dans ce village. Mais assez de fenêtres sont allumées."],
       { ask: [["Faire sonner le grelot sous l'arbre.", [sfx('memory'), () => ({ finale: true })]], ["Attendre encore.", []]] }];
   }
 
   // Ce que chacun devient si la brume arrive : autant d'indices.
+  const graves = s => s.cur.trouve || knows(s, 'anselme', 'anis'); // on n'en parle qu'à qui sait
   function fates(s) {
     const c = s.cur, f = [];
     f.push(c.adieu ? "À la forge, un four à pain est allumé." : c.lu ? (c.tard ? "Bastien a su, quelques heures trop tard." : "Bastien est allé à la porte nord. Il n'a pas osé avancer.") : "Maëlle marche vers le nord. Elle s'est retournée une fois.");
@@ -904,11 +966,12 @@
     f.push(c.verite ? "Philémon a tout dit. Il tremble encore. Anselme sonne." : c.cloche ? "La cloche sonne encore, quand la brume l'atteint." : "Anselme regarde la cloche. Il ne tire pas la corde.");
     f.push(c.sauvee ? "À l'auberge, onze lucioles veillent à la fenêtre." : "Dans le bois, une petite voix compte jusqu'à onze.");
     f.push(c.verre ? "À l'auberge, un verre plein est resté plein." : c.pardonne ? "Sur une barrière, il y a un petit bateau." : c.trahi ? "Deux lits faits au carré. Une porte qui bat." : "Gaspard a fini de repeindre la chambre. Elle est vide.");
+    if (graves(s)) f.push(c.trouve ? "Au cimetière, une lanterne est posée entre deux pierres." : "Au cimetière, il y a deux bonbons sur deux pierres. Le troisième est resté dans une poche.");
     return f;
   }
 
   // Où se passe chacune de ces phrases, dans le même ordre, et si quelque chose y a été réparé : la dernière nuit se montre lieu par lieu.
-  const fatePlaces = ({ cur: c }) => [[c.adieu ? 'forge' : 'porte', c.adieu], [c.soupe || c.chante ? 'moulin' : 'quai', c.soupe || c.chante], ['tour', c.verite || c.cloche], [c.sauvee ? 'auberge' : 'clairiere', c.sauvee], [c.verre ? 'auberge' : c.pardonne ? 'barriere' : c.trahi ? 'soins' : 'chantier', c.pardonne && !c.verre]];
+  const fatePlaces = s => { const c = s.cur; return [[c.adieu ? 'forge' : 'porte', c.adieu], [c.soupe || c.chante ? 'moulin' : 'quai', c.soupe || c.chante], ['tour', c.verite || c.cloche], [c.sauvee ? 'auberge' : 'clairiere', c.sauvee], [c.verre ? 'auberge' : c.pardonne ? 'barriere' : c.trahi ? 'soins' : 'chantier', c.pardonne && !c.verre], ...(graves(s) ? [['tombe', c.trouve]] : [])]; };
 
   // La dernière nuit. La brume prend ce qu'on n'a pas dit, et il reste une chose : dans tout le jeu, personne ne t'a demandé ton nom.
   // L'enfant de la page arrachée et de la cinquième pierre, c'est toi. Ne jamais écrire ce nom, ni dire « il » ou « elle ».
@@ -943,10 +1006,10 @@
     firmin: s => [...either('lettres', ["J'ai donné ma sacoche à porter à Colombe, une minute. Elle a dit que c'était lourd. Personne ne l'avait jamais remarqué."], ["J'ai signé. Cette nuit, avec la brume, j'ai pensé : tant qu'à disparaître. Et puis on n'a pas disparu. Et la lettre est partie. Qu'est-ce que j'ai fait ?"])(s), ...(s.keep.joy.facteur ? ["Ce matin, il y avait cinq enveloppes sous ma porte. Avec des dessins. Sur celle de Bastien, il y a une botte. C'est moi, je crois. C'est très ressemblant."] : [])],
     yvon: s => s.keep.joy.oreille ? ["Le bailli a écrit dans son livre : « Nestor, chez Yvon. » Il a dit : « Il n'existe pas de case pour cela. » Il en a dessiné une.", "Et toi, comment tu t'appelles, déjà ? J'ai très bien entendu, cette nuit. C'est pour le plaisir que tu répètes."] : [...(s.keep.joy.chat ? ["Poisson a mangé dans cinq assiettes, ce matin. Tout le monde l'a vu. Personne n'a rien dit. Pour une fois, c'était de la politesse."] : []), "Hein ? Fini ? Mais non, c'est pas fini. Il est toujours là-dessous. Regarde les bulles.", "Et toi, comment tu t'appelles, déjà ? ...Hein ? C'est joli. On dirait un nom de poisson."],
     ursule: () => ["Cette nuit, je n'étais pas à ma fenêtre. J'étais dehors, avec tout le monde. On voit moins bien, mais on a plus chaud.", "Quarante ans que je me tais avec talent. Je prends ma retraite. Ce matin, j'ai décroché le volet."],
-    basile: either('bonnet', ["Je repars. Mais j'ai jeté l'élixir. À la place, je porte des lettres. Firmin me fait un prix.", "Tu sais, le bonnet, il est sur le crochet. Je l'ai vu en passant. Il est bien, là."], ["Mon élixir a marché ! Je suis le premier surpris. J'ai aussi un bonnet à rendre, dans cette ville. Il faut que j'arrête de passer devant la porte."]),
+    basile: s => [...(s.keep.mem.anis ? ["Louis va râler. Il aimait pas le miel."] : []), ...either('bonnet', ["Je repars. Mais j'ai jeté l'élixir. À la place, je porte des lettres. Firmin me fait un prix.", "Tu sais, le bonnet, il est sur le crochet. Je l'ai vu en passant. Il est bien, là."], ["Mon élixir a marché ! Je suis le premier surpris. J'ai aussi un bonnet à rendre, dans cette ville. Il faut que j'arrête de passer devant la porte."])(s)],
     nestor: s => [...either('poules', ["Colonel a dirigé l'évacuation. Zéro perte.", "Papi dit que t'es quelqu'un de bien. Il l'a dit au poisson, mais j'ai entendu."], ["Mes poules sont rentrées toutes seules ! Elles ont suivi la lumière. Je t'avais dit qu'elles étaient pas bêtes."])(s), s.keep.joy.oreille ? "On a écrit à maman, avec Papi. Trois pages. Il y a surtout des poules." : null, "Y a un poussin, ce matin. Je lui ai donné ton nom. Il se perd tout le temps, mais il revient."].filter(Boolean),
   };
 
-  Story.define({ rain, snuffed, gravely, GOSSIP, CHATTER, lives, NAMES, ROLES, ITEMS, MEMORIES, VISIONS, JOYS, NOTES, PLACE_NAMES, SCHEDULE, TALK, PASSING, AGAIN, EVENTS, SPOTS, LEADS, ADVISER, PROLOGUE, ARRIVAL, AWAKENING, VIGIL, FINALE, budLines, tree, fates, fatePlaces });
+  Story.define({ rain, snuffed, gravely, GOSSIP, CHATTER, lives, NAMES, ROLES, ITEMS, MEMORIES, VISIONS, JOYS, NOTES, PLACE_NAMES, SCHEDULE, up, TALK, PASSING, AGAIN, EVENTS, SPOTS, LEADS, ADVISER, PROLOGUE, ARRIVAL, AWAKENING, VIGIL, FINALE, budLines, tree, fates, fatePlaces });
   if (typeof module !== 'undefined') module.exports = Story;
 })(this);

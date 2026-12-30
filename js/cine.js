@@ -141,7 +141,7 @@ const Cine = (() => {
   // Attendre : l'heure file, les gens courent d'une place à l'autre, la lumière passe.
   function lapse(minutes, then) {
     const { day, min } = state, len = Math.min(3.2, 1.5 + minutes / 330);
-    play({ len, end: then, speed: 9, hud: true, at: t => [day, Math.min(1439.9, min + minutes * ease(t / (len - 0.3)))], view: t => [T.x - 24 + t * 8, T.y + 46], dark: t => 1 - t / 0.25, cues: Array.from({ length: Math.floor(len / 0.3) }, (_, i) => [i * 0.3 + 0.1, () => Sound.play('toc', 0.3)]), draw() {}, words(g, t) { caption(g, t, 0.1, len + 0.3, 'Le temps passe.', low, CREAM); } });
+    play({ len, end: then, speed: 9, hud: true, at: t => [day, Math.min(day < 3 ? 1799.9 : 1439.9, min + minutes * ease(t / (len - 0.3)))], view: t => [T.x - 24 + t * 8, T.y + 46], dark: t => 1 - t / 0.25, cues: Array.from({ length: Math.floor(len / 0.3) }, (_, i) => [i * 0.3 + 0.1, () => Sound.play('toc', 0.3)]), draw() {}, words(g, t) { caption(g, t, 0.1, len + 0.3, 'Le temps passe.', low, CREAM); } });
   }
 
   // Ce que l'heure apporte : le premier soir, la première averse, la brume du dernier jour.
@@ -187,7 +187,7 @@ const Cine = (() => {
 
   // ---------- La dernière nuit ----------
   // Chacun a sa place autour de toi, et la garde pour la ronde. Tibère joue au milieu.
-  const HERE = [480, 452], ORDER = ['basile', 'rosalie', 'lison', 'hero', 'nestor', 'yvon', 'sibylle', 'maelle', 'bastien', 'odile', 'philemon', 'anselme', 'ursule', 'colombe', 'firmin', 'helene', 'mathis', 'gaspard'], KEY = { maelle: 'fer', bastien: 'fer', tibere: 'chant', odile: 'chant', anselme: 'cloche', philemon: 'page', rosalie: 'lucioles', gaspard: 'maison', helene: 'maison', mathis: 'maison' };
+  const HERE = [480, 452], ORDER = ['basile', 'rosalie', 'lison', 'hero', 'nestor', 'yvon', 'sibylle', 'maelle', 'bastien', 'odile', 'philemon', 'anselme', 'ursule', 'colombe', 'firmin', 'helene', 'mathis', 'gaspard'], KEY = { maelle: 'fer', bastien: 'fer', tibere: 'chant', odile: 'chant', anselme: 'cloche', philemon: 'page', rosalie: 'lucioles', gaspard: 'maison', helene: 'maison', mathis: 'maison', basile: 'anis' };
   const warm = id => !KEY[id] || !!state.keep.mem[KEY[id]], FLAT = 0.41, STEPS = Array.from({ length: 241 }, (_, i) => i / 240 * 2 * Math.PI), LONG = STEPS.reduce((l, a, i) => [...l, i ? l[i - 1] + Math.hypot(Math.sin(a), Math.cos(a) * FLAT) : 0], []);
   const around = (u, rx) => { const want = (u - Math.floor(u)) * LONG[240]; let i = 1; while (LONG[i] < want) i++; const a = mix(STEPS[i - 1], STEPS[i], (want - LONG[i - 1]) / (LONG[i] - LONG[i - 1])); return [HERE[0] + Math.cos(a) * rx, HERE[1] + Math.sin(a) * rx * FLAT]; }; // u : la part du tour, à pas égaux même là où l'ellipse se resserre
   const seat = id => id === 'tibere' ? [452, 429] : around(ORDER.indexOf(id) / ORDER.length, warm(id) ? 110 : 134);

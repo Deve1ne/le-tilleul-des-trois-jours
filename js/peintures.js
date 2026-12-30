@@ -12,8 +12,8 @@
     corde: [['corde', 0, 4], ['bois', 3.4]], fagots: [['fagots', 3.4]], lettres: [['lettres', 0]], miche: [['miche', 0, 2.8]], rondes: [['rondes', 0, 3.6]], fuite: [['fuite', 1.2]], bateau: [['bateau', 2]], yeux: [['yeux', 0.6, 4.6]],
     cinq: [['cinq', 13.2, 17]], ronde: [['ronde', 18.6]],
   };
-  const SCENES = ['eveil', 'titre', 'prologue1', 'prologue2', 'prologue3', 'prologue4', 'arrivee', 'aube1', 'aube2', 'aube3', 'soir', 'averse', 'porte', 'place', 'minuit', 'retour', 'cherche', 'matin', 'depart', 'reste',
-    'fer', 'chant', 'cloche', 'lucioles', 'maison', 'page', ...new Set(Object.values(PLANS).flat().map(([name]) => name))];
+  const SCENES = ['titre', 'prologue1', 'prologue2', 'prologue3', 'prologue4', 'arrivee', 'aube1', 'aube2', 'aube3', 'soir', 'averse', 'porte', 'place', 'minuit', 'retour', 'cherche', 'matin', 'depart', 'reste',
+    'fer', 'chant', 'cloche', 'lucioles', 'maison', 'page', 'anis', ...new Set(Object.values(PLANS).flat().map(([name]) => name))];
   const files = () => [...SCENES.map(n => `images/cine/${n}.webp`), ...[...FACES, 'tilleul'].map(n => `images/tetes/${n}.webp`)];
   const api = { MOODS, PLANS, files };
   if (typeof module !== 'undefined') { module.exports = api; return; }

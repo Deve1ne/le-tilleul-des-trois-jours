@@ -121,6 +121,19 @@
       const lamp = '#ffc880'; back(q, 'anselme', 98, 160, 1.06, lamp, -2.6, 0.6, { hood: 1, over: () => line(q, 'M-22 -28 Q0 -22 22 -28', '#a89858', 2.4), top: (h, coat) => { lit(q, 'M-14 -66 C-18 -84 -12 -101 0 -101 C13 -101 18 -84 13 -66 C6 -61 -8 -61 -14 -66 Z', coat, lamp, -2.6, 0.6); line(q, 'M0 -99 Q-3 -82 0 -64', shade(coat, -0.35), 1); } });
       back(q, 'philemon', 314, 162, 1.04, lamp, 2.6, 0.6, { wide: 0.92, top: () => { lit(q, 'M-19 -88 C-10 -84 10 -84 19 -88 L19 -92 L-19 -92 Z', '#2c2848', lamp, 2, 0.8); lit(q, 'M-12 -91 L-13 -114 C-6 -117 6 -117 13 -114 L12 -91 Z', '#343054', lamp, 2.4, 0.8); line(q, 'M-12 -94 L12 -94', '#c89830', 3); } });
     },
+    // Le cimetière, une heure du matin : une lanterne levée entre deux pierres.
+    anis(q) {
+      q.fillStyle = fade(q, 0, 0, 0, 110, '#080c30', '#182058', '#30387c', '#5c5c9c'); q.fillRect(0, 0, W, H); stars(q, 90, 74); halo(q, 40, 26, 60, 'rgba(200,205,255,.35)'); inside(q, round(40, 26, 11) + ' M400 0', () => { oval(q, 40, 26, 11, 11, '#fff8dc'); oval(q, 46, 23, 10.6, 10.6, '#2c3478'); });
+      ridge(q, 106, 24, 42, 12, '#20245c'); fill(q, 'M292 116 L296 88 L304 88 L308 116 Z', '#141a48'); for (const [x, y, r] of [[300, 58, 30], [276, 70, 20], [324, 70, 20], [300, 80, 26]]) oval(q, x, y, r, r * 0.8, '#141a48'); // le Tilleul, au loin
+      fill(q, `M0 116 Q190 106 ${W} 118 L${W} ${H} L0 ${H} Z`, '#183448'); halo(q, 196, 88, 130, 'rgba(255,190,90,.45)'); grass(q, 116, 154, 330, ['#143040', '#2c5c54', '#5c7c48', '#183848', '#8c8c4c']);
+      for (const [x, name, side] of [[112, 'LOUIS', 1.8], [272, 'PAUL', -1.8]]) { lit(q, `M${x - 30} 144 L${x - 30} 98 C${x - 30} 74 ${x + 30} 74 ${x + 30} 98 L${x + 30} 144 Z`, '#54547c', '#e8c8a0', -side, -1.6, 1.4); q.font = 'bold 12px Georgia, serif'; q.textAlign = 'center'; q.fillStyle = '#2c2850'; q.fillText(name, x + 0.6, 104.6); q.fillStyle = '#f0d8b0'; q.fillText(name, x, 104); line(q, `M${x - 16} 110 L${x + 16} 110`, '#2c2850', 1); lit(q, round(x, 143, 4, 3), '#f4f0e0', '#ffffff', 1, 1, 0.8); }
+      const lamp = '#ffd890'; back(q, 'anselme', 166, 162, 1.08, lamp, 2.6, 0.6, { hood: 1, over: coat => { lit(q, 'M14 -56 C22 -62 28 -70 32 -78 L38 -73 C34 -62 26 -50 16 -42 Z', coat, lamp, 2, 1.4); lit(q, round(36, -78, 4.4, 4.4), '#b8805c', '#ffe8c0', 1.4, 1); }, top: (h, coat) => { lit(q, 'M-14 -66 C-18 -84 -12 -101 0 -101 C13 -101 18 -84 13 -66 C6 -61 -8 -61 -14 -66 Z', coat, lamp, 2.6, 0.6); line(q, 'M0 -99 Q-3 -82 0 -64', shade(coat, -0.35), 1); } });
+      { q.save(); q.translate(206, 92); lit(q, 'M-7 0 L-7 -15 L7 -15 L7 0 Z', '#ffc850', '#fff8d0', 1.4, 1.4); line(q, 'M-7 -15 L-7 0 M7 -15 L7 0', '#3c2430', 1.4); lit(q, 'M-9 -15 L-4 -20 L4 -20 L9 -15 Z', '#4c3448', '#c89868', 1, 1); lit(q, 'M-9 0 L9 0 L9 3 L-9 3 Z', '#4c3448', '#c89868', 0, 1); line(q, 'M-4 -20 C-4 -27 4 -27 4 -20', '#3c2430', 1.6); halo(q, 0, -7, 50, 'rgba(255,226,130,.6)'); q.restore(); }
+      { const k = LOOKS.basile, top = shade(k.top, -0.12); q.save(); q.translate(234, 158); q.scale(1.16, 1.16); // à genoux, le visage levé vers la lampe
+        lit(q, 'M-18 4 C-22 -14 -18 -34 -10 -42 L10 -42 C20 -34 24 -12 22 4 Z', top, lamp, 2.4, 1.4); lit(q, 'M-12 -42 L10 -42 L6 -35 L-8 -35 Z', k.scarf, lamp, 1.4, 1); lit(q, 'M-10 -34 C-18 -28 -22 -22 -24 -16 L-18 -13 C-14 -18 -8 -22 -4 -26 Z', top, lamp, 1.6, 1.4); lit(q, round(-23, -13, 4, 3.4), k.skin, lamp, 1, 1); oval(q, -23, -17, 2, 2, '#fffdf0');
+        q.translate(0, -42); q.rotate(-0.22); lit(q, 'M-10 -10 C-11 -24 10 -24 10 -10 C10 -2 5 3 0 3 C-5 3 -10 -2 -10 -10 Z', k.skin, '#ffe8c0', 1.8, 1.2); for (const x of [-5, 2.6]) { oval(q, x, -10, 1.9, 2.3, '#fffdf4'); oval(q, x - 0.6, -10.5, 1, 1.4, INK); } line(q, 'M-7.6 -14.4 Q-5 -16.4 -2.8 -15 M0.6 -15 Q3 -16.4 5.6 -14.4', k.hair, 1.1); line(q, 'M-6.4 -4 Q-3.6 -6 -1.2 -4.6 Q1.4 -6 4.4 -4', k.hair, 1.5); oval(q, -1.2, -1.6, 1.6, 1.5, '#7c2c30');
+        lit(q, 'M-12 -15 C-14 -30 13 -31 12 -15 C5 -19 -5 -19 -12 -15 Z', '#d04880', '#fff0d0', 1.6, 1.6); line(q, 'M-7 -17.6 Q-6 -24 0 -27 M1 -18.4 Q3 -24 7 -25', '#f4ecd8', 2); oval(q, -1, -18, 1.8, 1.8, '#f8cc48'); q.restore(); }
+    },
   };
 
   const TONE = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -141,6 +154,7 @@
     lucioles(g, t) { for (let i = 0; i < 11; i++) { const out = i > 5, a = t * (0.5 + hash(i, 121) * 0.5) + i * 2.1, x = out ? 192 + Math.sin(a) * (24 + hash(i, 122) * 60) : 193 + Math.sin(a) * 9, y = out ? 58 + Math.cos(a * 1.3) * 26 + hash(i, 123) * 16 : 116 + Math.cos(a * 1.4) * 10, k = 0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.9); g.globalAlpha = 0.2 + k * 0.25; ell(g, x, y, 4, 4, '#e0f870'); g.globalAlpha = 0.5 + k * 0.5; ell(g, x, y, 1.6, 1.6, '#fffff0'); } g.globalAlpha = 1; },
     maison: (g, t) => dust(g, t, 26, '#ffffe8', 9),
     page(g, t) { mist(g, t, 104, 0.28); g.globalAlpha = 0.1 + Math.sin(t * 9) * 0.03; ell(g, 262, 138, 34, 26, '#ffd070'); g.globalAlpha = 1; },
+    anis(g, t) { mist(g, t, 116, 0.18); g.globalAlpha = 0.1 + Math.sin(t * 8) * 0.03; ell(g, 206, 84, 38, 30, '#ffd880'); g.globalAlpha = 1; },
   };
   const done = {};
   // Le tableau et ses deux bandes noires ; `t` compte les secondes depuis qu'il est là.

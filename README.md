@@ -79,13 +79,13 @@ Branche la manette, appuie sur un bouton : les indications à l'écran prennent 
 
 ### Le temps
 
-L'horloge, en haut à gauche, avance pendant que tu marches. Elle s'arrête pendant que tu parles. Trois jours passent, puis la brume arrive, et le **grelot** te ramène au premier matin.
+L'horloge, en haut à gauche, avance pendant que tu marches. Elle s'arrête pendant que tu parles. Les deux premières nuits se jouent aussi, jusqu'à 6 h : presque tout le monde dort. Trois jours passent, puis la brume arrive à minuit, et le **grelot** te ramène au premier matin.
 
 Chaque matin recommencé, le village oublie ce que tu as fait pour lui. Toi, tu gardes ton **carnet**, tes **souvenirs** et tes **petits bonheurs**. Rien de ce qui compte n'est perdu.
 
 ### Le grelot
 
-Il fait aussi passer le temps : une heure, jusqu'au prochain rendez-vous, ou jusqu'à l'aube. Et il peut te ramener au premier jour quand tu veux.
+Il fait aussi passer le temps : jusqu'à midi, jusqu'au soir (20 h), ou jusqu'au matin. Et il peut te ramener au premier jour quand tu veux.
 
 ### Le carnet
 
@@ -107,7 +107,7 @@ Une bulle au-dessus de quelqu'un, c'est le bon moment. Un **bourgeon** : une gra
 
 ### Le but
 
-Six histoires pèsent plus lourd que les autres. Rends-en **quatre** au Tilleul, puis va le voir le troisième soir. Les deux autres, et tous les petits bonheurs, sont là pour ceux qui n'ont pas envie de partir.
+Sept histoires pèsent plus lourd que les autres. Rends-en **quatre** au Tilleul, puis va le voir le troisième soir. Les trois autres, et tous les petits bonheurs, sont là pour ceux qui n'ont pas envie de partir.
 
 ### Les petits jeux
 

@@ -142,7 +142,7 @@ function goBack() {
 }
 // La dernière nuit : la brume ne trouve plus qu'une chose à prendre. Puis le quatrième matin.
 function finale() {
-  const all = Story.memCount(state) === 6, lines = ['La brume est venue jusqu\'à la place.', 'Elle a cherché quelque chose à prendre.', all ? 'Elle n\'a rien trouvé. Presque rien.' : 'Elle n\'a pas trouvé assez.', 'Alors, elle s\'est tournée vers toi.'];
+  const all = Story.memCount(state) === Object.keys(Story.MEMORIES).length, lines = ['La brume est venue jusqu\'à la place.', 'Elle a cherché quelque chose à prendre.', all ? 'Elle n\'a rien trouvé. Presque rien.' : 'Elle n\'a pas trouvé assez.', 'Alors, elle s\'est tournée vers toi.'];
   state.vigil = 1; state.day = 3; state.min = 1439; placeActors(); Cine.gather(); Sound.play('grelot');
   if (!Cine.off) return Cine.cherche(lines, () => say(Story.VIGIL(state)));
   showCards([{ title: 'Minuit', lines, bg: '#a8a0c4', ink: '#241c3c' }], () => say(Story.VIGIL(state)));
@@ -155,7 +155,7 @@ function morning() {
 }
 const END = { route: ['Tu reprends la route, le grelot dans la poche.', 'Derrière toi, on crie ton nom.', 'Cette fois, on sait quoi crier.'], rester: ['Tu as rendu le grelot au Tilleul.', 'Le soir, à la nuit tombée, on crie ton nom.', 'C\'est pour la soupe.'] };
 function credits(how = 'route') {
-  showCards([...Object.keys(state.keep.mem).map(vision), { title: 'Le Tilleul des trois jours', lines: [...END[how], '', `Fin, après ${state.loop} boucle${state.loop > 1 ? 's' : ''}.`, `Souvenirs : ${Story.memCount(state)} sur 6. Petits bonheurs : ${Story.joyCount(state)} sur ${Object.keys(Story.JOYS).length}.`, '', 'Merci d\'avoir écouté.'], bg: '#24508c' }],
+  showCards([...Object.keys(state.keep.mem).map(vision), { title: 'Le Tilleul des trois jours', lines: [...END[how], '', `Fin, après ${state.loop} boucle${state.loop > 1 ? 's' : ''}.`, `Souvenirs : ${Story.memCount(state)} sur ${Object.keys(Story.MEMORIES).length}. Petits bonheurs : ${Story.joyCount(state)} sur ${Object.keys(Story.JOYS).length}.`, '', 'Merci d\'avoir écouté.'], bg: '#24508c' }],
     () => { saved = load(); titleChoice = saved ? 1 : 0; mode = 'title'; Cine.replay(); });
 }
 
@@ -262,7 +262,7 @@ function interact() {
   if (t.spot === cat.spot && cat.spot) { cat.love = clock; Sound.play('ronron'); }
   if (t.spot) return say(t.spot.steps());
   if (t.house) { const no = Rooms.closed(state, t.house); return no ? say(no) : enter(t.house); }
-  if (t.prop) return say((state.end && t.prop.fin || t.prop.say).map(l => [t.prop.kind === 'sign' ? 'Panneau' : '', l]));
+  if (t.prop) return say((state.end && (t.prop.fin || state.keep.mem.anis && t.prop.refait) || t.prop.say).map(l => [t.prop.kind === 'sign' ? 'Panneau' : '', l]));
   say(Story.tree(state));
 }
 // ---------- Les maisons ----------
@@ -334,11 +334,8 @@ const facing = (dx, dy) => Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'le
 function openClock() {
   if (!Story.has(state, 'grelot')) return say([['', 'Tes poches sont vides. L\'arbre, sur la place, semble écouter.']]);
   if (state.cur.suit) return say([['', 'Pas maintenant. Lison te tient la main.']]);
-  const until = (h, label) => [label, () => wait(h * 60 - state.min)];
-  const options = [['Attendre une heure', () => wait(60)]], due = {};
-  for (const l of Story.shown(state)) if (l.next && l.next.day === state.day && !l.next.now) (due[l.next.from] = due[l.next.from] || new Set()).add(l.who ? Story.NAMES[l.who] : l.what || 'le Tilleul');
-  for (const h of [...new Set([9, 12, 17, 20, ...Object.keys(due).map(Number)])].sort((a, b) => a - b)) if (h * 60 > state.min + 5 && (due[h] || h * 60 > state.min + 60)) options.push(until(h, `Attendre ${hourText(h)}${due[h] ? ' (' + [...due[h]].slice(0, 2).join(', ') + ')' : ''}`));
-  options.push(until(24, state.day < 3 ? 'Dormir jusqu\'à l\'aube' : 'Attendre la brume'));
+  const options = [[12, 'Attendre midi'], [20, 'Attendre le soir, 20 h'], state.day < 3 ? [30, 'Dormir jusqu\'au matin'] : [24, 'Attendre la brume']]
+    .filter(([h]) => h * 60 > state.min).map(([h, label]) => [label, () => wait(h * 60 - state.min)]);
   if (state.loop) options.push(['Revenir au premier jour', () => say([['', 'Faire tinter le grelot ? Le village oubliera tout. Tu garderas le carnet et les souvenirs.'],
     { ask: [['Revenir au premier jour.', [() => { setTimeout(goBack); return null; }]], ['Rester.', []]] }])]);
   menu = { options, index: 0 }; mode = 'clock'; Sound.play('ok');
@@ -352,8 +349,9 @@ function passTime(minutes) {
   if (result === 'dawn') return dawn();
   if (Cine.off) showCards([{ title: clockText(), lines: ['Le temps passe.'], bg: '#0c0a18', auto: 1 }]);
 }
-const hourText = h => `${Math.floor(h)} h${h % 1 ? ' 30' : ''}`;
-const clockText = () => `${Math.floor(state.min / 60)} h ${String(Math.floor(state.min % 60)).padStart(2, '0')}`;
+const dayText = () => (state.min < 1440 || state.day === 3 ? 'Jour ' : 'Nuit ') + state.day;
+const hourText = h => `${Math.floor(h) % 24} h${h % 1 ? ' 30' : ''}`;
+const clockText = () => `${Math.floor(state.min / 60) % 24} h ${String(Math.floor(state.min % 60)).padStart(2, '0')}`;
 
 // ---------- Habitants ----------
 const hidden = p => p === 'home' || p === 'gone';
@@ -363,7 +361,7 @@ function doorOf(id, place) {
   return [h.x, h.y + 8];
 }
 const DIRS = { etal: 'down', forge: 'right', place_o: 'left', place_a: 'left', rive_m: 'left', rive_n: 'left', banc: 'left', quai: 'left', ponton: 'left', tombe: 'up', place_n: 'right', porte: 'up', porte_b: 'up', porte_h: 'up', porte_m: 'up', porte_c: 'left', porte_f: 'up',
-  lavoir: 'right', lavoir_u: 'left', lavoir_f: 'up', rivage: 'left', barriere: 'down',  jardin: 'left', tombe_p: 'left', tour_p: 'left',  atelier_f: 'left', chantier: 'right', table_g: 'left', table_f: 'right', rive: 'left' };
+  lavoir: 'right', lavoir_u: 'left', lavoir_f: 'up', rivage: 'left', barriere: 'down',  jardin: 'left', tombe_p: 'left', tombe_b: 'up', tour_p: 'left',  atelier_f: 'left', chantier: 'right', table_g: 'left', table_f: 'right', rive: 'left' };
 const dirOf = (id, place) => id === 'mathis' && place === 'potager' && state.cur.parole ? 'up' : DIRS[place]; // Mathis regarde la barrière quand son père y est
 function placeActors() {
   unstick();
@@ -560,7 +558,7 @@ function view() {
   const r = Rooms.ROOMS[inside.id]; return [DEEP + r.w / 2 - VW / 2, DEEP - 13 + (mode === 'dialog' ? Math.max(0, hero.y - DEEP - 116) : 0)];
 }
 const clampCam = (v, max) => Math.max(0, Math.min(max, v));
-const AMBIENT = [[0, [76, 84, 180]], [4.4, [84, 92, 188]], [5.3, [168, 150, 214]], [6, [255, 214, 206]], [7.5, [255, 244, 226]], [9, [255, 255, 255]], [15.5, [255, 255, 244]], [18, [255, 206, 150]], [19.5, [178, 146, 214]], [21, [104, 112, 206]], [24, [76, 84, 180]]];
+const AMBIENT = [[0, [76, 84, 180]], [4.4, [84, 92, 188]], [5.3, [168, 150, 214]], [6, [255, 214, 206]], [7.5, [255, 244, 226]], [9, [255, 255, 255]], [15.5, [255, 255, 244]], [18, [255, 206, 150]], [19.5, [178, 146, 214]], [21, [104, 112, 206]], [24, [76, 84, 180]], [28.4, [84, 92, 188]], [29.3, [168, 150, 214]], [30, [255, 214, 206]]];
 function ambient() {
   const h = state.min / 60; let i = 0;
   while (i < AMBIENT.length - 2 && h > AMBIENT[i + 1][0]) i++;
@@ -572,7 +570,7 @@ function ambient() {
 const creep = () => Cine.front() ?? Math.max(0, Math.min(1, (state.min / 60 - 6) / 15));
 function fogLevel() {
   if (state.end) return 0;
-  const t = state.min / 1440, night = Math.max(0, (state.min - 18 * 60) / 360);
+  const t = state.min / 1440, night = Math.max(0, Math.min(1, (state.min - 18 * 60) / 360));
   let f = state.day === 1 ? night * 0.12 : state.day === 2 ? 0.08 + night * 0.25 : 0.2 + (t - 0.25) * 0.5 + night * 0.3;
   if (state.day === 2) f += Story.rain(state) * 0.14; // la pluie voile le lointain
   if (state.day === 2 && state.min > 18.5 * 60) f = Math.max(f, 0.75 * Math.max(0, 1 - Math.hypot(hero.x - 830, hero.y - 660) / 230));
@@ -1087,9 +1085,9 @@ function drawHud(g) {
   if (state.end) return;
   if (inside) return mode === 'dialog' || mode === 'geste' ? null : drawStrip(g);
   Art.panel(g, 6, 6, 104, 30, 0.85);
-  Art.text(g, `Jour ${state.day}`, 14, 12, GOLD); const c = clockText(); Art.text(g, c, 102 - Art.textWidth(c), 12);
+  Art.text(g, dayText(), 14, 12, GOLD); const c = clockText(); Art.text(g, c, 102 - Art.textWidth(c), 12);
   for (let d = 0; d < 3; d++) { // trois jours, puis la brume
-    const x = 14 + d * 30, done = d + 1 < state.day ? 1 : d + 1 > state.day ? 0 : (state.min - Story.DAWN) / 1080;
+    const x = 14 + d * 30, done = d + 1 < state.day ? 1 : d + 1 > state.day ? 0 : Math.min(1, (state.min - Story.DAWN) / (d < 2 ? 1440 : 1080));
     g.fillStyle = '#141838'; g.fillRect(x, 25, 28, 5); g.fillStyle = ['#78d068', '#f0b848', '#e86868'][d]; g.fillRect(x, 26, Math.round(28 * done), 3);
   }
   const items = bag();
@@ -1097,7 +1095,7 @@ function drawHud(g) {
 }
 // À l'intérieur, l'heure et le sac se font petits, en bas, dans le noir.
 function drawStrip(g) {
-  const y = VH - 17, items = bag(), c = clockText(), w = 104; Art.panel(g, 4, y, w, 14, 0.9); Art.text(g, `Jour ${state.day}`, 11, y + 4, GOLD); Art.text(g, c, 4 + w - 7 - Art.textWidth(c), y + 4);
+  const y = VH - 17, items = bag(), c = clockText(), w = 104; Art.panel(g, 4, y, w, 14, 0.9); Art.text(g, dayText(), 11, y + 4, GOLD); Art.text(g, c, 4 + w - 7 - Art.textWidth(c), y + 4);
   if (items.length) { const W = items.length * 17 + 8; Art.panel(g, VW - W - 4, y - 5, W, 19, 0.9); items.forEach(([i, n], k) => { const x = VW - W + k * 17; g.drawImage(Art.icons[i], x, y - 1); if (n > 1) Art.text(g, String(n), x + 10, y + 4, GOLD); }); }
 }
 function promptBox() {
@@ -1156,7 +1154,7 @@ function drawMenu(g, options, index, x, y, w, h) {
 const INK = '#3c2618', RED = '#a02820', GREEN = '#286430', FADED = '#8c6840';
 const ink = (g, t, x, y, col = INK) => Art.text(g, t, x, y, col, null);
 // L'histoire de chacun a trouvé sa fin : on pose le sceau.
-const HEALED = { maelle: 'fer', bastien: 'fer', tibere: 'chant', odile: 'chant', anselme: 'page', philemon: 'page', lison: 'lucioles', rosalie: 'lucioles', gaspard: 'maison', helene: 'maison', mathis: 'maison', colombe: 'lettres', firmin: 'lettres', yvon: 'oreille', ursule: 'lunettes', basile: 'bonnet', nestor: 'poules', sibylle: 'rhume' };
+const HEALED = { maelle: 'fer', bastien: 'fer', tibere: 'chant', odile: 'chant', anselme: 'page', philemon: 'page', lison: 'lucioles', rosalie: 'lucioles', gaspard: 'maison', helene: 'maison', mathis: 'maison', colombe: 'lettres', firmin: 'lettres', yvon: 'oreille', ursule: 'lunettes', basile: 'anis', nestor: 'poules', sibylle: 'rhume' };
 const healed = id => HEALED[id] ? !!(state.keep.mem[HEALED[id]] || state.keep.joy[HEALED[id]]) : (state.keep.notes[id] || []).length === Object.keys(Story.NOTES[id]).length;
 function drawNotebook(g) {
   g.fillStyle = 'rgba(16,8,20,.62)'; g.fillRect(0, 0, VW, VH);
@@ -1164,7 +1162,7 @@ function drawNotebook(g) {
   g.save(); g.translate(0, Math.round(open * open * 70)); g.drawImage(Art.book(bookPage), 0, 0);
   [drawLeads, drawWeek, drawPeople, drawMap, drawMemories][bookPage](g); Art.fold(g); if (t < 1) Art.turn(g, t); g.restore();
 }
-function whenText(next) { return !next ? 'au retour' : next.now ? 'maintenant' : (next.day === state.day ? 'à ' : `jour ${next.day}, `) + hourText(next.from); }
+function whenText(next) { return !next ? 'au retour' : next.now ? 'maintenant' : (next.day === state.day ? 'à ' : `${next.from < 24 ? 'jour' : 'nuit'} ${next.day}, `) + hourText(next.from); }
 function face(g, id, x, y, w = 24, h = 24, low = 0) { // la tête, prise sur le personnage ; une ombre tant qu'on ne l'a pas rencontré
   const L = Art.LOOKS[id]; g.save(); if (!Story.met(state, id)) g.filter = 'brightness(0) opacity(.45)'; g.drawImage(sprites[id].down[8], 5 + (24 - w >> 1), Art.CH - (L.small ? 35 : L.big ? 43 : 41) + low, w, h, x, y, w, h); g.restore();
 }
@@ -1184,9 +1182,9 @@ function drawLeads(g) {
   for (; i < list.length; i++) {
     const l = list[i], lines = Art.wrap(l.text, 140), h = Math.max(30, 12 + lines.length * 10) + 6; if (y + h > 210) { if (x > 20) break; x = 200; y = 24; }
     Art.photo(g, x + 2, y + 1, 24, 24, false); g.fillStyle = l.mem ? '#d8b060' : '#a8bc84'; g.fillRect(x + 2, y + 1, 24, 24);
-    if (l.who) face(g, l.who, x + 2, y + 1); else if (l.spot === 'chat') g.drawImage(Art.cat.assis.right[0], x + 3, y + 6); else if (Gestes.ICONS[l.spot]) Gestes.ICONS[l.spot](g, x, y); else g.drawImage(Art.dried(2, true), x + 6, y + 2);
+    if (l.masque) ink(g, '?', x + 11, y + 8); else if (l.who) face(g, l.who, x + 2, y + 1); else if (l.spot === 'chat') g.drawImage(Art.cat.assis.right[0], x + 3, y + 6); else if (Gestes.ICONS[l.spot]) Gestes.ICONS[l.spot](g, x, y); else g.drawImage(Art.dried(2, true), x + 6, y + 2);
     if (l.mem || l.joy) gain(g, x + 25, y + 25, l.joy);
-    const w = whenText(l.next), tx = x + 34; ink(g, l.who ? Story.NAMES[l.who] : l.what || 'À trouver', tx, y, RED); ink(g, w, x + 172 - Art.textWidth(w), y, l.next && l.next.now ? GREEN : FADED);
+    const w = whenText(l.next), tx = x + 34; ink(g, l.masque || (l.who ? Story.NAMES[l.who] : l.what || 'À trouver'), tx, y, RED); ink(g, w, x + 172 - Art.textWidth(w), y, l.next && l.next.now ? GREEN : FADED);
     lines.forEach((s, k) => ink(g, s, tx, y + 11 + k * 10, l.next ? INK : FADED)); y += h;
   }
   if (bookTop) arrow(g, 180, 20, true); if (i < list.length) arrow(g, 366, 203, false);
@@ -1194,12 +1192,12 @@ function drawLeads(g) {
 // Tout le village d'un coup d'œil : une ligne par personne, trois jours, et ce qui l'attend. Un sceau quand son histoire a trouvé sa fin.
 const WEEK = { x: 42, day: 104, gap: 2, y: 37, row: 19, rows: 8 }, DAY_INKS = ['#e0a838', '#5c90bc', '#9484b4'];
 function drawWeek(g) {
-  const { x: X, day, gap, y: Y, row, rows } = WEEK, per = (day - gap) / 18, at = (d, h) => X + (d - 1) * day + (h - 6) * per, high = rows * row, top = Math.max(0, Math.min(IDS.length - rows, bookIndex - (rows >> 1)));
+  const { x: X, day, gap, y: Y, row, rows } = WEEK, per = (day - gap) / 24, at = (d, h) => X + (d - 1) * day + (Math.min(h, 30) - 6) * per, high = rows * row, top = Math.max(0, Math.min(IDS.length - rows, bookIndex - (rows >> 1)));
   const leads = state.end ? [] : Story.shown(state), seen = Object.values(state.keep.seen);
   for (let d = 1; d <= 3; d++) { // trois colonnes : le jour, puis le soir plus sombre
-    const x = at(d, 6), tint = ['236,184,72', '112,160,208', '156,140,196'][d - 1]; g.fillStyle = `rgba(${tint},.26)`; g.fillRect(x, Y - 15, day - gap, high + 15); g.fillStyle = 'rgba(60,36,72,.2)'; g.fillRect(at(d, 18), Y - 15, day - gap - 12 * per, high + 15);
-    g.fillStyle = 'rgba(255,250,234,.6)'; for (const h of [9, 12, 15, 21]) g.fillRect(Math.round(at(d, h)), Y, 1, high);
-    g.drawImage(Art.sky[d - 1], x + 2, Y - 15); ink(g, 'Jour ' + d, x + 17, Y - 12, d === state.day && !state.end ? RED : INK); ink(g, '18 h', at(d, 18) + 2, Y - 12, FADED);
+    const x = at(d, 6), tint = ['236,184,72', '112,160,208', '156,140,196'][d - 1]; g.fillStyle = `rgba(${tint},.26)`; g.fillRect(x, Y - 15, day - gap, high + 15); g.fillStyle = 'rgba(60,36,72,.2)'; g.fillRect(at(d, 18), Y - 15, day - gap - 12 * per, high + 15); g.fillRect(at(d, 24), Y - 15, 6 * per, high + 15);
+    g.fillStyle = 'rgba(255,250,234,.6)'; for (const h of [9, 12, 15, 21, 24]) g.fillRect(Math.round(at(d, h)), Y, 1, high);
+    g.drawImage(Art.sky[d - 1], x + 2, Y - 15); ink(g, 'Jour ' + d, x + 17, Y - 12, d === state.day && !state.end ? RED : INK); ink(g, '18 h', at(d, 18) + 5, Y - 12, FADED);
   }
   for (let r = 0; r < rows; r++) {
     const i = top + r, id = IDS[i], y = Y + r * row, mid = y + 9, known = Story.met(state, id);
@@ -1207,7 +1205,7 @@ function drawWeek(g) {
     face(g, id, 14, y, 24, row - 1, 6); g.fillStyle = 'rgba(60,38,24,.55)'; g.fillRect(X, mid, day * 3 - gap, 1);
     for (const b of seen) if (b.id === id) { const x = Math.round(at(b.day, b.from)), w = Math.round((b.to - b.from) * per) - 1, c = DAY_INKS[b.day - 1]; g.fillStyle = Art.shade(c, -0.45); g.fillRect(x, mid - 2, w, 5); g.fillStyle = c; g.fillRect(x + 1, mid - 1, w - 2, 3); }
     // un rendez-vous : une étiquette, et ce qu'on peut y gagner. Deux à la même heure s'empilent.
-    const dates = leads.filter(l => l.who === id).flatMap((l, lane) => l.windows.map(([d, from, to]) => ({ l, lane, d, from, to })));
+    const dates = leads.filter(l => l.who === id && !l.masque).flatMap((l, lane) => l.windows.map(([d, from, to]) => ({ l, lane, d, from, to })));
     for (const p of dates) p.pair = dates.some(q => q.l !== p.l && q.d === p.d && q.from < p.to && p.from < q.to);
     for (const { l, lane, d, from, to, pair } of dates) {
       const x = Math.round(at(d, from)), w = Math.max(9, Math.round((to - from) * per)), low = lane % 2, top = pair ? mid - 8 + low * 8 : mid - 4, h = pair ? 8 : 9, now = d === state.day && from * 60 <= state.min && state.min < to * 60;
@@ -1240,12 +1238,12 @@ function drawPeople(g) {
   const notes = state.keep.notes[id] || []; let y = 24;
   if (!known) Art.wrap('Tu n\'as pas encore rencontré cette personne. Chacun a ses heures et ses lieux : parle aux gens pour remplir leur emploi du temps.', 158).forEach((l, i) => ink(g, l, 202, 24 + i * 11, FADED));
   else if (!notes.length) Art.wrap('Tu ne sais presque rien de cette personne.', 158).forEach((l, i) => ink(g, l, 202, 24 + i * 11, FADED));
-  else for (const k of notes) { g.fillStyle = RED; g.fillRect(201, y + 3, 2, 2); Art.wrap(Story.NOTES[id][k], 164).forEach(l => { ink(g, l, 207, y); y += 10; }); y += 4; }
+  else for (const [k, room] of notes.map((k, i) => [k, notes.slice(i).reduce((h, n) => h + Art.wrap(Story.NOTES[id][n], 164).length * 10 + 4, 0)])) { if (room > 142) continue; g.fillStyle = RED; g.fillRect(201, y + 3, 2, 2); Art.wrap(Story.NOTES[id][k], 164).forEach(l => { ink(g, l, 207, y); y += 10; }); y += 4; }
   // ses trois jours, en travers des deux pages
-  const tx = 28, wide = 344, perHour = wide / 18; for (let t = 6; t < 24; t += 3) ink(g, t + ' h', tx + (t - 6) * perHour + 1, 165, FADED);
+  const tx = 28, wide = 344, perHour = wide / 24; for (let t = 6; t < 30; t += 3) ink(g, t % 24 + ' h', tx + (t - 6) * perHour + 1, 165, FADED);
   for (let d = 1; d <= 3; d++) {
     const y = 175 + (d - 1) * 11, row = seen.filter(b => b.day === d), today = d === state.day && !state.end; g.drawImage(Art.sky[d - 1], 12, y - 2);
-    g.fillStyle = today ? 'rgba(255,250,234,.75)' : 'rgba(140,104,64,.16)'; g.fillRect(tx, y, wide, 10); g.fillStyle = 'rgba(140,104,64,.4)'; for (let t = 6; t <= 24; t += 3) g.fillRect(tx + (t - 6) * perHour | 0, y, 1, 10);
+    g.fillStyle = today ? 'rgba(255,250,234,.75)' : 'rgba(140,104,64,.16)'; g.fillRect(tx, y, wide, 10); g.fillStyle = 'rgba(140,104,64,.4)'; for (let t = 6; t <= 30; t += 3) g.fillRect(tx + (t - 6) * perHour | 0, y, 1, 10);
     for (const b of row) {
       const bx = Math.round(tx + (b.from - 6) * perHour), bw = Math.round((b.to - b.from) * perHour) - 1, col = ['#ecbc58', '#90b4d0', '#bcaed0'][d - 1]; g.fillStyle = col; g.fillRect(bx, y + 1, bw, 8); g.fillStyle = Art.shade(col, 0.4); g.fillRect(bx, y + 1, bw, 1); g.fillStyle = Art.shade(col, -0.35); g.fillRect(bx, y + 8, bw, 1);
       let label = Story.PLACE_NAMES[b.place]; if (Art.textWidth(label) > bw - 2) { while (label && Art.textWidth(label + '.') > bw - 2) label = label.slice(0, -1); label = label.length > 2 ? label.replace(/[- ]$/, '') + '.' : ''; } ink(g, label, bx + 2, y + 1);
@@ -1254,13 +1252,13 @@ function drawPeople(g) {
   }
 }
 // Les souvenirs, peints et collés ; les petits bonheurs, séchés entre deux pages.
-const prints = {};
+const prints = {}, PW = 68, PH = 30;
 function drawMemories(g) {
   Object.entries(Story.MEMORIES).forEach(([k, label], i) => {
-    const x = i < 3 ? 18 : 204, y = 27 + (i % 3) * 49, lit = state.keep.mem[k], stick = Art.photo(g, x, y, 84, 38, !!lit);
-    if (lit) { if (!prints[k]) { const [big, b] = Art.mk(VW, VH), [c, s] = Art.mk(84, 38); Art.drawVision(b, k, 30); s.imageSmoothingEnabled = true; s.imageSmoothingQuality = 'high'; s.drawImage(big, 20, 10, 344, 156, 0, 0, 84, 38); prints[k] = c; } if (!Peintures.photo(g, k, x, y, 84, 38)) g.drawImage(prints[k], x, y); }
-    else blank(g, x, y, 84, 38);
-    stick(); Art.wrap(lit ? label : 'Souvenir à trouver', 72).forEach((l, j) => ink(g, l, x + 92, y + 5 + j * 11, lit ? RED : FADED));
+    const x = i < 4 ? 18 : 204, y = 24 + (i % 4) * 36, lit = state.keep.mem[k], stick = Art.photo(g, x, y, PW, PH, !!lit);
+    if (lit) { if (!prints[k]) { const [big, b] = Art.mk(VW, VH), [c, s] = Art.mk(PW, PH); Art.drawVision(b, k, 30); s.imageSmoothingEnabled = true; s.imageSmoothingQuality = 'high'; s.drawImage(big, 20, 10, 344, 156, 0, 0, PW, PH); prints[k] = c; } if (!Peintures.photo(g, k, x, y, PW, PH)) g.drawImage(prints[k], x, y); }
+    else blank(g, x, y, PW, PH);
+    stick(); Art.wrap(lit ? label : 'Souvenir à trouver', 72).forEach((l, j) => ink(g, l, x + PW + 8, y + 3 + j * 11, lit ? RED : FADED));
   });
   const joys = Object.entries(Story.JOYS), found = joys.filter(([k]) => state.keep.joy[k]).length; bookJoy %= joys.length;
   joys.forEach(([k], i) => { const x = 13 + i * 19 + (i > 8 ? 4 : 0); if (i === bookJoy) { g.fillStyle = 'rgba(255,250,234,.85)'; g.fillRect(x - 2, 172, 19, 25); g.fillStyle = RED; g.fillRect(x - 2, 196, 19, 1); } g.drawImage(Art.dried(i, state.keep.joy[k]), x, 172); });
@@ -1354,8 +1352,8 @@ function frame(now) {
   Manette.tick(dt); update(dt); render(); if (toPaint.length && dt < 0.03) { const [id, d, i] = toPaint.shift(); if (i.pose) Art.playing(id, d, i); else sprites[id][d][i]; }
 }
 placeActors();
-{ // l'image d'attente reste le temps d'être vue, puis se fond dans l'écran-titre ; une touche la passe
+{ // l'écran d'attente reste le temps d'être lu, puis se fond dans l'écran-titre ; une touche la passe
   const wait = document.getElementById('attente'), leave = () => { wait.style.opacity = 0; setTimeout(() => wait.remove(), 700); };
-  setTimeout(leave, Math.max(0, 2500 - performance.now())); addEventListener('keydown', leave, { once: true });
+  setTimeout(leave, Math.max(0, 1800 - performance.now())); addEventListener('keydown', leave, { once: true });
 }
 requestAnimationFrame(frame);
