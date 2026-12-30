@@ -1,4 +1,4 @@
-// Lecture des partitions (music.js) par l'orchestre (synth.js), et bruitages. Aucun fichier audio.
+// La musique, enregistrée (disques.js) ou calculée sur le moment d'après les partitions (music.js, synth.js), et les bruitages.
 (function (root) {
   'use strict';
   let ctx, master, musicBus, sfxBus, solo, playing = null, wanted = null, muted = false, duckUntil = 0;
@@ -15,27 +15,34 @@
   }
 
   // Une musique en cours : ses notes dans l'ordre, et son propre volume pour pouvoir s'effacer quand la suivante arrive.
-  function start(name) {
-    const song = root.Music.SONGS[name], out = ctx.createGain(), step = 30 / song.bpm; out.gain.value = song.gain; out.connect(musicBus);
+  // `at` : où en est déjà l'air, quand on passe d'un orchestre à l'autre.
+  function start(name, disc, at) {
+    const song = root.Music.SONGS[name], out = ctx.createGain(), step = 30 / song.bpm, length = song.bars * song.per * step, from = ctx.currentTime + 0.15 - at; out.gain.value = disc ? disc.gain : song.gain; out.connect(musicBus);
+    if (disc) return { name, disc, out, length, from, next: from };
     const notes = song.tracks.flatMap(({ inst, vol, pan, notes }) => notes.map(([at, d, n, v]) => [at * step, inst, n, d * step, v, vol, pan])).sort((a, b) => a[0] - b[0]);
-    return { name, out, notes, synth: root.makeSynth(ctx, out), length: song.bars * song.per * step, from: ctx.currentTime + 0.15, i: 0 };
+    return { name, disc, out, notes, synth: root.makeSynth(ctx, out), length, from, i: notes.filter(n => n[0] < at).length };
   }
   function schedule() {
     if (!ctx || !wanted) return;
     const now = ctx.currentTime;
     if (wanted === 'silence') { if (playing) { const old = playing; playing = null; old.out.gain.setTargetAtTime(0, now, 0.5); setTimeout(() => old.out.disconnect(), 3500); } return; } // on n'entend plus que la cloche
-    if (!playing || playing.name !== wanted) {
+    const disc = root.Disques.on && root.Disques.get(ctx, wanted); if (disc === null) return; // l'enregistrement se prépare : l'air d'avant continue
+    if (!playing || playing.name !== wanted || !playing.disc !== !disc) {
+      const at = playing && playing.name === wanted ? Math.max(0, now - playing.from) % playing.length : 0;
       if (playing) { const old = playing; old.out.gain.setTargetAtTime(0, now, 0.4); setTimeout(() => old.out.disconnect(), 3500); }
-      playing = start(wanted);
+      playing = start(wanted, disc, at);
     }
-    const p = playing;
+    const p = playing; musicBus.gain.setTargetAtTime(now < duckUntil ? 0.05 : 0.8, now, 0.25);
+    if (p.disc) { // la reprise part à l'heure, sous la fin de la réverbération
+      while (p.next < now + 0.6) { const s = ctx.createBufferSource(), late = Math.max(0, now - p.next), when = p.next - root.Disques.START; s.buffer = p.disc.buffer; s.connect(p.out); s.start(Math.max(now, when), Math.max(0, now - when)); if (late < p.length) p.from = p.next; p.next += p.length; }
+      return;
+    }
     if (now > p.from + (p.i < p.notes.length ? p.notes[p.i][0] : p.length) + 1) p.from = now + 0.1 - (p.i < p.notes.length ? p.notes[p.i][0] : p.length); // l'onglet dormait : on reprend où on en était
     for (;;) {
       if (p.i === p.notes.length) { p.i = 0; p.from += p.length; }
       const [at, inst, n, d, v, vol, pan] = p.notes[p.i]; if (p.from + at > now + 0.6) break;
       p.synth.play(inst, n, p.from + at, d, v, vol, pan); p.i++;
     }
-    musicBus.gain.setTargetAtTime(now < duckUntil ? 0.05 : 0.8, now, 0.25);
   }
 
   // Fredonnée au luth et à mi-voix. Coupée, elle s'arrête là où la mémoire de Tibère s'arrête.

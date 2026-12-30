@@ -158,6 +158,24 @@ if (process.env.TIME) console.log('récit', process.uptime().toFixed(1), 's');
   for (const ch of new Set(tales.replace(/^\s*\/\/.*$/gm, '').normalize('NFC'))) if (ch > '~') assert(ch.normalize('NFD').length > 1 || art.includes(`'${ch}':`) || "’…".includes(ch), 'police : ' + ch);
 }
 
+{ // la musique d'orchestre : chaque air est gravé d'après la partition actuelle ; le lecteur enchaîne à l'heure, change d'orchestre sans perdre sa place, et se passe d'un air manquant
+  const fs = require('fs'), vm = require('vm'), { SONGS } = require('./js/music.js'), sha = f => require('crypto').createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 12);
+  for (const id of Object.keys(SONGS)) {
+    const s = fs.readFileSync(`${__dirname}/musiques/${id}.js`, 'utf8'), [, mark, name, gain, mp3] = /partition (\w+)\nDisques\.add\('([\w-]+)', ([\d.]+), '([\w+/=]+)'\);\n$/.exec(s);
+    assert.equal(mark, sha(`${__dirname}/midi/${id}.mid`), id + ' : relancer outils/orchestre.py'); assert.equal(name, id); assert(+gain > 0.3 && +gain < 1.5); const b = Buffer.from(mp3, 'base64'); assert(b[0] === 255 && b[1] >= 224 && b.length > 5e5, id + ' : MP3 illisible');
+  }
+  const played = [], notes = []; let tick, on = true; const lost = new Set(), param = () => ({ value: 0, setTargetAtTime() {} }), node = () => ({ gain: param(), connect: x => x, disconnect() {} });
+  const ctx = { currentTime: 0, createGain: node, createDynamicsCompressor: node, createBufferSource: () => ({ connect() {}, start: (at, skip) => played.push([at, skip]) }) };
+  const root = { Music: { SONGS }, makeSynth: () => ({ play: (inst, n, at) => notes.push(at) }), Disques: { START: 0.25, get on() { return on; }, get: (c, name) => lost.has(name) ? false : { gain: 1, buffer: name } }, setInterval: f => { tick = f; }, setTimeout() {} };
+  root.window = { AudioContext: function () { return ctx; } }; vm.runInNewContext(fs.readFileSync(__dirname + '/js/audio.js', 'utf8').replace('})(this);', '})(root);'), { root, ...root });
+  const run = s => { for (const end = ctx.currentTime + s; ctx.currentTime < end; ctx.currentTime += 0.12) tick(); }, long = id => SONGS[id].bars * SONGS[id].per * 30 / SONGS[id].bpm;
+  root.Sound.unlock(); root.Sound.music('epilogue'); run(long('epilogue') * 3 + 5); assert.equal(played.length, 4); assert.equal(notes.length, 0);
+  for (let i = 2; i < 4; i++) assert(Math.abs(played[i][0] - played[i - 1][0] - long('epilogue')) < 1e-6 && played[i][1] === 0, 'reprise décalée');
+  run(20); on = false; const at = ctx.currentTime, zero = played[3][0] + 0.25; run(5); const first = notes[0] - zero, step = 30 / SONGS.epilogue.bpm; assert(notes.length && first > at - zero - 0.5 && first < at - zero + 1.5, 'la bascule perd sa place'); assert(Math.abs((first - 0.15) / step - Math.round((first - 0.15) / step)) < 1e-6);
+  on = true; played.length = 0; run(1); assert.equal(played.length, 1); assert(Math.abs(played[0][1] - (played[0][0] - zero + 0.25)) < 0.5, 'le retour perd sa place');
+  notes.length = 0; lost.add('nuit'); root.Sound.music('nuit'); run(2); assert(notes.length > 3, 'air manquant : silence');
+}
+
 { // la musique : chaque fichier MIDI est à jour, bien formé, et tient dans ses mesures
   const { SONGS, toMidi, LULLABY, MISSING } = require('./js/music.js'), fs = require('fs'); assert.equal(MISSING, 3); assert.equal(LULLABY[LULLABY.length - 1][2], 67, 'la berceuse finit sur sol');
   for (const [id, song] of Object.entries(SONGS)) {

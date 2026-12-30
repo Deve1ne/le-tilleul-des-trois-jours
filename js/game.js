@@ -48,19 +48,21 @@ function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state, x
 const held = new Set();
 const MOVES = { ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0], ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ...Manette.CODES };
 const swap = () => toast(Peintures.toggle() ? 'Images peintes' : 'Images en pixels'); // d'un style à l'autre, même au milieu d'une scène
+const orchestra = () => toast(Disques.toggle() ? 'Musique : orchestre' : 'Musique d\'origine');
 const mute = () => toast(Sound.toggle() ? 'Son coupé' : 'Son activé');
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   const k = e.key.toLowerCase();
   // Les touches de déplacement sont lues par position : ZQSD sur AZERTY, WASD sur QWERTY.
   const act = MOVES[e.code] ? 'move' : [' ', 'enter', 'e'].includes(k) ? 'ok' : ['escape', 'backspace'].includes(k) ? 'cancel'
-    : ['c', 'tab'].includes(k) ? 'book' : ['g', 't'].includes(k) ? 'clock' : k === 'm' ? 'mute' : k === 'i' ? 'images' : null;
+    : ['c', 'tab'].includes(k) ? 'book' : ['g', 't'].includes(k) ? 'clock' : k === 'm' ? 'mute' : k === 'i' ? 'images' : k === 'o' ? 'orchestre' : null;
   if (!act) return;
   e.preventDefault();
   Sound.unlock(); Manette.keyboard();
   if (act === 'move') held.add(e.code);
   if (act === 'mute') { if (!e.repeat) mute(); return; }
   if (act === 'images') { if (!e.repeat) swap(); return; }
+  if (act === 'orchestre') { if (!e.repeat) orchestra(); return; }
   if (act === 'ok' && e.repeat) return;
   if (e.repeat && mode === 'choeur') return; // une touche, une note
   press(act, MOVES[e.code]);
@@ -99,10 +101,11 @@ function press(act, move) {
 
 // ---------- Début, cartons, fin ----------
 function pressTitle(act, move) {
-  const n = saved ? 3 : 2; if (move && move[1]) { titleChoice = (titleChoice + move[1] + n) % n; confirmErase = false; Sound.play('move'); }
+  const n = saved ? 4 : 3; if (move && move[1]) { titleChoice = (titleChoice + move[1] + n) % n; confirmErase = false; Sound.play('move'); }
   if (act !== 'ok') return;
   Sound.play('ok');
-  if (titleChoice === n - 1) return void Peintures.toggle();
+  if (titleChoice === n - 1) return void Disques.toggle();
+  if (titleChoice === n - 2) return void Peintures.toggle();
   if (saved && titleChoice === 1) {
     state = saved.state; hero.x = saved.x; hero.y = saved.y; lastHour = Math.floor(state.min / 60);
     placeActors(); snapCamera(); mode = 'play';
@@ -1309,7 +1312,7 @@ function drawCard(g) {
 function drawTitle(g) {
   const s = saved && saved.state; Art.drawTitle(g, clock, s ? { buds: Object.keys(Story.MEMORIES).map(k => !!s.keep.mem[k]), bloom: s.end, boat: s.keep.boat, chat: s.keep.joy.chat } : {}, Cine.title());
   if (Cine.title().t < 0) { if (clock > 1.2) { g.globalAlpha = 0.72 + Math.sin(clock * 2.6) * 0.28; centered(g, Manette.keyed('Appuie sur E'), 104, '#f4ecff', '#140c3c'); g.globalAlpha = 1; } return; } if (!Cine.titleReady()) return;
-  const options = saved ? [[confirmErase ? 'Effacer l\'ancienne ?' : 'Nouvelle partie'], ['Continuer']] : [['Commencer']]; options.push([`Images : ${Peintures.on ? 'peintes' : 'pixels'}`]);
+  const options = saved ? [[confirmErase ? 'Effacer l\'ancienne ?' : 'Nouvelle partie'], ['Continuer']] : [['Commencer']]; options.push([`Images : ${Peintures.on ? 'peintes' : 'pixels'}`], [`Musique : ${Disques.on ? 'orchestre' : 'd\'origine'}`]);
   options.forEach(([label], i) => { // posé sur le lac : le village reste visible
     const on = i === titleChoice, x = 28, y = 197 - (options.length - i) * 13 + 3, ink = '#1c0c44';
     for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 2], [1, 1], [-1, 1]]) Art.text(g, label, x + dx, y + dy, ink, null);
