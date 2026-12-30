@@ -12,9 +12,10 @@
   };
   const thing = (k, x, y, say, more) => ({ k, x, y, say, ...more }), wall = (k, x, y, say, more) => ({ k, x, y, say, wall: 1, ...more });
 
+  const left = s => s.day === 3 && s.min >= 9 * 60 && !s.cur.parole; // Hélène et Mathis ont pris la carriole
   const gone = s => s.day === 3 && !s.cur.adieu; // Maëlle a quitté la boulangerie
   const lost = s => s.day === 2 && s.min >= 19 * 60 && !s.cur.sauvee || s.day === 3 && !s.cur.sauvee; // Lison est au bois
-  const hung = s => !!s.keep.joy.bonnet;
+  const hung = s => !!s.cur.coiffe;
 
   const ROOMS = {
     boulangerie: { w: 244, h: 170, floor: 'tomettes', wains: 'brique', wood: '#8c5830', things: [
@@ -61,9 +62,9 @@
       thing('cheminee', 46, 66, () => ["De la soupe. Il y a un couvercle, et sur le couvercle, une pierre. Elle n'aime pas qu'on compte les portions."], { fire: () => true }), wall('herbes', 92, 8, () => ["Des bouquets, avec des étiquettes. « Toux. » « Fièvre. » « Ceux qui disent que ça va. »"]),
       wall('fenetre', 128, 9, () => ["Une lampe est posée sur le rebord. Elle n'a plus de mèche. On l'a retirée avant de faire entrer le petit."], { lamp: 2 }), thing('bocaux', 164, 64),
       wall('porte', 212, 12, s => [s.cur.trahi ? "La porte de derrière bat doucement. Personne ne l'a refermée." : "Une porte, derrière. Les gonds brillent. On les a graissés, pour qu'elle s'ouvre sans un bruit."]),
-      thing('table', 72, 124, s => [s.cur.trahi ? "Trois bols. La soupe est encore tiède." : s.cur.parole ? "Trois bols, sur la table, devant tout le monde." : "Trois bols. C'est un gros rhume."], { top: [['bol_plein', -14, -17], ['bol', 2, -14], ['bol', 15, -19]] }), thing('chaise_d', 36, 122),
-      thing('chaise_g', 148, 140, s => [s.cur.parole ? "La chaise est rangée contre le mur. Elle peut servir à s'asseoir, maintenant." : "Cette chaise est tournée vers la porte. Il y a une couverture dessus. C'est là que la mère dort."]),
-      thing('petit_lit', 180, 136, s => [s.cur.trahi ? "Le lit est fait au carré. Un copeau de bois est resté dans le pli du drap." : "Sous l'oreiller, un couteau trop grand, et des copeaux. Une quille, peut-être. Bien droite."], { of: 'mathis', c: ['#5890d0', '#a8d0f0', '#f4ecd0'] }),
+      thing('table', 72, 124, s => [s.cur.trahi ? "Trois bols. La soupe est encore tiède." : s.cur.parole ? "Trois bols, sur la table, devant tout le monde." : left(s) ? "Un bol, au milieu de la table. Deux autres sèchent, à l'envers." : "Trois bols. C'est un gros rhume."], { top: [['bol_plein', -14, -17], ['bol', 2, -14], ['bol', 15, -19]] }), thing('chaise_d', 36, 122),
+      thing('chaise_g', 148, 140, s => [s.cur.parole ? "La chaise est rangée contre le mur. Elle peut servir à s'asseoir, maintenant." : left(s) ? "Une couverture, pliée sur une chaise. La chaise est restée tournée vers la porte." : "Cette chaise est tournée vers la porte. Il y a une couverture dessus. C'est là que la mère dort."]),
+      thing('petit_lit', 180, 136, s => [s.cur.trahi ? "Le lit est fait au carré. Un copeau de bois est resté dans le pli du drap." : left(s) ? "Un petit lit, refait avec soin. Il y a encore des copeaux dessous." : "Sous l'oreiller, un couteau trop grand, et des copeaux. Une quille, peut-être. Bien droite."], { of: 'mathis', c: ['#5890d0', '#a8d0f0', '#f4ecd0'] }),
       thing('lit', 216, 146, s => [s.cur.trahi ? "Le lit est fait au carré. Ils ont pris le temps. Ou l'habitude." : s.cur.parole ? "Le lit est défait. Pour de bon. Quelqu'un a dormi là-dedans." : "Ce lit-là n'a pas servi. Le drap a encore les plis de l'armoire."], { of: 'helene', c: ['#c87890', '#f0c8c8', '#e8dcc0'] }),
       thing('fauteuil', 28, 158, () => ["Le fauteuil de Sibylle. Au bras, un clou, et au clou, une clé. Elle ferme pour les autres. Pas pour elle."], { of: 'sibylle' }), thing('pot', 62, 164),
     ], who: { sibylle: [98, 100, 'down'], helene: [148, 116, 'left'], mathis: [180, 154, 'down'] } },
@@ -106,7 +107,7 @@
       thing('cheminee', 44, 66, s => [s.cur.ecoute ? "Une bouilloire. Elle a sifflé une fois. Quelqu'un l'a retirée du feu tout de suite." : s.min >= 21 * 60 ? "Une bouilloire. Elle siffle depuis un moment. Yvon ne bouge pas. Son pied, si." : "Une bouilloire. Elle siffle. Par la fenêtre, on voit Yvon tourner la tête, au bord de l'eau. Un hasard, sûrement."], { fire: () => true }), wall('fenetre', 92, 9),
       wall('trophee', 128, 12, s => ["Une planche vernie, avec une plaque : « Le Vieux Barbu ». Il n'y a pas de poisson dessus.", s.cur.peche ? "On a ajouté, au couteau : « Se porte bien »." : "Il y a un clou. Au cas où."]), wall('cannes', 168, 6), wall('lanterne', 194, 10),
       thing('ronde', 72, 124, () => ["Un jeu de dames. Nestor joue les blancs, les noirs, et fait la voix d'Yvon. Yvon perd toujours."], { top: [['damier', 0, -17]], eve: [['bougie', 11, -20]] }), thing('chaise_d', 46, 122), thing('chaise_g', 98, 122),
-      thing('malle', 150, 72, () => ["Une boîte à hameçons. Sous les hameçons, une bague, pour un tout petit doigt.", "Le poisson a mangé la demande. Pas la bague."]),
+      thing('malle', 150, 72, s => ["Une boîte à hameçons. Sous les hameçons, une bague, pour un tout petit doigt.", "Le poisson a mangé la demande. Pas la bague.", s.day === 3 && s.cur.venue && !s.cur.semaine ? "À côté, il y avait une deuxième boîte. La poussière en a gardé la forme." : "À côté, une deuxième boîte, fermée par une ficelle. Elle est bien lourde, pour des hameçons."]),
       thing('petit_lit', 142, 146, () => ["Sous l'oreiller, un œuf dans une chaussette. Il le couve à tour de rôle avec Paulette."], { of: 'nestor', c: ['#e08040', '#f8d080', '#70a860'] }), thing('lit', 182, 150, () => ["Le lit d'Yvon sent le lac. Le lac sent un peu Yvon."], { of: 'yvon', c: ['#507880', '#90b0a8', '#d8d0b0'] }),
       thing('paillasse', 28, 156, () => ["Une paillasse, pour Gaspard. À côté, une bûche, fendue en huit, en seize, en trente-deux. Il s'occupe les mains."], { of: 'gaspard', on: s => !!s.cur.parole }),
     ], who: { yvon: [72, 100, 'down'], nestor: [120, 100, 'left'], gaspard: [60, 146, 'right'] } },
@@ -143,7 +144,7 @@
 
   // ---------------------------------------------------------------- Qui est là, éveillé ou non
   const BED_TIME = { lison: 21, nestor: 21, mathis: 21 };
-  const asleep = (s, id) => s.min >= (BED_TIME[id] || 23) * 60;
+  const asleep = (s, id) => s.min >= (BED_TIME[id] || 23) * 60 && !(id === 'maelle' && s.min >= 27 * 60); // la boulangère se lève à trois heures
   const bedOf = (id, who) => ROOMS[id].things.find(t => t.of === who);
   const lying = (id, who) => bedOf(id, who) || (id === 'ruine' && who === 'gaspard' ? { x: ROOMS.ruine.floorBed[0], y: ROOMS.ruine.floorBed[1], k: 'manteau' } : null);
   const living = (s, id) => Object.keys(Story.NAMES).filter(who => Story.lives(s, who) === id && Story.where(s, who) === 'home');
@@ -154,11 +155,12 @@
     rosalie: s => s.cur.sauvee ? "Elle dort. Pour une fois, elle n'a pas l'air d'attendre." : "Elle dort, le visage dans le deuxième oreiller.", lison: s => s.cur.sauvee ? "Elle dort en travers. À la fenêtre, onze lucioles clignotent." : "Elle dort, un bocal vide dans les bras. Elle a percé trois trous dans le couvercle, pour qu'elles respirent.",
     gaspard: s => s.cur.parole ? "Il dort contre la porte. S'il se lève, il faudra qu'il se décide." : "Il dort par terre, contre le mur qu'il a repeint, enroulé dans un manteau d'enfant. Ses pieds dépassent.",
     helene: s => s.cur.parole ? "Elle dort. C'est tout. Elle dort." : "Elle a les yeux fermés. Elle respire comme quelqu'un qui écoute.", mathis: "Il dort. Sa main bandée est posée sur la couverture, bien à plat, comme un objet qu'on lui aurait prêté.", sibylle: s => s.cur.veillee ? "Elle dort. Des deux yeux. Ses chaussures sont par terre, une ici, l'autre là-bas." : "Elle dort d'un œil. L'autre te regarde.",
-    philemon: "Il s'est endormi sur le registre, puis on dirait qu'il s'est traîné jusqu'ici. Il a de l'encre sur la joue. Un nom, à l'envers : « Armand ».", colombe: "Elle dort avec une lettre sous la main. Elle sourit à un capitaine.", ursule: "Elle dort, cette fois. Le bout du rideau est resté dans son poing.",
+    philemon: "Il s'est endormi sur le registre, puis on dirait qu'il s'est traîné jusqu'ici. Il a de l'encre sur la joue. Un nom, à l'envers : « Armand ».", colombe: "Elle dort avec une lettre sous la main. Elle sourit à un capitaine.", ursule: s => s.min < 24 * 60 || s.cur.aveu || s.cur.ronde ? "Elle dort, cette fois. Le bout du rideau est resté dans son poing." : s.cur.fenetre && s.cur.present ? "Elle est assise au bord du lit, une main sur le loquet de la fenêtre. De l'autre, elle te fait signe de sortir." : "Elle a les yeux fermés. Elle retient son souffle.",
     firmin: "Il parle en dormant. Il dit : « Revenir à l'expéditeur. »", yvon: "Il dort. De temps en temps, son poignet ferre un poisson.", nestor: "Il dort la bouche ouverte. Une plume monte, descend, monte.",
   };
   const AT_HOME = {
-    maelle: s => s.cur.lu ? ["J'ai posé la valise devant la porte, du côté de la chambre. Comme ça, s'il ne vient pas, je l'aurai déjà dans la main.", "S'il vient... Je n'ai rien prévu, s'il vient."]
+    maelle: s => s.min >= 27 * 60 ? [N("Elle pétrit, le dos à la fenêtre."), s.cur.lu ? "Il est en retard, cette nuit. Celui qui passe." : "Chut. Il est là. Il s'est arrêté.", "Ne me dis rien. Je compte mes tours."]
+      : s.cur.lu ? ["J'ai posé la valise devant la porte, du côté de la chambre. Comme ça, s'il ne vient pas, je l'aurai déjà dans la main.", "S'il vient... Je n'ai rien prévu, s'il vient."]
       : ["Tu entres sans frapper, toi. Ici, tout le monde frappe. C'est pour ça que personne n'entre.", "Je fais ma valise. Elle est prête depuis un mois. Je la défais le soir et je la refais, pour voir si j'oublie quelque chose.", N("Elle regarde la pièce. Elle n'oublie rien. Elle recommence quand même.")],
     bastien: () => ["La porte était ouverte ? ...Elle est toujours ouverte. C'est pour le courant d'air."],
     tibere: s => s.cur.chante ? ["Elle m'a proposé la chambre du moulin. J'ai dit : demain.", "Il y a un creux dans cette maison, à sa taille. On ne remplit pas ça en une nuit. On s'assoit à côté, d'abord."]
@@ -170,7 +172,7 @@
       : s.cur.parole ? ["Je ferme toujours le verrou. Ce soir, je l'ai poussé, et je me suis demandé contre qui.", "Mathis dort du côté du mur, et moi du côté de la porte. On changera. Un jour."] : Story.TALK.helene(s, 'home'),
     mathis: s => s.cur.parole ? ["Je laisse la fenêtre ouverte. S'il tousse, je l'entendrai.", "Avant, j'écoutais ses pas, dans l'escalier. Pour savoir lequel c'était, comme papa. Maintenant, c'est plus facile. Il tousse toujours pareil."] : Story.TALK.mathis(s, 'home'),
     gaspard: s => s.cur.pardonne ? ["J'ai tendu la main vers la bouteille, tout à l'heure. Y avait pas de bouteille. Y avait la lampe de pêche.", "Je l'ai allumée. J'ai regardé la petite flamme, longtemps. C'est rien du tout, une lampe. C'est tout petit."]
-      : ["Yvon ronfle. Il est sourd, il le sait pas. Moi, je ronfle, et je le sais. On fait un beau couple.", "Je sais pas quoi faire de mes mains, le soir. Alors je les regarde."],
+      : [`Yvon ronfle. ${s.cur.ecoute ? "Il entend tout, sauf ça." : "Il est sourd, il le sait pas."} Moi, je ronfle, et je le sais. On fait un beau couple.`, "Je sais pas quoi faire de mes mains, le soir. Alors je les regarde."],
     sibylle: s => s.cur.trahi ? Story.TALK.sibylle(s, 'home') : ["Si c'est grave, assieds-toi. Si ça ne l'est pas, assieds-toi aussi, mais moins longtemps."],
     philemon: s => s.cur.verite ? ["J'ai dormi. Je vous le signale, parce que c'est un événement."] : s.cur.aveu ? ["J'avais dit que j'irais. J'y suis allé. Je suis resté derrière le mur, une heure.", "Je lui ai parlé de la voirie. Tout bas. Il n'a pas entendu. Venez, ce soir, je vous prie."]
       : ["Vous me trouvez en... en séance. Je siège.", N("Il est en chaussettes."), "Un village, cela se tient aussi la nuit. La nuit surtout. Je laisse la lampe allumée. Pour les administrés."],
@@ -178,7 +180,7 @@
       : ["Écoute celle-là : « Je ne sais pas si vous l'avez remarqué, mais il pleut moins fort devant chez vous. » C'est idiot. C'est merveilleux. C'est idiot.", "Mamie dit qu'elle dort. Elle me corrige la ponctuation."],
     ursule: s => s.cur.aime ? ["Le facteur est passé une seule fois, aujourd'hui. Il est entré.", "Je vais devoir me trouver autre chose à regarder, mon trésor."] : ["Je dors.", N("Elle a les yeux grands ouverts, et le rideau à la main."), "Je dors très bien. Le facteur vient de passer. Lui, il dort mal."],
     firmin: s => s.cur.aime ? ["Je ne sais plus quoi faire de mes dimanches. C'est le dimanche que j'écrivais.", "Elle m'a dit : « Écris quand même. Mais reste, pendant que je lis. »"] : ["Ah ! Non ! Ne regarde pas la table ! C'est du courrier ! C'est... administratif !", N("Il s'assoit sur la table.")],
-    yvon: s => s.cur.ecoute ? ["Entre. Doucement, la porte grince. Deux ans que je l'entends grincer, celle-là.", "Le petit dort. Moi, j'écoute."] : ["Hein ? ENTRE ! ...T'es déjà dedans ? Bon.", s.cur.parole ? "Gaspard a fendu tout mon bois. J'en ai pour six hivers. Je lui ai dit : si ça te reprend, fends la table." : "Le petit dort. Faut crier doucement."],
+    yvon: s => s.cur.semaine ? ["Ils sont encore au bord de l'eau, tous les deux.", "J'ai laissé la porte ouverte. J'ai mis trois assiettes. J'en avais que deux, y a un couvercle."] : s.cur.ecoute ? ["Entre. Doucement, la porte grince. Deux ans que je l'entends grincer, celle-là.", "Le petit dort. Moi, j'écoute."] : s.cur.lait || s.cur.question || s.cur.entendu ? ["Entre. Pas la peine de crier, tu le sais bien.", "Le petit dort. Faut parler doucement."] : ["Hein ? ENTRE ! ...T'es déjà dedans ? Bon.", s.cur.parole ? "Gaspard a fendu tout mon bois. J'en ai pour six hivers. Je lui ai dit : si ça te reprend, fends la table." : "Le petit dort. Faut crier doucement."],
     basile: () => ["Après 20 h, je ne vends plus rien. Tu peux me croire, après 20 h.", "C'est l'heure la plus longue. Le jour, on a toujours quelqu'un à qui mentir. La nuit, il faut se débrouiller tout seul."],
     nestor: s => s.min < 12 * 60 ? ["Chut ! Papi pêche en dormant. Des fois, il attrape."] : ["Je raconte une histoire à Paulette. Elle veut toujours la même.", "C'est l'histoire d'une poule qui rentre."],
   };
@@ -187,7 +189,7 @@
   // On entre partout, sauf à la tour, et chez Sibylle quand elle cache quelqu'un. Renvoie ce qu'on lit devant une porte close, ou null.
   function closed(s, house) {
     if (s.cur.suit) return [N("Pas maintenant. Lison te tient la main.")];
-    if (house.id === 'tour') return [N(s.cur.cloche ? "La corde neuve se balance encore. Anselme a déjà les mains abîmées." : "La porte de la tour est fermée. Par la fente, on voit pendre un bout de corde. Coupé net. Pas usé : coupé.")];
+    if (house.id === 'tour') return [N(s.cur.cloche ? "La corde se balance encore. Anselme a déjà les mains abîmées." : "La porte de la tour est fermée. Par la fente, on voit pendre un bout de corde. Coupé net. Pas usé : coupé.")];
     if (s.end) return [N("Tout le monde est dehors, sous l'arbre.")];
     const hiding = house.id === 'soins' && !s.cur.trahi && !s.cur.parole && living(s, 'soins').some(id => id !== 'sibylle');
     return hiding && !knows(s, 'sibylle', 'mot') ? [N("Tu frappes. À l'intérieur, une voix d'enfant s'arrête net. Puis plus rien. Un silence qui se retient de respirer.")] : null;

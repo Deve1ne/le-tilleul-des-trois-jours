@@ -8,7 +8,7 @@ from scipy.signal import fftconvolve,butter,sosfilt,resample_poly
 from scipy.ndimage import map_coordinates
 V=sys.argv[1]+'/'; HERE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SR=44100
 SONGS=json.loads(subprocess.check_output(['node','-p',"JSON.stringify(require('./js/music.js').SONGS)"],cwd=HERE)); NAMES=sys.argv[2:] or list(SONGS)
-GAIN={"titre": 0.785, "village-1": 0.68, "village-2": 0.863, "village-3-matin": 0.865, "village-3-midi": 1.024, "village-3-soir": 0.801, "nuit": 0.807, "nuit-complete": 0.746, "brume": 0.828, "epilogue": 0.667} # pour que chaque air s'entende aussi fort qu'avec l'orchestre calculé
+GAIN={"titre": 0.785, "village-1": 0.68, "village-2": 0.863, "village-3-matin": 0.865, "village-3-midi": 1.024, "village-3-soir": 0.801, "nuit": 0.807, "nuit-complete": 0.746, "minuit": 0.5, "brume": 0.828, "epilogue": 0.667} # pour que chaque air s'entende aussi fort qu'avec l'orchestre calculé
 SEMI=dict(C=0,D=2,E=4,F=5,G=7,A=9,B=11)
 # dossiers, tenu ?, avance de l'attaque (s), relâche (s), réverbération, volume
 I={'flute':(['Woodwinds/Flute/susvib'],1,.045,.13,.30,1.0),'oboe':(['Woodwinds/Oboe/Vib'],1,.035,.12,.30,.95),'harp':(['Strings/Harp'],0,0,.5,.34,1.0),

@@ -75,6 +75,10 @@
   "nestor": [
    "warm orange",
    "Boy of 7, messy straw blond bowl haircut with a small white feather stuck in it, blue eyes, freckles, a missing front tooth, bright orange shirt with cream collar."
+  ],
+  "agathe": [
+   "misty grey green",
+   "Tired gentle woman of 30, straw blond hair with loose strands under a faded slate blue headscarf knotted at the nape, blue eyes, many freckles, thin face, plum brown travelling coat with a high collar buttoned up."
   ]
  },
  "planche": "Expression sheet of exactly the same character as the reference picture, same face, same age, same hair, same clothes, same colors, same ink-outlined anime cel style, same plain %s background in every panel. Six equal panels in a grid of three columns and two rows, thin black lines between panels, no text, no numbers. Same head size, same three-quarter angle and same framing in every panel: only the face changes. In reading order: {cases}",
@@ -206,6 +210,14 @@
       "yvon"
    ],
    "lieu": "Wild pebble shore of a mountain lake, reeds and grass."
+  },
+  "semaine": {
+   "image": "Cinematic wide shot, early autumn morning, low golden sun behind an old stone watermill with a big wooden wheel. The woman of picture 1, plum brown travelling coat, slate blue headscarf, kneels on the grass. The small blond boy of picture 2 has thrown himself into her arms and holds her around the neck, a tin seed bucket has tipped over beside them, grains on the ground. Three hens peck around them. A few steps behind, the old bearded fisherman of picture 3 stands awkwardly, holding a small closed wooden box against his chest with both hands, looking at them. Only these three people.",
+   "avec": [
+    "agathe",
+    "nestor",
+    "yvon"
+   ]
   },
   "page": {
    "image": "Cinematic wide shot. Night in a small hillside cemetery with a crescent moon, five simple old gravestones. The hooded bearded man of picture 1 and the bareheaded bailiff in a crimson coat of picture 2 kneel on each side of a gravestone, each holding one end of an old cut rope, bringing the two frayed ends together. A lantern on the ground lights them, a torn paper page lies on the grass.",

@@ -33,6 +33,7 @@
     yvon: { skin: '#d08854', iris: '#486888', hair: '#ececf4', accent: '#e0b048', frame: '#a05030', top: '#4c88a4', bottom: '#6c6448', boots: '#48583c', belt: '#a06c3c', old: 1, tunic: 3 },
     ursule: { skin: '#f0bc98', iris: '#583c2c', hair: '#c8c0d0', accent: '#c4bccc', top: '#a04474', bottom: '#8c3c60', dress: 1, apron: '#ece4d8', scarf: '#e8b850', shawl: 1, boots: '#50384c', frame: '#c08820', girl: 1, old: 1 },
     basile: { skin: '#a8683c', iris: '#3c2418', hair: '#30243c', accent: '#d03c70', feather: BONE, frame: '#f8cc48', top: '#7038a4', bottom: '#d89c30', boots: '#743028', scarf: '#30b080', belt: '#f8cc48', tunic: 3, tall: 41 },
+    agathe: { skin: '#fcd0a4', iris: '#3c78a4', hair: '#d8a844', accent: '#6484a8', top: '#744050', bottom: '#5c3444', dress: 1, scarf: '#6484a8', boots: '#4c3830', girl: 1 },
     nestor: { skin: '#fccc9c', iris: '#3c78a4', hair: '#e8b848', accent: '#ecc860', top: '#e8782c', bottom: '#3c64a0', boots: '#744028', small: 1, tunic: 2, tall: 31 },
   };
   LOOKS.ursule_nez = LOOKS.ursule;
@@ -133,6 +134,9 @@
     rosalie: (q, k, dir) => { locks(q, k.hair, dir === 'side' ? [[-2, -2, -7, 4, -5.6, 11, 4], [-1, -2, -3.4, 4, -2.4, 10, 3.4], [2, -4, 5.2, -4, 5, 0, 2.4]] : dir === 'up' ? [...mirror([[-2, -2, -7, 3, -5.6, 11, 3.8], [-1, -2, -3, 4, -2.2, 12, 3.6]]), [0, -2, 0, 5, 0, 12.4, 3.4]] : [...mirror([[-4, -3, -7.4, 3, -5.8, 11, 3.4], [-1, -5, -4.6, -4, -4.8, 1, 2.6]])]);
       part(q, dir === 'side' ? 'M-7 0 C-8 -7 -3 -9.6 1 -9.2 C5.2 -8.8 6.6 -6 5.8 -3 Q0 -4.6 -7 0 Z' : dir === 'up' ? 'M-6.8 -0.6 C-7.6 -7 -4 -9.4 0 -9.4 C4 -9.4 7.6 -7 6.8 -0.6 Q3 0.4 0 4.6 Q-3 0.4 -6.8 -0.6 Z' : 'M-6.6 -1.4 C-7.6 -7 -4 -9.4 0 -9.4 C4 -9.4 7.6 -7 6.6 -1.4 Q0 -5.6 -6.6 -1.4 Z', k.accent, 1.3, 1.5); for (const [x, y] of [[-3, -6], [1, -8], [3, -5]]) px(q, x, y, 1, 1, '#f4f0c0'); if (dir !== 'down') part(q, dir === 'side' ? 'M-6 -1 l-4 0.6 l1.6 3 Z' : 'M0 3 l-2.8 3 l2.8 0.4 l2.8 -0.4 Z', k.accent, 0.4, 0.5); },
     gaspard: (q, k, dir) => { cap(q, dir, k.hair); locks(q, k.hair, dir === 'side' ? [[0, -5, -5.6, -8, -7.6, -4, 3.4], [-1, -4, -6, -2, -5.6, 3, 3.4], [1, -6, 3.4, -10, 6.4, -7.4, 3.2], [2, -6, 5.6, -5, 5.2, -1, 2.8]] : dir === 'up' ? FRINGE.up : [...mirror([[-1, -6, -6.4, -8, -7, -2.6, 3.4]]), [0, -7, -4, -5, -4, -1, 3], [1, -7, 3.4, -5, 2, -1.6, 3], [0, -7, 2, -10.6, 5, -9, 3]]); beard(q, dir, k.hair, 1.8); },
+    agathe: (q, k, dir) => { cap(q, dir, k.hair); locks(q, k.hair, FRINGE[dir]); // un foulard noué sur la nuque
+      part(q, dir === 'up' ? 'M-7 1 C-8.4 -6 -5.6 -10 0 -10 C5.6 -10 8.4 -6 7 1 Q0 5 -7 1 Z' : dir === 'side' ? 'M-7 1 C-8.6 -6 -5.4 -10 0 -10 C4 -10 6.2 -7.4 6 -4.6 Q-1 -5.4 -7 1 Z' : 'M-7 -2 C-8 -7.4 -5 -10 0 -10 C5 -10 8 -7.4 7 -2 Q0 -7.6 -7 -2 Z', k.accent, 1.2, 1.4);
+      if (dir !== 'down') locks(q, k.accent, dir === 'side' ? [[-6, 0, -9, 2, -10, 5, 2.4], [-6, 1, -7, 4, -7, 7, 2.2]] : [[0, 3, -2, 5, -3, 8, 2.4], [0, 3, 2, 5, 3, 7.4, 2.4]]); },
     helene: (q, k, dir) => { cap(q, dir, k.hair); locks(q, k.hair, dir === 'side' ? [[-2, -3, -6.6, 2, -4.6, 9, 4], ...FRINGE.side] : dir === 'up' ? [...mirror([[-2, -3, -6.8, 1, -4.6, 7, 3.8]]), [0, -3, -1, 5, -2.6, 12, 4]] : [[4, -4, 7, 1, 5.6, 6, 3], [-4, -4, -7.4, 3, -4.4, 11.6, 3.8], ...FRINGE.down]); },
     colombe: (q, k, dir) => { cap(q, dir, k.hair); locks(q, k.hair, dir === 'side' ? [[-2, -5, -7.6, 1, -5, 6.4, 4.2], [-1, -5, -3.6, 1, -2, 6, 3.6], ...FRINGE.side.slice(0, 2)] : dir === 'up' ? [...mirror([[-1, -6, -7.4, 0, -5, 6.4, 4], [0, -6, -3, 0, -2, 6.6, 3.6]])] : [...mirror([[-3, -6, -7.6, 0, -5.2, 6.4, 3.4]]), [0, -7.6, -4, -5, -3.6, -0.8, 3], [0, -7.6, 0, -4, 0, -1.2, 3], [0, -7.6, 4, -5, 3.6, -0.8, 3]]); const x = dir === 'up' ? 5 : -5; for (const [a, b] of [[-1.6, 0], [1.6, 0], [0, -1.7], [0, 1.6]]) dot(q, x + a, -5 + b, 1.2, k.accent); px(q, x - 0.5 | 0, -5, 1, 1, '#ffe868'); },
     nestor: (q, k, dir) => { cap(q, dir, k.hair); locks(q, k.hair, dir === 'side' ? [[-1, -7.6, -7, -4, -6, 2.6, 3.6], [-1, -7.6, -3.4, -3, -3, 2, 3.2], [0, -7.6, 1, -4, 0.4, 0.6, 3], [0, -7.6, 4.8, -6, 5.4, -0.6, 3.2]] : dir === 'up' ? FRINGE.up : [...mirror([[-1, -7.8, -6.8, -5, -6, 2, 3.4], [-0.4, -7.8, -3, -5, -2.8, -0.8, 3]]), [0, -7.8, 0.4, -4, 0.2, -1, 2.8]]); locks(q, k.hair, [[0, -7, 0, -11, 2.6, -11, 2.4]]); if (dir !== 'side') locks(q, BONE, [[dir === 'up' ? 3 : -3, -7, dir === 'up' ? 7 : -7, -10, dir === 'up' ? 8 : -8, -12, 2.4]]); },
@@ -162,6 +166,7 @@
     lison: { turn: -1, dos: 1, l: [-6.4, 4.8, -2.6, 8], r: [6.4, 4.8, 2.6, 8], s: [-2.6, 5.4, -3, 8.6] }, // elle cache quelque chose
     rosalie: { turn: -1, l: [-6.4, 6, -2, 9.4], r: flipArm(ON_HIP), s: [-3.2, 5.4, 0.8, 8.6] },
     gaspard: { turn: 1, l: [-9.8, 5.8, -4.8, 9.8], r: [9.8, 5.8, 4.8, 9.8], s: [-3.6, 6, 1.4, 9] }, // les pouces dans la ceinture
+    agathe: { turn: -1, l: [-6.2, 5.4, -1.4, 6.6], r: [6.2, 5.4, 1.6, 7.2], s: [-0.4, 5.8, 3.4, 6] }, // le baluchon contre elle
     helene: { turn: 1, l: [-6.2, 6.4, 2.4, 5.8], r: [6.2, 6.6, -2, 7.8], s: [-0.8, 6.6, 3.6, 5.4] }, // elle se tient les bras
     mathis: { turn: -1, l: [-6, 6, -3.6, 8.4], r: [6, 6.4, -2, 6.4], s: [-1, 6, 2.8, 7] }, // il se tient le poignet
     sibylle: { turn: -1, l: [-6.4, 6.2, -1.2, 8.8], r: [6.6, 5.6, 3, 3.4], s: [-0.8, 6.4, 3.6, 4.6] },
@@ -212,6 +217,7 @@
     lison: { turn: 1, r: [6.6, 2, 3.8, -7], s: [3, 3, 6, -6.6] }, // guette, la main en visière
     rosalie: { turn: 1, r: [6, 5.8, 0.6, 4.2], s: [0.2, 5.8, 3.4, 4], nod: 1 },
     gaspard: { r: [6.6, 1, 4.6, -5], s: [-1.4, 1, -2.4, -5], nod: 1 }, // se frotte la nuque
+    agathe: { turn: 1 },
     helene: { turn: -1 }, // un regard derrière elle
     mathis: { turn: 1, r: [6, 5, 1.8, -1.6], s: [1.8, 5, 5, -1.4] }, // s'essuie le nez
     sibylle: { r: [6, 5.4, 1.8, -0.6], s: [1.8, 5.4, 5, -0.4], nod: 1 }, // une herbe sous le nez
@@ -225,7 +231,7 @@
   };
   TIC.ursule_nez = TIC.ursule;
   // Le geste de quelqu'un qui raconte. Les absents de cette liste parlent sans bouger, et c'est leur caractère.
-  const TALKS = { maelle: 'parle', tibere: 'parle', odile: 'tendre', lison: 'montre', rosalie: 'tendre', gaspard: 'parle', sibylle: 'montre', colombe: 'joie', firmin: 'mains', yvon: 'tic', ursule: 'bouche', ursule_nez: 'bouche', basile: 'montre', nestor: 'montre' };
+  const TALKS = { maelle: 'parle', tibere: 'parle', odile: 'tendre', lison: 'montre', rosalie: 'tendre', gaspard: 'parle', sibylle: 'montre', colombe: 'joie', firmin: 'mains', yvon: 'tic', ursule: 'bouche', ursule_nez: 'bouche', basile: 'montre', nestor: 'montre', agathe: 'mains' };
   function posture(id, name) {
     const base = STANCE[id], p = name === 'tic' ? TIC[id] : POSE[name]; if (!p) return base;
     const k = LOOKS[id], f = k.big ? 1.4 : k.small ? 0.86 : 1, fit = a => [a[0] * f, a[1], a[2] * (k.big && a[3] < 0 ? 1.1 : f), a[3]], side = a => p[a] ? fit(p[a]) : base.dos ? fit(HANG[a]) : base[a];

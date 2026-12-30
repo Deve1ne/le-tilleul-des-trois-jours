@@ -86,6 +86,15 @@
       ...(whole ? [{ inst: 'oboe', vol: 0.4, pan: -0.3, notes: melody('D5:6 | B4:6 | C5:6 | C5:6 | B4:4 -:2', per, { from: 20, vel: 0.55 }) }] : []) ] };
   }
 
+  // ---------- Après minuit : presque rien, pour ne réveiller personne ----------
+  function small() {
+    const per = 6, chords = harmony('G | G | Cmaj7 | Cmaj7 | Em9 | Em9 | Cmaj9 | Dsus | G | Bm7 | Cmaj7 | G/B | Am7 | Em7 | Cmaj9 | Dsus | Em7 | Bm/D | Cmaj7 | G/B | Am7 | Cm6/Eb | G/D | Dsus | G | G | Cmaj7 | Cmaj7 | Em9 | Cmaj9 | Am7 | Dsus', per);
+    return { name: "Après minuit", bpm: 60, per, bars: 32, tracks: [
+      { inst: 'guitar', vol: 0.5, pan: 0.25, notes: arp(chords, '0..2..', 0.5, 5) }, { inst: 'strings', vol: 0.3, pan: -0.2, notes: pad(inside(chords, per, [4, 32]), 0.4, 2) }, { inst: 'bass', vol: 0.4, pan: 0, notes: bass(inside(chords, per, [8, 28]), [[0, 6]], 0.5) },
+      { inst: 'flute', vol: 0.4, pan: -0.1, notes: [...melody('B4:4 D5:2 | F#5:6 | E5:4 D5:2 | B4:6 | C5:4 E5:2 | D5:4 B4:2 | G4:6 | A4:5 -:1', per, { from: 8, vel: 0.55 }), ...melody('B4:4 D5:2 | G5:6 | E5:6', per, { from: 24, vel: 0.5 })] },
+      { inst: 'musicbox', vol: 0.45, pan: 0.1, notes: melody('G5:6 | F#5:6 | E5:3 G5:3 | D5:6 | C5:6 | Eb5:6 | D5:3 G5:3 | A5:6', per, { from: 16, vel: 0.5 }) } ] };
+  }
+
   // ---------- Le titre : l'air du village au ralenti, comme on se souvient ----------
   function title() {
     const per = 8, chords = harmony('Em9 | Cmaj9 | Em9 | Cmaj9 | Cmaj7 | D/C | Bm7 | Em | Cmaj7 | D/C | G/B | Am7,D7 | Em | Em/D | Cmaj7 | G/B | Eb | F | G | G | Cmaj7 | Em7 | Am7 | Dsus', per);
@@ -119,8 +128,8 @@
   }
 
   // `gain` : pour que tous les airs s'entendent à la même hauteur.
-  const SONGS = { titre: title(), 'village-1': village('soleil'), 'village-2': village('pluie'), 'village-3-matin': village('matin'), 'village-3-midi': village('midi'), 'village-3-soir': village('soir'), nuit: night(false), 'nuit-complete': night(true), brume: fog(), epilogue: ending() };
-  Object.entries({ titre: 1.35, 'village-1': 1.2, 'village-2': 1.7, 'village-3-matin': 1.8, 'village-3-midi': 1.95, 'village-3-soir': 1.35, nuit: 1.75, 'nuit-complete': 1.7, brume: 1.25, epilogue: 1.1 }).forEach(([k, gain]) => (SONGS[k].gain = gain));
+  const SONGS = { titre: title(), 'village-1': village('soleil'), 'village-2': village('pluie'), 'village-3-matin': village('matin'), 'village-3-midi': village('midi'), 'village-3-soir': village('soir'), nuit: night(false), 'nuit-complete': night(true), minuit: small(), brume: fog(), epilogue: ending() };
+  Object.entries({ titre: 1.35, 'village-1': 1.2, 'village-2': 1.7, 'village-3-matin': 1.8, 'village-3-midi': 1.95, 'village-3-soir': 1.35, nuit: 1.75, 'nuit-complete': 1.7, minuit: 1.2, brume: 1.25, epilogue: 1.1 }).forEach(([k, gain]) => (SONGS[k].gain = gain));
 
   // ---------- Fichier MIDI standard (format 1, 480 divisions par noire), instruments General MIDI ----------
   const PROGRAM = { flute: 73, oboe: 68, horn: 60, strings: 48, choir: 52, harp: 46, guitar: 24, pizz: 45, musicbox: 10, bell: 14, timpani: 47, bass: 32 }, DRUMS = ['shaker', 'block', 'tambourine'];

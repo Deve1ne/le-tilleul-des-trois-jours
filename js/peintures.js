@@ -5,7 +5,7 @@
   const VW = 384, VH = 216, KEY = 'tilleul-images';
   // Une planche par personnage : quatre visages de large, trois de haut.
   const MOODS = ['neutre', 'clos', 'joie', 'rire', 'tendre', 'triste', 'peine', 'peur', 'surprise', 'colere', 'doute'];
-  const FACES = ['maelle', 'bastien', 'tibere', 'odile', 'anselme', 'lison', 'rosalie', 'gaspard', 'helene', 'mathis', 'sibylle', 'philemon', 'colombe', 'firmin', 'yvon', 'ursule', 'ursule_nez', 'basile', 'nestor'];
+  const FACES = ['maelle', 'bastien', 'tibere', 'odile', 'anselme', 'lison', 'rosalie', 'gaspard', 'helene', 'mathis', 'sibylle', 'philemon', 'colombe', 'firmin', 'yvon', 'ursule', 'ursule_nez', 'basile', 'nestor', 'agathe'];
   // Quel tableau, de quelle à quelle seconde, dans une scène de cine.js. Sans fin : jusqu'au bout.
   const PLANS = {
     tournee: [['tournee', 0, 5.1]], carriole: [['carriole', 0, 3]], couvert: [['couvert', 0, 5.4]], lampe: [['lampe', 2.5]], agneau: [['agneau', 0]], bouchon: [['bouchon', 2.3]], feu: [['feu', 2.5]],
@@ -13,7 +13,7 @@
     cinq: [['cinq', 13.2, 17]], ronde: [['ronde', 18.6]],
   };
   const SCENES = ['titre', 'prologue1', 'prologue2', 'prologue3', 'prologue4', 'arrivee', 'aube1', 'aube2', 'aube3', 'soir', 'averse', 'porte', 'place', 'minuit', 'retour', 'cherche', 'matin', 'depart', 'reste',
-    'fer', 'chant', 'cloche', 'lucioles', 'maison', 'page', 'anis', 'lait', ...new Set(Object.values(PLANS).flat().map(([name]) => name))];
+    'fer', 'chant', 'cloche', 'lucioles', 'maison', 'page', 'anis', 'lait', 'semaine', ...new Set(Object.values(PLANS).flat().map(([name]) => name))];
   const files = () => [...SCENES.map(n => `images/cine/${n}.webp`), ...[...FACES, 'tilleul'].map(n => `images/tetes/${n}.webp`)];
   const api = { MOODS, PLANS, files };
   if (typeof module !== 'undefined') { module.exports = api; return; }

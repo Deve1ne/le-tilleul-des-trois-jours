@@ -98,12 +98,12 @@
     table_b: [672, 480], table_t: [708, 482], auberge: [800, 456], auberge_l: [824, 466],
     tour: [250, 246], tour_p: [268, 256], tombe_p: [132, 290], tombe_b: [80, 283], tombe: [106, 286], moulin: [206, 450], rive: [368, 566], lisiere: [716, 560], lisiere_l: [752, 566],
     clairiere: [830, 658], porte: [488, 90], porte_b: [484, 124], porte_h: [462, 134], porte_m: [472, 148], porte_c: [518, 126], porte_f: [506, 146],
-    place_u: [394, 380], place_f: [570, 382], place_p: [456, 460], place_b: [576, 442], table_g: [648, 504], table_f: [612, 504], cachette: [402, 494], poulailler: [242, 470],
+    place_u: [394, 380], place_f: [570, 382], place_p: [456, 460], place_b: [576, 442], table_g: [648, 504], table_f: [612, 504], cachette: [402, 494], poulailler: [242, 470], poulailler_a: [142, 454], poulailler_y: [218, 498], porte_a: [480, 104], rive_a: [426, 656], lavoir_a: [992, 404], fournil: [590, 628], guet: [560, 650], marche: [808, 474], ronde: [946, 262],
     perron: [368, 238], chantier: [1094, 254], soins: [1106, 468], seuil: [1130, 462], potager: [1050, 546], barriere: [1050, 510], jardin: [1104, 540],
     atelier: [886, 256], atelier_f: [932, 258], lavoir: [956, 372], lavoir_u: [1030, 376], lavoir_f: [958, 396], rivage: [368, 660], rive_u: [390, 664], seuil_h: [1130, 466], seuil_f: [1112, 484], rive_m: [384, 632], rive_n: [406, 646],
     fin_maelle: [430, 420], fin_bastien: [410, 430], fin_tibere: [536, 434], fin_odile: [556, 424],
     fin_anselme: [400, 380], fin_lison: [494, 446], fin_rosalie: [600, 470], depart: [480, 418],
-    fin_gaspard: [566, 396], fin_mathis: [560, 366], fin_helene: [580, 370], fin_sibylle: [392, 350], fin_philemon: [380, 366], fin_colombe: [440, 464], fin_firmin: [420, 456], fin_yvon: [388, 404], fin_ursule: [402, 448], fin_basile: [584, 420], fin_nestor: [520, 462],
+    fin_gaspard: [566, 396], fin_mathis: [560, 366], fin_helene: [580, 370], fin_sibylle: [392, 350], fin_philemon: [380, 366], fin_colombe: [440, 464], fin_firmin: [420, 456], fin_yvon: [388, 404], fin_ursule: [402, 448], fin_basile: [584, 420], fin_nestor: [520, 462], fin_agathe: [540, 474],
   };
 
   // Choses à ramasser, et la carriole du colporteur (sur la place, puis à la porte nord).

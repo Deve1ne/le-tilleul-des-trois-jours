@@ -43,6 +43,7 @@
     bonnet: ['....ww....', '...uUuu...', '..uUuuuu..', '..rrrrrr..', '.uUuuuuuu.', '.wwwwwwww.', '.gggggggg.'],
     clous: ['.ggg......', '..Gg......', '...Gg.....', '..ggGg....', '...GgGg...', '....GgG...', '.....G.G..'],
     herbe: ['....l.....', '.l.lwl..l.', '.nl.l.lwn.', '..nl.lnl..', '...nnnn...', '....nN....', '....N.....'],
+    mot: ['..........', '.wwwwwww..', '.wgggggwU.', '.wwwwwwwUU', '.wgggwwwU.', '.wwwwwwg..', '..........'],
     courrier: ['wwwwwwwwww', 'wgwwwwwwgw', 'wwgwwwwgww', 'wwwggggwww', 'wwwwwwwwww', 'wwBBwwwwww', 'gggggggggg'],
     bol: ['...g..g...', '..g..g....', '...g..g...', '.oBBBBBBo.', 'wwwwwwwwww', '.wwwwwwwg.', '..gwwwwg..'],
     poule: ['......rr..', '.w...wwwr.', 'ww..wwwwyy', 'wwwwwwww..', '.wwgggww..', '..wwwww...', '...y..y...'],

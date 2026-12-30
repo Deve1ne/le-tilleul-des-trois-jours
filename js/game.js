@@ -79,7 +79,7 @@ function press(act, move) {
     else if (act === 'ok' || (move && move[0] && ![2, 4].includes(bookPage))) { bookPage = (bookPage + (move ? move[0] : 1) + 5) % 5; bookTop = 0; bookTurn = clock; Sound.play('page'); }
     else if (move && bookPage === 4) { const n = Object.keys(Story.JOYS).length; bookJoy = (bookJoy + move[0] + move[1] + n) % n; Sound.play('move'); }
     else if (move && move[1] && bookPage === 1) { bookIndex = (bookIndex + move[1] + IDS.length) % IDS.length; Sound.play('move'); }
-    else if (move && bookPage === 2) { bookIndex = (bookIndex + move[0] + move[1] * 6 + IDS.length) % IDS.length; Sound.play('move'); }
+    else if (move && bookPage === 2) { bookIndex = (bookIndex + move[0] + move[1] * 7 + IDS.length) % IDS.length; Sound.play('move'); }
     else if (move && move[1] && bookPage === 0) { bookTop = Math.max(0, bookTop + move[1]); Sound.play('move'); }
     return;
   }
@@ -360,7 +360,7 @@ function doorOf(id, place) {
   const h = World.HOUSES.find(h => h.id === Story.lives(state, id));
   return [h.x, h.y + 8];
 }
-const DIRS = { etal: 'down', forge: 'right', place_o: 'left', place_a: 'left', rive_m: 'left', rive_n: 'left', banc: 'left', quai: 'left', ponton: 'left', tombe: 'up', place_n: 'right', porte: 'up', porte_b: 'up', porte_h: 'up', porte_m: 'up', porte_c: 'left', porte_f: 'up',
+const DIRS = { etal: 'down', forge: 'right', place_o: 'left', place_a: 'left', rive_m: 'left', rive_n: 'left', banc: 'left', quai: 'left', ponton: 'left', tombe: 'up', place_n: 'right', porte: 'up', porte_b: 'up', porte_h: 'up', porte_m: 'up', porte_c: 'left', porte_f: 'up', porte_a: 'down', poulailler_a: 'right', poulailler_y: 'left', rive_a: 'left', lavoir_a: 'up', fournil: 'down', guet: 'up', marche: 'down', ronde: 'up',
   lavoir: 'right', lavoir_u: 'left', lavoir_f: 'up', rivage: 'left', barriere: 'down',  jardin: 'left', tombe_p: 'left', tombe_b: 'up', rive_u: 'left', seuil_h: 'down', seuil_f: 'up', tour_p: 'left',  atelier_f: 'left', chantier: 'right', table_g: 'left', table_f: 'right', rive: 'left' };
 const dirOf = (id, place) => id === 'mathis' && place === 'potager' && state.cur.parole ? 'up' : DIRS[place]; // Mathis regarde la barrière quand son père y est
 function placeActors() {
@@ -509,7 +509,7 @@ function update(dt) {
   if (mode === 'card') { Sound.rain(0); card.t += dt; if (card.list[0].auto && card.t > 0.9) nextCard(); return; }
   if (mode === 'dialog' && dialog.page) speak(dialog, dt);
   Sound.rain(mode === 'title' ? 0 : Math.max(Story.rain(state), 0.55 * Math.max(0, 1 - Math.hypot(hero.x - World.FALLS, hero.y - 90) / 120)) * (inside ? 0.3 : 1)); // l'averse, ou la cascade quand on s'en approche
-  Sound.music(Cine.song() || (mode === 'title' ? 'titre' : state.end ? 'epilogue' : state.day === 3 ? 'village-3-' + (state.min < 11 * 60 ? 'matin' : state.min < 17 * 60 ? 'midi' : 'soir') : state.min > 19 * 60 ? (state.cur.chante ? 'nuit-complete' : 'nuit') : 'village-' + state.day));
+  Sound.music(Cine.song() || (mode === 'title' ? 'titre' : state.end ? 'epilogue' : state.day === 3 ? 'village-3-' + (state.min < 11 * 60 ? 'matin' : state.min < 17 * 60 ? 'midi' : 'soir') : state.min >= 24 * 60 ? 'minuit' : state.min > 19 * 60 ? (state.cur.chante ? 'nuit-complete' : 'nuit') : 'village-' + state.day));
   if (mode === 'fish' && fish.fight) return Gestes.fight(dt);
   if (mode === 'fish') { fish.t += dt; if (fish.t > fish.bite + 1.1 + fish.miss * 0.5) { fish.miss++; fish.msg = 'Trop tard ! Quand il plonge, tire.'; cast(); } return; }
   if (mode !== 'play') return;
@@ -1154,7 +1154,7 @@ function drawMenu(g, options, index, x, y, w, h) {
 const INK = '#3c2618', RED = '#a02820', GREEN = '#286430', FADED = '#8c6840';
 const ink = (g, t, x, y, col = INK) => Art.text(g, t, x, y, col, null);
 // L'histoire de chacun a trouvé sa fin : on pose le sceau.
-const HEALED = { maelle: 'fer', bastien: 'fer', tibere: 'chant', odile: 'chant', anselme: 'page', philemon: 'page', lison: 'lucioles', rosalie: 'lucioles', gaspard: 'maison', helene: 'maison', mathis: 'maison', colombe: 'lettres', firmin: 'lettres', yvon: 'oreille', ursule: 'lait', basile: 'anis', nestor: 'poules', sibylle: 'garde' };
+const HEALED = { maelle: 'fer', bastien: 'fer', tibere: 'chant', odile: 'chant', anselme: 'page', philemon: 'page', lison: 'lucioles', rosalie: 'lucioles', gaspard: 'maison', helene: 'maison', mathis: 'maison', colombe: 'lettres', firmin: 'lettres', yvon: 'oreille', ursule: 'lait', basile: 'anis', nestor: 'poules', agathe: 'semaine', sibylle: 'garde' };
 const healed = id => HEALED[id] ? !!(state.keep.mem[HEALED[id]] || state.keep.joy[HEALED[id]]) : (state.keep.notes[id] || []).length === Object.keys(Story.NOTES[id]).length;
 function drawNotebook(g) {
   g.fillStyle = 'rgba(16,8,20,.62)'; g.fillRect(0, 0, VW, VH);
@@ -1219,16 +1219,15 @@ function drawWeek(g) {
   const id = IDS[bookIndex], here = seen.find(b => b.id === id && b.day === state.day && b.from * 60 <= state.min && b.to * 60 > state.min); ink(g, Story.met(state, id) ? Story.NAMES[id] + (here && !state.end ? ', ' + Story.PLACE_NAMES[here.place].toLowerCase() : '') : 'Quelqu\'un...', 42, 195, RED);
   gain(g, 218, 199); ink(g, 'souvenir', 226, 195, FADED); gain(g, 284, 199, true); ink(g, 'petit bonheur', 292, 195, FADED);
 }
-// Le ruban de qui a donné le sien : un petit nœud, au coin du portrait.
+// Toutes ses histoires sont finies : un petit nœud, au coin du portrait.
 const BOW = ['XX.....XX', 'XoXX.XXoX', 'XooXdXooX', 'XoodddooX', 'XooXdXooX', 'XXXo.oXXX', '.XoX.XoX.', '.XoX.XoX.', '.XX...XX.'];
 function bow(g, i, x, y) { const c = Art.HUES[i % Art.HUES.length], ink = { X: INK, o: c, d: Art.shade(c, -0.3) }; BOW.forEach((row, b) => [...row].forEach((k, a) => { if (ink[k]) { g.fillStyle = ink[k]; g.fillRect(x + a, y + b, 1, 1); } })); }
-const tied = id => !!(state.keep.ruban || {})[id];
 function drawPeople(g) {
   IDS.forEach((id, i) => {
-    const x = 14 + (i % 6) * 28, y = 21 + Math.floor(i / 6) * 25, on = i === bookIndex;
-    g.fillStyle = on ? '#fffaea' : 'rgba(140,104,64,.22)'; g.fillRect(x, y, 26, 23); face(g, id, x + 1, y, 24, 23);
-    if (on) { g.fillStyle = RED; for (const [a, b, w, h] of [[-1, -1, 28, 1], [-1, 23, 28, 1], [-1, -1, 1, 25], [26, -1, 1, 25]]) g.fillRect(x + a, y + b, w, h); }
-    if (healed(id)) g.drawImage(Art.sealet, x + 17, y + 13); if (tied(id)) bow(g, i, x, y);
+    const x = 14 + (i % 7) * 24, y = 21 + Math.floor(i / 7) * 25, on = i === bookIndex;
+    g.fillStyle = on ? '#fffaea' : 'rgba(140,104,64,.22)'; g.fillRect(x, y, 22, 23); face(g, id, x + 1, y, 20, 23);
+    if (on) { g.fillStyle = RED; for (const [a, b, w, h] of [[-1, -1, 24, 1], [-1, 23, 24, 1], [-1, -1, 1, 25], [22, -1, 1, 25]]) g.fillRect(x + a, y + b, w, h); }
+    if (healed(id)) g.drawImage(Art.sealet, x + 13, y + 13); if (Story.complete(state, id)) bow(g, i, x, y);
   });
   const id = IDS[bookIndex], known = Story.met(state, id), seen = Object.values(state.keep.seen).filter(b => b.id === id).sort((a, b) => a.from - b.from), h = state.min / 60;
   // le portrait collé, et où trouver la personne en ce moment
@@ -1237,7 +1236,7 @@ function drawPeople(g) {
   if (known) {
     ink(g, Story.NAMES[id], 80, 105, RED); Art.wrap(Story.ROLES[id], 104).forEach((l, i) => ink(g, l, 80, 116 + i * 10, FADED));
     if (!state.end) { const here = seen.find(b => b.day === state.day && b.from <= h && b.to > h); ink(g, 'En ce moment :', 80, 140, FADED); ink(g, here ? Story.PLACE_NAMES[here.place] : 'qui sait ?', 80, 151, here ? GREEN : INK); }
-    if (healed(id)) g.drawImage(Art.seal, 58, 146); if (tied(id)) bow(g, bookIndex, 16, 100);
+    if (healed(id)) g.drawImage(Art.seal, 58, 146); if (Story.complete(state, id)) bow(g, bookIndex, 16, 100);
   } else ink(g, 'Quelqu\'un...', 80, 105, RED);
   const notes = state.keep.notes[id] || []; let y = 24;
   if (!known) Art.wrap('Tu n\'as pas encore rencontré cette personne. Chacun a ses heures et ses lieux : parle aux gens pour remplir leur emploi du temps.', 158).forEach((l, i) => ink(g, l, 202, 24 + i * 11, FADED));
@@ -1256,16 +1255,16 @@ function drawPeople(g) {
   }
 }
 // Les souvenirs, peints et collés ; les petits bonheurs, séchés entre deux pages.
-const prints = {}, PW = 68, PH = 30;
+const prints = {}, PW = 60, PH = 27;
 function drawMemories(g) {
   Object.entries(Story.MEMORIES).forEach(([k, label], i) => {
-    const x = i < 4 ? 18 : 204, y = 24 + (i % 4) * 36, lit = state.keep.mem[k], stick = Art.photo(g, x, y, PW, PH, !!lit);
+    const x = i < 5 ? 18 : 204, y = 23 + (i % 5) * 29, lit = state.keep.mem[k], stick = Art.photo(g, x, y, PW, PH, !!lit);
     if (lit) { if (!prints[k]) { const [big, b] = Art.mk(VW, VH), [c, s] = Art.mk(PW, PH); Art.drawVision(b, k, 30); s.imageSmoothingEnabled = true; s.imageSmoothingQuality = 'high'; s.drawImage(big, 20, 10, 344, 156, 0, 0, PW, PH); prints[k] = c; } if (!Peintures.photo(g, k, x, y, PW, PH)) g.drawImage(prints[k], x, y); }
     else blank(g, x, y, PW, PH);
     stick(); Art.wrap(lit ? label : 'Souvenir à trouver', 72).forEach((l, j) => ink(g, l, x + PW + 8, y + 3 + j * 11, lit ? RED : FADED));
   });
   const joys = Object.entries(Story.JOYS), found = joys.filter(([k]) => state.keep.joy[k]).length; bookJoy %= joys.length;
-  joys.forEach(([k], i) => { const x = 11 + i * 16 + (i > 10 ? 4 : 0); if (i === bookJoy) { g.fillStyle = 'rgba(255,250,234,.85)'; g.fillRect(x, 172, 17, 25); g.fillStyle = RED; g.fillRect(x, 196, 17, 1); } g.drawImage(Art.dried(i, state.keep.joy[k]), x, 172); });
+  joys.forEach(([k], i) => { const x = i < 13 ? 11 + Math.round(i * 13.5) : 196 + Math.round((i - 13) * 13.5); if (i === bookJoy) { g.fillStyle = 'rgba(255,250,234,.85)'; g.fillRect(x, 172, 17, 25); g.fillStyle = RED; g.fillRect(x, 196, 17, 1); } g.drawImage(Art.dried(i, state.keep.joy[k]), x, 172); });
   ink(g, `Petits bonheurs : ${found} sur ${joys.length}`, 18, 199, FADED); const [k, label] = joys[bookJoy], t = state.keep.joy[k] ? label : 'Un bonheur à trouver'; ink(g, t, 368 - Art.textWidth(t), 199, state.keep.joy[k] ? RED : FADED);
 }
 const MAP = { x: 16, y: 25, k: 0.226 };

@@ -85,6 +85,7 @@
     toc: v => tone(sfxBus, 230, ctx.currentTime, 0.09, { type: 'square', vol: 0.035 * v, attack: 0.002 }),
     rewind: () => { for (let i = 0; i < 16; i++) tone(sfxBus, 1500 - i * 70 + (i % 2) * 220, ctx.currentTime + i * 0.05, 0.25, { vol: 0.06 }); },
     fog: () => { for (const f of [55, 58.3, 82]) tone(sfxBus, f, ctx.currentTime, 5, { type: 'sawtooth', vol: 0.05, attack: 1.8 }); },
+    siffle: () => [81, 83, 88].forEach((n, i) => solo.play('flute', n, ctx.currentTime + i * 0.2, i > 1 ? 0.5 : 0.17, 0.7, 0.8)),
     lullaby: () => lullaby(false), lullabyCut: () => lullaby(true),
   };
 

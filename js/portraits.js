@@ -175,6 +175,10 @@
       body: (q, k) => { bust(q, k.top); line(q, 'M12 63 L20 76 M52 63 L45 76', k.belt, 1.8); collar(q, k.scarf); solid(q, 'M24 64 L33 62 L31 76 L21 76 Z', k.scarf, 0.8); },
       front: (q, k, mood) => { locks(q, k.hair, [[20, 24, 13.6, 32, 17.4, 44, 6], [45.6, 24, 50, 32, 46.4, 41, 4.4], [34, 53, 33.4, 57, 36.4, 62, 5]]); mouthIn(q, mood); locks(q, k.hair, [[37, 44.6, 30, 44, 24.6, 41, 4.6], [37.4, 44.6, 43, 44, 47.6, 41, 4]]); oval(q, 18.2, 44.6, 1.9, 2.2, INK); q.strokeStyle = '#ffd858'; q.lineWidth = 1; q.beginPath(); q.ellipse(18.2, 45, 1.7, 2.2, 0, 0, 7); q.stroke();
         const d = 'M14 22 C12 6 24 0 33 0 C45 0 51 9 49 21.4 Q32 13.4 14 22 Z'; solid(q, d, k.accent, 1.1); inside(q, d, () => { for (let i = 0; i < 4; i++) { line(q, `M8 ${20 - i * 6.4} Q32 ${9.6 - i * 6.4} 56 ${19.4 - i * 6.4}`, i % 2 ? k.feather : k.accent, 6.4); } q.fillStyle = fade(q, 14, 4, 50, 12, 'rgba(255,255,255,.28)', 'rgba(255,255,255,0)', 'rgba(40,8,48,.55)'); q.fillRect(0, 0, 64, 26); }); line(q, 'M12.6 22.4 Q32 13.4 50 21.8', INK, 4.6); line(q, 'M12.6 22.4 Q32 13.4 50 21.8', k.frame, 3.2); oval(q, 33, 0.6, 4.6, 4.2, INK); oval(q, 33, 0.8, 3.8, 3.4, k.feather); } },
+    agathe: { face: 'femme', lips: '#c87068', brow: [-1, 0.6], smile: 0.2, freckles: 1, bg: '#7c9080',
+      back: (q, k) => solid(q, 'M17 26 C10 34 12 46 17 52 L25 50 L43 50 C48 50 52 36 46 18 Z', shade(k.hair, -0.42)),
+      body: (q, k) => { bust(q, k.top); collar(q, shade(k.top, 0.25)); },
+      front: (q, k) => { solid(q, CAP, shade(k.hair, -0.18)); locks(q, k.hair, [[19.6, 24, 13, 34, 17, 47, 5], [33, 10, 18, 14, 19, 34, 7], [34, 10, 47, 13, 46.6, 36, 7], [34, 10, 41, 16, 42, 27, 5]]); solid(q, 'M14 25 C10 6 23 0 33 0 C46 0 53 9 49.6 22 Q32 9 14 25 Z', k.accent, 1); solid(q, 'M15 23 L6 32 L11 33 L9 41 L17 32 Z', shade(k.accent, -0.15)); } },
     nestor: { face: 'enfant', child: 1, gap: 1, smile: 1.8, freckles: 1, bg: '#d08850',
       back: (q, k) => solid(q, 'M15 36 C8 14 20 5 34 5.4 C51 6 54 22 48.4 39 Z', shade(k.hair, -0.42)),
       body: (q, k) => { bust(q, k.top); collar(q, '#fff0d0'); },

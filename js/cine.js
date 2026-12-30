@@ -187,13 +187,13 @@ const Cine = (() => {
 
   // ---------- La dernière nuit ----------
   // Chacun a sa place autour de toi, et la garde pour la ronde. Tibère joue au milieu.
-  const HERE = [480, 452], ORDER = ['basile', 'rosalie', 'lison', 'hero', 'nestor', 'yvon', 'sibylle', 'maelle', 'bastien', 'odile', 'philemon', 'anselme', 'ursule', 'colombe', 'firmin', 'helene', 'mathis', 'gaspard'], KEY = { maelle: 'fer', bastien: 'fer', tibere: 'chant', odile: 'chant', anselme: 'cloche', philemon: 'page', rosalie: 'lucioles', gaspard: 'maison', helene: 'maison', mathis: 'maison', basile: 'anis' };
+  const HERE = [480, 452], ORDER = ['basile', 'rosalie', 'lison', 'hero', 'nestor', 'agathe', 'yvon', 'sibylle', 'maelle', 'bastien', 'odile', 'philemon', 'anselme', 'ursule', 'colombe', 'firmin', 'helene', 'mathis', 'gaspard'], ring = () => ORDER.filter(id => id === 'hero' || !Story.absent(state, id)), KEY = { maelle: 'fer', bastien: 'fer', tibere: 'chant', odile: 'chant', anselme: 'cloche', philemon: 'page', rosalie: 'lucioles', gaspard: 'maison', helene: 'maison', mathis: 'maison', basile: 'anis' };
   const warm = id => !KEY[id] || !!state.keep.mem[KEY[id]], FLAT = 0.41, STEPS = Array.from({ length: 241 }, (_, i) => i / 240 * 2 * Math.PI), LONG = STEPS.reduce((l, a, i) => [...l, i ? l[i - 1] + Math.hypot(Math.sin(a), Math.cos(a) * FLAT) : 0], []);
   const around = (u, rx) => { const want = (u - Math.floor(u)) * LONG[240]; let i = 1; while (LONG[i] < want) i++; const a = mix(STEPS[i - 1], STEPS[i], (want - LONG[i - 1]) / (LONG[i] - LONG[i - 1])); return [HERE[0] + Math.cos(a) * rx, HERE[1] + Math.sin(a) * rx * FLAT]; }; // u : la part du tour, à pas égaux même là où l'ellipse se resserre
-  const seat = id => id === 'tibere' ? [452, 429] : around(ORDER.indexOf(id) / ORDER.length, warm(id) ? 110 : 134);
+  const seat = id => id === 'tibere' ? [452, 429] : around(ring().indexOf(id) / ring().length, warm(id) ? 110 : 134);
   const EYE = [HERE[0], HERE[1] - 6]; // d'où l'on regarde
   let eve = null; // { r : jusqu'où on voit, dans le blanc }
-  const crowd = () => IDS.map(id => actors[id]), face = (a, x, y) => { a.dir = facing(x - a.x, (y - a.y) * 1.4); };
+  const crowd = () => IDS.filter(id => !Story.absent(state, id)).map(id => actors[id]), face = (a, x, y) => { a.dir = facing(x - a.x, (y - a.y) * 1.4); };
   const sat = a => { [a.x, a.y] = seat(a.id); a.visible = true; a.roam = false; a.walk = 0; face(a, ...HERE); };
   function gather() { eve = { r: 40 }; [hero.x, hero.y] = HERE; hero.dir = 'down'; for (const a of crowd()) { a.path = null; if (OFF) sat(a); else a.visible = false; }
     for (const id of ['hero', ...IDS]) for (const d of ['down', 'right', 'left', 'up']) for (const up of [false, true]) toPaint.push([id === 'ursule' && state.keep.joy.lunettes ? 'ursule_nez' : id, d, { pose: 'leve', mood: 'joie', up }]); // les bras levés de la ronde, dessinés d'avance, un par image
@@ -394,7 +394,7 @@ const Cine = (() => {
     },
     // Cinq coups, un pour chacun. À chaque coup, des gens sortent du blanc.
     cinq(then) {
-      const E = 3.2, LINES = ['Un coup pour Armand, meunier.', 'Un coup pour Louis Vasseur.', 'Un coup pour Paul, son frère.', 'Un coup pour Jeanne, laitière.', 'Et un coup pour l\'enfant de la route.'], COME = [['ursule', 'odile', 'tibere'], ['maelle', 'bastien', 'basile'], ['rosalie', 'lison', 'sibylle'], ['yvon', 'nestor', 'colombe', 'firmin'], ['philemon', 'gaspard', 'helene', 'mathis']], R = [40, 66, 92, 118, 146, 186], len = E * 5 + 2.4;
+      const E = 3.2, LINES = ['Un coup pour Armand, meunier.', 'Un coup pour Louis Vasseur.', 'Un coup pour Paul, son frère.', 'Un coup pour Jeanne, laitière.', 'Et un coup pour l\'enfant de la route.'], COME = [['ursule', 'odile', 'tibere'], ['maelle', 'bastien', 'basile'], ['rosalie', 'lison', 'sibylle'], ['yvon', 'nestor', 'agathe', 'colombe', 'firmin'], ['philemon', 'gaspard', 'helene', 'mathis']], R = [40, 66, 92, 118, 146, 186], len = E * 5 + 2.4;
       const when = {}; COME.forEach((ids, i) => ids.forEach((id, j) => { when[id] = i * E + 0.5 + j * 0.28 + (id === 'gaspard' ? 0.7 : 0); })); when.anselme = E * 5 - 0.6;
       const settle = () => { eve.r = R[5]; crowd().forEach(sat); hero.mood = ''; };
       play({
@@ -411,7 +411,7 @@ const Cine = (() => {
     },
     // Ton nom passe de l'un à l'autre. Il a quatorze notes : c'est la berceuse. Quand il a fait le tour, la brume n'a plus rien à prendre.
     nom(then) {
-      const AT = SONG.map((n, i) => 0.9 + SONG.slice(0, i).reduce((s, m) => s + m[2], 0) * 0.23), HIT = 8.6, len = 13, ring = ORDER.filter(id => id !== 'hero'), who = i => actors[ring[(i * 5 + 1) % ring.length]], wake = () => { state.end = true; };
+      const AT = SONG.map((n, i) => 0.9 + SONG.slice(0, i).reduce((s, m) => s + m[2], 0) * 0.23), HIT = 8.6, len = 13, names = ring().filter(id => id !== 'hero'), who = i => actors[names[(i * 5 + 1) % names.length]], wake = () => { state.end = true; };
       const path = t => { const i = AT.findLastIndex(a => t >= a); if (i < 0 || t > AT[13] + 1) return null; const a = i ? who(i - 1) : hero, b = who(i), k = ease((t - AT[i]) / Math.min(0.42, i < 13 ? (AT[i + 1] - AT[i]) * 0.9 : 0.42)); return [mix(a.x, b.x, k), mix(a.y, b.y, k) - 24 - Math.sin(k * 3.14) * 14]; };
       play({
         len, still: true, smooth: true, song: 'silence', festive: t => ease((t - HIT - 0.7) / 1.6), end() { wake(); for (const a of crowd()) a.flare = 0; then(); }, view: t => slide(EYE, [T.x, T.y - 70], (t - 7) / 2.4),
@@ -423,11 +423,11 @@ const Cine = (() => {
     },
     // On raconte qu'au nord, un village danse sous un tilleul.
     ronde(then) {
-      const len = 25, TAKE = 3.2, JOIN = 5, LIFT = [[10.6, 11.9], [16.4, 17.7]], ring = ORDER.filter(id => id === 'hero' || id === 'lison' || warm(id)), n = ring.length, rx = Math.max(62, n * 5.4); let phi = 0; const sleeve = id => { const l = Art.LOOKS[id]; return l.bare ? l.skin : l.top; };
+      const len = 25, TAKE = 3.2, JOIN = 5, LIFT = [[10.6, 11.9], [16.4, 17.7]], ring = ORDER.filter(id => (id === 'hero' || !Story.absent(state, id)) && (id === 'hero' || id === 'lison' || warm(id))), n = ring.length, rx = Math.max(62, n * 5.4); let phi = 0; const sleeve = id => { const l = Art.LOOKS[id]; return l.bare ? l.skin : l.top; };
       const slot = (id, a = phi) => around(ring.indexOf(id) / n + a, rx * squeeze); let squeeze = 1; const lifted = t => LIFT.find(([a, b]) => t > a && t < b), body = id => (id === 'hero' ? hero : actors[id]);
       const tidy = () => { for (const a of [hero, ...crowd()]) { a.pose = a.mood = ''; a.roam = false; } hero.walk = 0; };
       play({
-        len, still: true, smooth: true, hands: true, song: 'epilogue', start() { state.end = true; for (const id of IDS) if (!ring.includes(id)) sat(actors[id]); }, end() { tidy(); then(); }, light: t => (t - len + 1.2) / 1.1,
+        len, still: true, smooth: true, hands: true, song: 'epilogue', start() { state.end = true; for (const a of crowd()) if (!ring.includes(a.id)) sat(a); }, end() { tidy(); then(); }, light: t => (t - len + 1.2) / 1.1,
         view: t => t < 17 ? slide([T.x, T.y - 70], EYE, t / 2.6) : slide(EYE, [T.x, T.y - 128], (t - 17.5) / 6.5),
         tick(dt) {
           const t = scene.t, up = lifted(t), go = up ? 0 : ease((t - 1.6) / 1.6); phi += dt * 0.052 * go; squeeze = 1 - (up ? 0.24 * Math.sin(unit((t - up[0]) / (up[1] - up[0])) * Math.PI) : 0);
